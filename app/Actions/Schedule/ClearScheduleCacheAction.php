@@ -9,9 +9,8 @@ use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
 /**
- * Invalidates the configured schedule cache entry.
- *
  * @see docs/contracts/clear-schedule-cache-action.md
+ *
  * @contract docs/contracts/clear-schedule-cache-action.md
  */
 class ClearScheduleCacheAction
