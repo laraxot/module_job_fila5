@@ -14,6 +14,7 @@ use Modules\Job\Datas\CommandData;
 use Modules\Job\Filament\Resources\ScheduleResource\Schemas\ScheduleForm;
 use Modules\Job\Tests\Fixtures\StubGetCommandsAction;
 use Modules\Job\Tests\TestCase;
+use Modules\Xot\Tests\XotBaseTestCase;
 use PHPUnit\Framework\Assert;
 use Spatie\LaravelData\DataCollection;
 
@@ -86,13 +87,13 @@ describe('Job ScheduleForm full schema coverage', function (): void {
 
         // Invoke nested closures via ModuleRemainingCoverage-style property walk
         $set = Mockery::mock(Set::class);
-        expectMethod($set, '__invoke')->andReturnNull();
+        XotBaseTestCase::singleExpectation($set, '__invoke')->andReturnNull();
         $set->shouldIgnoreMissing();
 
         $get = Mockery::mock(Get::class);
-        expectMethod($get, '__invoke')->with('name')->andReturn('arg1');
-        expectMethod($get, '__invoke')->with('required')->andReturn(true);
-        expectMethod($get, '__invoke')->andReturn('arg1', true, null);
+        XotBaseTestCase::singleExpectation($get, '__invoke')->with('name')->andReturn('arg1');
+        XotBaseTestCase::singleExpectation($get, '__invoke')->with('required')->andReturn(true);
+        XotBaseTestCase::singleExpectation($get, '__invoke')->andReturn('arg1', true, null);
         $get->shouldIgnoreMissing();
 
         $ref = new \ReflectionObject($schema['main_section']);
