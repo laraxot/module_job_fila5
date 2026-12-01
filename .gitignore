@@ -227,11 +227,14 @@ docs/screenshots/
 
 docs/project/visual-comparison/
 docs/visual-comparison/
+# fila5-guard: mai nel repo di un modulo/tema
 /node_modules/
 /laravel/
 /tests/coverage/
 /tests/coverage.xml/
 /tests/*coverage*.xml
+
+# Niente cartelle di backup/archivio in docs: lo storico e' git (ADR Xot 0041)
 docs/**/archivio/
 docs/**/archive/
 docs/**/_archive/
@@ -239,6 +242,8 @@ docs/**/archived/
 docs/**/*backup*/
 docs/**/wiki-archive/
 docs/**/historical/
+
+# No docs archive folders — restore via Git only (Xot ADR 0041)
 docs/archivio/
 docs/_archive/
 docs/archived/
@@ -248,4 +253,6 @@ docs/**/backup/
 docs/backups/
 docs/**/backups/
 .docs-archive/
+
+# Indice vettoriale locale (non versionare)
 ruvector.db
