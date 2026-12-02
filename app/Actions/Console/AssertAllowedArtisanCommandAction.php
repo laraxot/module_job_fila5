@@ -8,16 +8,8 @@ use InvalidArgumentException;
 use Spatie\QueueableAction\QueueableAction;
 
 /**
-<<<<<<< .merge_file_MO7jEk
-<<<<<<< .merge_file_Xlf4sR
-=======
  * Rifiuta ogni comando Artisan che non sia identico a una voce dell'allowlist.
  *
->>>>>>> .merge_file_NuiKpM
-=======
- * Rifiuta ogni comando Artisan che non sia identico a una voce dell'allowlist.
- *
->>>>>>> .merge_file_3TQnNK
  * @see docs/contracts/assert-allowed-artisan-command-action.md
  *
  * @contract docs/contracts/assert-allowed-artisan-command-action.md

@@ -7,7 +7,6 @@ qmd: "digest ceiling 100 archive-archived"
 
 # Digest archived
 
-<<<<<<< .merge_file_6MAT1b
 Sorgenti fuse da `archived/` (12 file):
 
 - `archived/optimization.md` — optimization
@@ -22,8 +21,3 @@ Sorgenti fuse da `archived/` (12 file):
 - `archived/phpstan-roadmap.md` — PHPStan Level 10 Roadmap - Job Module
 - `archived/links.md` — links
 - `archived/test.md` — test
-=======
-Sorgenti fuse da `archived/` (1 file):
-
-- `archived/phpstan-roadmap.md` — PHPStan Level 10 Roadmap - Job Module
->>>>>>> .merge_file_vS3lDs

@@ -7,11 +7,7 @@ qmd: "digest ceiling 100 overflow-history"
 
 # Overflow history (ceiling 100)
 
-<<<<<<< .merge_file_Te0WTs
-Overflow force-cap: 205 file oltre target 100.
-=======
 Overflow force-cap: 180 file oltre target 100.
->>>>>>> .merge_file_l9PAnX
 
 ### `.github/links.md` — links
 
@@ -41,32 +37,6 @@ Modules/Job/
 
 ## Key Components
 
-<<<<<<< .merge_file_Te0WTs
-### `architecture-2.md` — Job Module Architecture
-
-
-# Job Module Architecture
-
-## Overview
-The Job module handles background jobs, task scheduling, and queue management.
-
-## Key Components
-- **BaseModel:** Foundation for all Job entities
-- **Task:** Core job/task entity
-- **Frequency:** Schedule patterns (cron-like)
-- **Result:** Execution results and logs
-
-## Design Patterns
-- **Event-driven:** Tasks trigger on schedule
-- **Queue-based:** Support for async execution
-- **Monitoring:** Result tracking and notifications
-
-## Dependencies
-- Laravel Queue
-- Filament Admin
-
-=======
->>>>>>> .merge_file_l9PAnX
 ### `bmad/audit.md` — Audit BMAD — Job
 
 
@@ -184,19 +154,11 @@ Ogni epic diventa una story BMAD prima di toccare il codice.
 - [x] 3 policy su `JobBasePolicy`, senza metodi Team (D-5).
 - [x] `JobResource` senza `CreateJob`/`EditJob` in `getPages()` (D-3; classi orfane da rimuovere in cleanup).
 - [x] Pest unit deny-default + `before` admin; Feature 403 su `/create` opzionale (rotta rimossa).
-<<<<<<< .merge_file_Te0WTs
-- Story: [e1-job-policy-create-deny.story.md](./stories/e1-job-policy-create-deny.story.md).
-
-## E2 — Scheduler: decidere e allineare (P0-2)
-
-**Perché:** la UI promette esecuzioni che no
-=======
 - Story: [0005-e1-job-policy-create-deny.story.md](stories/0005-e1-job-policy-create-deny.story.md).
 
 ## E2 — Scheduler: decidere e allineare (P0-2)
 
 **Perché:** la UI promette esecuzion
->>>>>>> .merge_file_l9PAnX
 
 ### `bmad/livewire-inventory.md` — Inventario: Livewire HTTP → Filament — modulo Job
 
@@ -237,132 +199,6 @@ Derivato dall'[audit](./audits/job-audit.md).
 ## P2
 
 
-<<<<<<< .merge_file_Te0WTs
-### `bmad/stories/12.3.root-hygiene-conflict-markers.story.md` — 12.3: marker conflitto in README + igiene root Job
-
-
-# 12.3: marker conflitto in README + igiene root Job
-
-**Perché.** `git status` sul modulo era pulito rispetto al working tree iniziale, ma **HEAD** aveva marker `<<<<<<<` committati in `README.md` e `.github/contributing.md`. La root teneva file vietati dalle regole naming/igiene. Un modulo "clean" con marker in HEAD è un falso verde.
-
-## GitHub (tracciamento)
-
-| Risorsa | Ruolo |
-|---------|-------|
-| [issue #59](https://github.com/laraxot/module_job_fila5/issues/59) | 12.3 igiene |
-| [issue #54](https://github.com/laraxot/module_job_fila5/issues/54) | README frontmatter |
-| [discussion #55](https://github.com/laraxot/module_job_fila5/discussions/55) | README docs |
-| [issue #56](https://github.com/laraxot/module_job_fila5/issues/56) | 12.1 Broad |
-| [discussion #57](https://github.com/l
-
-### `bmad/stories/12.4.git-hygiene-queue-pid-graphify-out-aaa.story.md` — 12.4: igiene git residua (queue.pid, graphify-out, .aaa) + incidente agente concorrente
-
-
-# 12.4: igiene git residua (queue.pid, graphify-out, .aaa) + incidente agente concorrente
-
-**Perché.** Incarico esplicito: ripulire i residui del rebase abortito su `dev`
-(`git reflog`: `rebase (abort): returning to refs/heads/dev`, HEAD@{1}→{0} `2f146e72`→
-`aa0956f3`). Elenco atteso: marker annidati in `README.md`/`.github/contributing.md`,
-due file `.aaa` sospetti, `queue.pid` tracciato, 8 file `graphify-out/` tracciati
-nonostante `.gitignore` (riga `graphify-out`, funzionalmente equivalente a
-`graphify-out/`, non duplicata).
-
-## Incidente: collisione con agente concorrente (evidenza)
-
-Appena iniziato l'intervento, `git diff README.md` è fallito con "File has been
-modified since read" — il working tree stava cambiando sotto i piedi. Verifica:
-
-```
-$ cat laravel/Modules/Job.lock
-LOCKED a
-
-### `bmad/stories/continuazione-domani.md` — Job — Continuazione Domani
-
-
-# Job — Continuazione Domani
-
-## Stato verificato ora (sessione 2026-09-22)
-
-- `12.1-retire-job-http-livewire` (**done**, riverificato indipendentemente
-  oggi): `app/Http/Livewire/Broad.php` e `resources/views/livewire/broad.blade.php`
-  assenti, `_components.json` senza entry `broad` (verificato `find`/`grep`
-  diretti — solo `job.status`, `schedule.crud`, `schedule.status` registrati),
-  zero `dd(` in `app/Http/Livewire/`. La regressione del 21/09 documentata in
-  `livewire-inventory.md` risulta risolta.
-- `12.3-root-hygiene-conflict-markers` (**done**): marker annidati in
-  `README.md`/`.github/contributing.md` risolti da un agente concorrente
-  (`cursor-grok`, via lock `Job/README.md.lock` 18:18–18:23), poi
-  formalizzato/committato in `02ac30c0` (rimozione `ARCHITECTURE.md`,
-  `READ
-
-### `bmad/stories/docs-reorg-core.story.md` — Story — riorganizzazione docs core: Job
-
-
-# Story — riorganizzazione docs core: Job
-
-- **ID:** `2026-10-09-docs-reorg-core-job`
-- **Status:** done
-- **Scope:** sola documentazione del modulo Job.
-
-## Acceptance criteria
-
-- [x] Esiste l'indice canonico [docs/bmad/index.md](../index.md).
-- [x] Sono indicate directory canoniche e legacy con link relativi.
-- [x] Inventario marker eseguito: nessun marker di merge nei `docs/` posseduti.
-- [x] Nessun file di codice modificato.
-
-## Inventario
-
-Canoniche: [`docs/bmad/architecture`](../architecture/), [`brainstorming`](../brainstorming/), [`epics`](../epics/), [`stories`](../stories/), [`docs/wiki`](../../wiki/).
-
-Legacy: [`docs/_integration`](../../_integration/), [`docs/chat`](../../chat/), [`docs/raw`](../../raw/), [`docs/roadmap`](../../roadmap/). `docs/bmad/epics` è canonica ma contie
-
-### `bmad/stories/phpstan-conflict-markers-bootstrap.story.md` — phpstan-conflict-markers-bootstrap (Job)
-
-
-# phpstan-conflict-markers-bootstrap (Job)
-
-## Scopo / perché
-
-Marker Git nei PHP di `app/`, `tests/` o `lang/` impediscono il bootstrap
-PHPStan (parse error). Job espone code path di coda/schedule: un file PHP
-sporco qui ferma l'analisi del modulo e può contaminare la fleet se incluso
-nel tree `Modules/`.
-
-## Lock
-
-`bashscripts/lock/lock.sh job-conflict-markers`
-
-## Ambito
-
-- `app/**/*.php`, `tests/**/*.php`, `lang/**/*.php`
-- Priorità: lang PHP con marker + app se presenti
-
-Fuori scope primario: note raw/docs `_integration` con marker (solo md).
-
-### `bmad/stories/phpstan-modules-zero.story.md` — Story: PHPStan modules zero — Job
-
-
-# Story: PHPStan modules zero — Job
-
-## Scopo
-
-Portare `Modules/Job` a **0 errori PHPStan**, senza ignore.
-
-## Inventario (prima)
-
-Sorgente: `/tmp/phpstan_ptvx_fila5/modules/Job.json` → **1** file error.
-
-| File | Errore |
-|------|--------|
-| `tests/unit/providers/JobProvidersCoverageTest.php` | `Variable $provider is never read` (L136) |
-
-## Root cause
-
-Inventario allineato a una versione del test dove `$provider` veniva creato senza assert. Sul disco attuale il caso `AdminPanelProvider` usa `$provider` in `Assert::assertInstanceOf(...)` (blocco ~L130–133); la riga 136 è un `ReflectionProperty`, non una variabile inutilizzata.
-
-## Fix
-=======
 ### `bmad/stories/0001-root-hygiene-conflict-markers.story.md` — 12.3: marker conflitto in README + igiene root Job
 
 # 12.3: marker conflitto in README + igiene root Job
@@ -546,7 +382,6 @@ Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica 
 
 Scelta: **implementare**, perché i driver sopra.
 
->>>>>>> .merge_file_l9PAnX
 
 ### `code-redundancy-audit.md` — Code redundancy audit — Job
 
@@ -611,21 +446,6 @@ mirror, va creato in Xot prima di usarlo qui, mai come scorciatoia nel modulo.
 
 Non pre-caricare questo file: leggi la fonte canonica solo quando il task lo richiede.
 
-<<<<<<< .merge_file_Te0WTs
-### `confidence-guidelines.md` — Massimizzare il livello di confidenza
-
-# Massimizzare il livello di confidenza
-
-1. **Test automatizzati**: copertura >90%, includi test unitari, integrazione, e fine‑to‑end.
-2. **CI/CD**: esegui tutti i test su ogni commit, blocca merge se falliscono.
-3. **Analisi statica**: PHPStan, Psalm e Laravel Pint al livello massimo.
-4. **Revisione del codice**: code‑review obbligatoria con checklist di qualità.
-5. **Monitoraggio in produzione**: New Relic / Sentry per errori e performance.
-6. **Documentazione**: mantieni aggiornati doc e changelog.
-7. **Rollback rapido**: feature flags e versioni per tornare indietro.
-
-=======
->>>>>>> .merge_file_l9PAnX
 ### `conflicts.md` — Risoluzione Conflitti - Job
 
 
@@ -1177,11 +997,7 @@ Per il modulo Job valgono queste regole:
 
 Le vecchie cartelle duplicate individuate erano `Job/lang/lang` e `Job/_docs`.
 
-<<<<<<< .merge_file_Te0WTs
-Regola canonica: [no-lang-lang-and-no-underscore-docs-rule](../../../../docs/wiki/concepts/no-lang-lang-and-no-underscore-docs-rule.md).
-=======
 Regola canonica: [no-lang-lang-and-no-underscore-docs-rule](../../../../bashscripts/ai/wiki/concepts/modules-structure-rules.md#no-lang-lang-and-no-underscore-docs-rule).
->>>>>>> .merge_file_l9PAnX
 
 ### `docs-health.md` — Docs Health - Job
 
@@ -1206,8 +1022,6 @@ Regola canonica: [no-lang-lang-and-no-underscore-docs-rule](../../../../bashscri
 ## Canonical Rules
 
 
-<<<<<<< .merge_file_Te0WTs
-=======
 ### `duplicate-methods-analysis.md` — Analisi Metodi Duplicati - Modulo Job
 
 
@@ -1254,7 +1068,6 @@ Analisi sintetica dei metodi PHP con lo stesso nome all’interno di questo ambi
 | `getInfolistSchema` | 9 | candidato a trait/helper |
 | `execute` | 8 | candidato a trait/helper |
 
->>>>>>> .merge_file_l9PAnX
 ### `enterprise-job-system-roadmap.md` — Job Module - Comprehensive Job Management System
 
 
@@ -1381,8 +1194,7 @@ https://medium.com/@laravelprotips/laravel-filament-top-12-plugins-simplified-wi
 
 
 
-<<<<<<< .merge_file_Te0WTs
-### `frameworks-2.md` — Job — Framework Integration Notes
+### `frameworks.md` — Job — Framework Integration Notes
 
 # Job — Framework Integration Notes
 
@@ -1405,37 +1217,6 @@ Dependency analysis:
 - Cross-theme usage: [TBD]
 
 
-### `frameworks.md` — Job — Framework Integration Notes
-
-
-=======
-### `frameworks.md` — Job — Framework Integration Notes
-
->>>>>>> .merge_file_l9PAnX
-# Job — Framework Integration Notes
-
-Integration guidelines for caveman, graphify, bmad-method, headroom, ponytail.
-
-**Status:** Awaiting Phase 3 framework research results
-
-## Code Review (caveman)
-
-Surgical editing patterns:
-- Single-file edits encouraged
-- Multi-file refactors discouraged
-- Mechanical renames via caveman agent
-
-## Architecture (graphify)
-
-Dependency analysis:
-- Module dependencies: [TBD — graphify analysis]
-- Circular deps: [TBD]
-- Cross-theme usage: [TBD]
-
-<<<<<<< .merge_file_Te0WTs
-=======
-
->>>>>>> .merge_file_l9PAnX
 ### `git-multi-org-sync-handoff.md` — Handoff — multi-org sync (STORY-003)
 
 
@@ -1496,27 +1277,7 @@ Termini verificati nel codice con `rg`. Se glossario e codice divergono vale il 
 - **Trait**: PascalCase con suffisso Trait (es. `JobTrait`)
 
 
-<<<<<<< .merge_file_Te0WTs
-### `index-2.md` — Documentation Index
-
-# Documentation Index
-
-Modulo: Job
-
-## File disponibili
-
-<!-- auto-generato: elencare i file .md presenti -->
-
-## Pack qualità (2026-11-16)
-
-- [BMAD](./bmad/00-index.md)
-- [ECC](./ecc/00-index.md)
-- [Audit](./bmad/audit.md)
-
-### `index-generated-2.md` — Job Module Documentation Index (Generated)
-=======
 ### `index-generated.md` — Job Module Documentation Index (Generated)
->>>>>>> .merge_file_l9PAnX
 
 # Job Module Documentation Index (Generated)
 
@@ -1539,32 +1300,6 @@ Modulo: Job
 
 ---
 
-<<<<<<< .merge_file_Te0WTs
-### `index-generated.md` — Job Module Documentation Index (Generated)
-
-
-# Job Module Documentation Index (Generated)
-
-**Generated:** 2026-07-28  
-**Scope:** Complete index of `laravel/Modules/Job/docs/`  
-**Total Files:** 483 (363 .md + 120 .txt)  
-**Total Directories:** 25  
-**Status:** Generated with intelligent categorization and deduplication analysis
-
----
-
-title: "index generated"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "index generated"
-issues: []
-discussions: []
-## Table of Contents
-
-=======
->>>>>>> .merge_file_l9PAnX
 ### `integration.md` — Integrazione Documentazione
 
 
@@ -1574,30 +1309,18 @@ discussions: []
 
 ### Filament
 - [Risorse Filament](../../docs/filament-risorse.md)
-<<<<<<< .merge_file_Te0WTs
-- [Personalizzazioni Avanzate](../../docs/filament-personalizzazioni-avanzate.md)
-=======
 - [Personalizzazioni Avanzate](../../Cms/docs/filament-personalizzazioni-avanzate-2.md)
->>>>>>> .merge_file_l9PAnX
 - [Gestione Contenuti](../../docs/gestione-contenuti-json.md)
 
 ### Struttura e Convenzioni
 - [Namespace Convention](../../docs/namespace-convention.md)
 - [Namespace Structure](../../docs/namespace-structure.md)
-<<<<<<< .merge_file_Te0WTs
-- [Namespace Rules](../../docs/namespace-rules.md)
-=======
 - [Namespace Rules](../../Notify/docs/namespace-rules-2.md)
->>>>>>> .merge_file_l9PAnX
 
 ### Implementazione
 - [Standard Codice](../../docs/standard-codice.md)
 - [Traduzioni](../../docs/traduzioni.md)
-<<<<<<< .merge_file_Te0WTs
-- [Componenti e Blocchi](../../docs/componenti-blocchi-contenuto.md)
-=======
 - [Componenti e Blocchi](../../Cms/docs/componenti-blocchi-contenuto-2.md)
->>>>>>> .merge_file_l9PAnX
 
 
 ### `investigation/investigation.md` — Investigation: Multi-Agency Job Board Sync
@@ -1646,32 +1369,6 @@ discussions: []
 
 ### 1. Queue System Report
 
-<<<<<<< .merge_file_Te0WTs
-### `lang-link-2.md` — Collegamento alle Traduzioni del Modulo Job
-
-
-# Collegamento alle Traduzioni del Modulo Job
-
-Questo modulo utilizza le traduzioni centralizzate nella cartella [Lang](../../Lang/docs/).
-
-Consulta la documentazione delle traduzioni:
-
-- [Introduzione alle Traduzioni](../../Lang/docs/introduction.md)
-- [Struttura delle Traduzioni](../../Lang/docs/structure.md)
-- [Gestione dei File di Lingua](../../Lang/docs/module_lang.md)
-
-## Collegamento Bidirezionale
-
-Per ogni risorsa o campo localizzato, vedi anche il file corrispondente in questo modulo e la relativa sezione in [Lang](../../Lang/docs/).
-
-> Aggiorna entrambi i riferimenti se aggiungi nuove chiavi di traduzione o modifichi la struttura.
-
-## Versione HEAD
-
-### Collegamenti tra versioni di lang-link.md
-
-=======
->>>>>>> .merge_file_l9PAnX
 ### `lang-link.md` — Collegamento alle Traduzioni del Modulo Job
 
 
@@ -1711,41 +1408,6 @@ L'upgrade a Laravel 13 per il modulo **Job** non è un mero aggiornamento tecnic
 - [x] **PHP ^8.4**: Allineamento ai requisiti di Laravel 13.
 - [x] **composer.json**: Aggiornato con `laravel/framework: ^13.0` e `nwidar
 
-<<<<<<< .merge_file_Te0WTs
-### `launch-plan.md` — Product Launch Plan: Job Module
-
-
-# Product Launch Plan: Job Module
-
-## 🚀 Launch Overview
-- **Launch Date:** Q2 2026
-- **Launch Lead:** @CoreTeam
-
-## 🎯 Launch Goals
-- Deploy stable version of Job Module.
-
-### `links.md` — links
-
-
-https://betterprogramming.pub/laravel-fail-retry-or-delay-a-queued-job-from-itself-41e0bb14440c
-
-
-https://www.section.io/engineering-education/managing-queues-beanstalkd/
-
-
-https://www.honeybadger.io/blog/job-queues-and-workers-in-laravel-apps/
-
-
-https://websolutionstuff.com/post/laravel-9-cron-job-task-scheduling-tutorial  !!
-
-
- php artisan queue:listen --queue=sendemail
-
-
-
- https://github.com/brendt/aggregate.stitcher.io/tree/v2/app/Jobs  !!!!
-
-=======
 ### `legacy/historical/phpstan-roadmap.md` — PHPStan Level 10 Roadmap - Job Module
 
 # PHPStan Level 10 Roadmap - Job Module
@@ -1767,7 +1429,6 @@ https://websolutionstuff.com/post/laravel-9-cron-job-task-scheduling-tutorial  !
 - **return.type**: Rinominare il metodo in `getFormSchema` se necessario, aggiornare il return type hint in PHPDoc e assicurarsi che restituisca un array associativo con chiavi stringa.
 
 ## Prossimi Passi
->>>>>>> .merge_file_l9PAnX
 
 
 ### `mcp-configuration.md` — MCP Server Configuration - Job Module
@@ -1793,11 +1454,7 @@ discussions: []
 
 The Job module's MCP configuration enables AI assistants to interact with:
 
-<<<<<<< .merge_file_Te0WTs
-### `metodi-duplicati-analisi-2.md` — Metodi Duplicati — Analisi Job
-=======
 ### `metodi-duplicati-analisi-job.md` — Metodi Duplicati — Analisi Job
->>>>>>> .merge_file_l9PAnX
 
 
 # Metodi Duplicati — Analisi Job
@@ -1820,11 +1477,7 @@ Elenco dei metodi duplicati (cross-file e cross-modulo) che coinvolgono il modul
 
 **Moduli coinvolti:** Activity, Gdpr, Job, Lang, Media, Performance, Progressioni, Setting, Sigma, Tenant, UI, User, Xot
 
-<<<<<<< .merge_file_Te0WTs
-### `migrations-2.md` — Job Module — Migrations Documentation
-=======
 ### `migrations.md` — Job Module — Migrations Documentation
->>>>>>> .merge_file_l9PAnX
 
 # Job Module — Migrations Documentation
 
@@ -1845,32 +1498,6 @@ Each migration represents the schema lifecycle for one or more models. Migration
 1. **Single model per migration**: Each migration declares its model via `protected ?string $model_class`
 2. **Idempotent operations**: Use `$this->tableCreate()` and `$this->tableUpdate()` to prevent "already exists" errors
 
-<<<<<<< .merge_file_Te0WTs
-### `migrations.md` — Job Module — Migrations Documentation
-
-
-# Job Module — Migrations Documentation
-
-## Overview
-
-This document describes the migration strategy for the Job module, which manages job scheduling, execution, monitoring, and result tracking.
-
-**Module Path:** `laravel/Modules/Job/`
-
-**Parity Status:** 15 concrete models, 14 migrations — full parity (as of 2026-07-24). The only remaining "gap", `JobsWaiting`, is an intentional subclass of `Job` that shares the `jobs` table.
-
----
-
-title: "migrations"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "migrations"
-issues: []
-
-=======
->>>>>>> .merge_file_l9PAnX
 ### `module-analysis.md` — Job Module - Comprehensive Analysis
 
 
@@ -2014,11 +1641,7 @@ Questi file sono modelli o classi artificiali create solo per far passare PHPSta
 
 Vedi anche:
 
-<<<<<<< .merge_file_Te0WTs
-- `@/var/www/_bases/base_ptvx_fila5/.windsurf/rules/no-phpstan-probe-models.md`
-=======
 - `@/var/www/_bases/base_ptvx_fila5/.windsurf/rules/phpstan.md`
->>>>>>> .merge_file_l9PAnX
 
 ### `on-demand-pattern.md` — On-Demand Pattern — Module **Job**
 
@@ -2043,15 +1666,6 @@ Questo module segue il **pattern on-demand** per rules, skills, commands e memor
 3. **Scalabile** — Aggiungere nuove rules non richiede modifiche ai bootstrap
 4. **Manutenibile** — Una sola fonte di verità (wiki)
 
-<<<<<<< .merge_file_Te0WTs
-### `optimization.md` — optimization
-
-
-https://filamentphp.com/community/danharrin-fast-table-pagination
-
-
-=======
->>>>>>> .merge_file_l9PAnX
 ### `packages/integrations.md` — Integrazioni
 
 
@@ -2167,32 +1781,6 @@ title: "performance"
   - Job wrapper
   - Retry logic
 
-<<<<<<< .merge_file_Te0WTs
-### `patterns-2.md` — ⭐ Job Module Architectural Patterns
-
-
-# ⭐ Job Module Architectural Patterns
-
-**Last updated:** 2026-07-28
-
----
-
-## Overview
-
-This document describes the core architectural patterns used in the Job module for building robust, scalable asynchronous processing systems.
-
----
-
-## Pattern 1: QueueableAction
-
-**Purpose:** Execute long-running operations asynchronously while keeping the request-response cycle fast.
-
-### Structure
-
-```php
-
-=======
->>>>>>> .merge_file_l9PAnX
 ### `patterns.md` — ⭐ Job Module Architectural Patterns
 
 
@@ -2618,61 +2206,6 @@ Background task management, scheduling, and import/export processes are currentl
 
 ### P0 (C
 
-<<<<<<< .merge_file_Te0WTs
-### `product-requirements-document.md` — Product Requirements Document (PRD) - Job Module
-
-# Product Requirements Document (PRD) - Job Module
-
-**Module**: Job
-**Version**: 1.0
-**Status**: Draft
-**Author**: Product Team
-
-## Executive Summary
-Job module for Laraxot platform providing core functionality.
-
-## Functional Requirements
-- Core Job features
-- Integration with Laraxot ecosystem
-- Standard CRUD operations
-
-## Technical Specifications
-- PHPStan Level 10 compliance
-- Pest test coverage >90%
-- Integration testing
-
-
-### `product-requirements.md` — Product Requirements Document (PRD)
-
-
-# Product Requirements Document (PRD)
-
-## Metadata
-
-| Campo | Valore |
-|-------|--------|
-| **Version** | 1.0.0 |
-| **Status** | Approved |
-| **
-| **Owner** | Core Team |
-| **Module** | Job |
-| **Repository** | laraxot/module_job_fila5 |
-
----
-
-title: "product requirements"
-type: note
-tags: [documentation]
-created: 2026-09-26
-
-### `progress.md` — progress
-
-
-https://philo.dev/laravel-batches-and-real-time-progress-with-livewire/
-
-
-=======
->>>>>>> .merge_file_l9PAnX
 ### `project-structure.md` — Project Structure — Module **Job**
 
 
@@ -2913,13 +2446,6 @@ Ogni modulo/tema deve essere pubblicabile, comprensibile e desiderabile: workflo
 
 La configurazione usa semantic-release con Conventional Commits, changelog, GitHub release e commit automatico del changelog.
 
-<<<<<<< .merge_file_Te0WTs
-### `repo.md` — repo
-
-
-https://github.com/mooxphp/jobs/tree/main
-
-=======
 ### `resources.md` — Risorse esterne — Job
 
 
@@ -2937,7 +2463,6 @@ Fonti raccolte studiando gli argomenti del modulo (ex `root-txt-files/`, `root-m
 - <https://www.honeybadger.io/blog/job-queues-and-workers-in-laravel-apps/>
 - <https://github.com/brendt/aggregate.stitcher.io/tree/v2/app/Jobs> (esempio di job ben strutturati)
 - <https://g
->>>>>>> .merge_file_l9PAnX
 
 ### `roadmap/00-overview.md` — Roadmap overview (Module Job)
 
@@ -3289,25 +2814,6 @@ issues: []
 discussions: []
 ## 🎯 MODULE OVERVIEW
 
-<<<<<<< .merge_file_Te0WTs
-### `schedule-risorse-esterne.md` — Schedule 1 — risorse esterne
-
-
-# Schedule 1 — risorse esterne
-
-> Fonti raccolte durante lo studio dell'argomento. Una fonte vale quando la si
-> collega a un punto del codice: leggila, poi trova dove è già applicata.
-
-## Riferimenti
-
-- <https://github.com/codestudiohq/laravel-totem>
-- <https://github.com/stylers-llc/laravel-task-manager>
-- <https://github.com/robersonfaria/laravel-database-schedule>
-- <https://filamentphp.com/plugins/husam-tariq-database-schedule>
-- <https://filamentphp.com/plugins/mvenghaus-schedule-monitor>
-
-=======
->>>>>>> .merge_file_l9PAnX
 ### `schedule-test-conversion.md` — ScheduleBusinessLogicTest Conversion - PHPUnit to Pest
 
 
@@ -3354,8 +2860,6 @@ $table->boolean('without_overlapping');
 $table->boolean('on_one_server');
 $table->boolean('run_in_background');
 
-<<<<<<< .merge_file_Te0WTs
-=======
 ### `schedule.md` — schedule
 
 
@@ -3379,7 +2883,6 @@ https://inspector.dev/laravel/
 
 -------------------------------
 
->>>>>>> .merge_file_l9PAnX
 ### `schema.md` — Job Module Schema
 
 
@@ -3421,32 +2924,6 @@ dice meglio di qualunque descrizione.
 | `require` contiene solo `php: ^8.3` | `composer.json` | Job non wrappa nessun pacchetto terzo: sta sopra `illuminate/queue`, che è già nel core |
 | 9 Resource: Job, JobBatch, FailedJo
 
-<<<<<<< .merge_file_Te0WTs
-### `soketi.md` — soketi
-
-
-https://github.com/Safemood/REAL-TIME-LARAVEL-9-SOKETI/
-
-https://medium.com/@tthdvd/laravel-reactjs-soketi-triumvirates-step-by-step-guide-to-build-a-real-time-webapp-part-2-f1ed815ec539
-
-https://3ws.nl/updates/starting-with-laravel-echo-and-pusherjs
-
-https://stackoverflow.com/questions/72827752/issues-with-pusher-js-client-in-vue
-
-https://kbouzidi.com/real-time-events-with-laravel-and-soketi
-
-https://laravel.io/forum/10-09-2016-howto-broadcasting-laravel-echo-laravel-echo-server-and-jwt
-
-laravel/Themes/SandBox/node_modules/pusher-js/README.md
-
-https://github.com/laravel/echo/issues/189
-
-https://medium.com/@marques.joaopereira/laravel-echo-laravel-echo-server-api-authentication-using-passport-1d6b847f91c6
-
-https://aboutyou.tech/blog/setup-and-scale-a-websocket-server-with-laravel/
-
-=======
->>>>>>> .merge_file_l9PAnX
 ### `solutions.md` — Soluzioni Tecniche - Modulo Job
 
 
@@ -3470,528 +2947,6 @@ class ProcessJobAction {
             'critical' => $this->processCriticalJob($job),
             'high' => $this->processHighPriorityJob($job),
 
-<<<<<<< .merge_file_Te0WTs
-### `stories/01.job-phpstan-fix.story.md` — Job — PHPStan zero errori
-
-
-# Job — PHPStan zero errori
-
-## Problema
-
-`./vendor/bin/phpstan analyse Modules/Job` segnalava 15 errori (baseline riportata da
-altre sessioni: 13, poi ricontrollata a 15 al pickup di questa story — probabilmente
-per drift da commit intermedi di altre sessioni concorrenti sullo stesso modulo).
-
-Tutti gli errori erano di due famiglie:
-
-1. `cast.string` / `cast.int` — cast diretto di un valore `mixed` a `string`/`int`
-   senza prima restringere il tipo (array-shape sconosciuta, `$this->attributes[...]`,
-   proprietà Eloquent dinamiche).
-2. `method.deprecated` — uso di `DataCollection::where()`/`::first()` di
-   `spatie/laravel-data` v5, deprecati in favore di una collection Laravel normale.
-
-## Piano
-
-1. Per ogni `cast.string`/`cast.int`: risalire alla vera origine del valore e o (a)
-
-### `stories/02.job-merge-conflict-resolution.story.md` — JOB-02: risoluzione dei marker del merge HEAD vs laraxot/dev
-
-
-# JOB-02: risoluzione dei marker del merge HEAD vs laraxot/dev
-
-## Problema
-
-Il commit `e7e667b11` ha portato nel repo un merge `HEAD` contro `laraxot/dev` con
-marker `<<<<<<<` / `=======` / `>>>>>>>` non risolti, anche in file del modulo Job. Un
-modulo con marker in HEAD e' un falso verde (stesso caso di
-[12.3](../bmad/stories/12.3.root-hygiene-conflict-markers.story.md), tornato dopo il merge).
-
-Il lavoro e' stato diviso in 4 batch da 41 file ciascuno (164 file PHP del modulo, report
-`results/batch_01.json` ... `batch_04.json`) piu' i docs (due `README.md`, vedi sotto).
-
-## Regola di risoluzione adottata
-
-1. `HEAD` e' la baseline: PHPStan a zero errori.
-2. Il lato upstream (`laraxot/dev`, detto "theirs") si adotta solo se i simboli che usa
-   esistono nel codice corrente.
-3. Dove i due 
-
-### `stories/1.1.profile-cast-fix.story.md` — Story 1.1 — Profile Model Reference Fix + Job Module Casting
-
-
-# Story 1.1 — Profile Model Reference Fix + Job Module Casting
-
-**Status:** In Progress (defer to next session)
-**Epic:** PHPStan L10 → 0 errors global
-**Owned File/Module Scope:** `Modules/Job`
-
-## Objective
-Resolve 104 PHPStan errors in Job module, concentrated in:
-- Job model casting `mixed → int` (lines 84, 85, 95, 106, 124, 134, 135)
-- Job model type coverage for constants
-- Job model related methods type inference
-
-## Problem Statement
-Session prior fixed 6 PHPStan errors in Xot+Media, reaching 0 errors in those modules.
-Final global scan revealed 104 errors concentrated in Job and Lang modules, indicating:
-1. **Lang issues**: Resolved in this session (Profile model FQCN refs → `\Modules\Xot\Contracts\ProfileContract`)
-2. **Job issues**: Pending. Casting errors on mixed types, likel
-
-### `stories/12.1.retire-job-http-livewire.story.md` — 12.1 Ritiro HTTP Job
-
-
-# 12.1 Ritiro HTTP Job
-
-Ritiro P0 di `Broad` (`dd('fine')`). Status/Crud solo a grep chiamanti zero.
-
-## GitHub (tracciamento)
-
-| Risorsa | Ruolo |
-|---------|-------|
-| [#56](https://github.com/laraxot/module_job_fila5/issues/56) | issue |
-| [#57](https://github.com/laraxot/module_job_fila5/discussions/57) | discussion |
-
-```bash
-gh -R laraxot/module_job_fila5 issue create --title "12.1 Ritiro Http/Livewire Job (Broad dd)" --body "Canon: laravel/Modules/Job/docs/stories/12.1.retire-job-http-livewire.story.md"
-```
-
-## Acceptance Criteria
-
-1. [x] `Broad.php` assente; grep `dd(` zero in Job Livewire.
-2. [x] Status/Crud assenti **se** grep chiamanti zero — chiamanti **non** zero → tenuti.
-
-### `stories/12.4.git-hygiene-queue-pid-graphify-out-aaa.story.md` — 12.4
-
-
-# 12.4
-
-SSoT: [../bmad/stories/12.4.git-hygiene-queue-pid-graphify-out-aaa.story.md](../bmad/stories/12.4.git-hygiene-queue-pid-graphify-out-aaa.story.md)
-
-### `stories/4.27.phpstan-paramtype-coverage.story.md` — JOB-4.27 — Param type mancanti nel modulo Job
-
-
-# JOB-4.27 — Param type mancanti nel modulo Job
-
-## GitHub (tracciamento)
-
-| Artefatto | URL |
-|---|---|
-| Issue (base) | https://github.com/laraxot/base_techplanner_fila5/issues/55 |
-| Issue (module_job_fila5) | https://github.com/laraxot/module_job_fila5/issues/53 |
-
-## User story
-
-Come **maintainer del modulo Job**,
-voglio **ogni parametro di metodo e closure tipizzato nativamente**,
-così che **il gate full-tree `phpstan analyse Modules` torni verde senza toccare i `.neon`**.
-
-## Contesto
-
-Story coordinatrice: `Modules/Xot/docs/stories/17.17.phpstan-modules-typecoverage-zero.story.md`.
-
-
-### `stories/4.28.phpstan-mixed-cleanup.story.md` — 4.28 PHPStan L10 — pulizia residui `mixed` e tipi generici
-
-
-# 4.28 PHPStan L10 — pulizia residui `mixed` e tipi generici
-
-## Contesto
-
-Dopo le story 4.26 e 4.27, `phpstan analyse Modules --memory-limit=-1` riporta ancora 4
-segnalazioni reali (più 1 soppressa da `phpstan.neon` ma riferita):
-
-| # | File | Identificatore | Sintomo |
-|---|------|----------------|---------|
-| 1 | `Job/app/Actions/GetTaskCommandsAction.php:42` | `argument.type` | `sortBy` riceve `Closure(Command): non-falsy-string` ma firma accetta `callable(mixed, int|string)` |
-| 2 | `User/app/Filament/Resources/TenantResource/RelationManagers/DomainsRelationManager.php:54` | `return.type` | ternario restituisce `''\|Stringable` invece di `string` |
-| 3 | `User/app/Models/Traits/InteractsWithTenant.php:76` | `instanceof.alwaysTrue` + `notIdentical.alwaysTrue` | dopo `is_int($tenantId)
-
-### `stories/4.29.mixed-type-reduction.story.md` — JOB-4.29 — Ridurre `mixed` dove il tipo e' realmente noto
-
-
-# JOB-4.29 — Ridurre `mixed` dove il tipo e' realmente noto
-
-## Contesto
-
-Convenzione di progetto: "cerchiamo di non usare `mixed`, quando lo troviamo cerchiamo di
-sostituirlo con qualcosa di adeguato" — best-effort ("dove possibile"), non 100% coverage.
-Vedi memoria `type-coverage-non-conta-mixed`: il plugin `tomasvotruba/type-coverage` non
-conta `mixed` come tipo, quindi il lavoro e' analisi del dominio (da dove viene il valore?),
-non annotazione meccanica.
-
-Censimento: 65 occorrenze di `mixed` su 48 file in `Modules/Job` (`grep -rnE '\bmixed\b'
-Modules/Job --include="*.php"`).
-
-## Collisione trovata prima di iniziare
-
-`git status --short` su `Modules/Job` mostrava **177 file gia' modificati e non committati**
-da un'altra sessione (import reordering, `.gitattributes` ridotto, migrazione
-
-### `stories/4.30.quality-gate-phpmd-pest-baseline.story.md` — JOB-4.30 — Chiusura quality-gate modulo (Build+Measure)
-
-
-# JOB-4.30 — Chiusura quality-gate modulo (Build+Measure)
-
-## Contesto
-
-Standing order pillar 5 (module-work-checklist): dopo una story che chiude PHPStan a 0
-errori (verificato oggi, 2026-09-04, da una sessione precedente con e senza path arg dopo
-un refresh di `ide-helper:generate/meta/models`), il resto del gate va chiuso: phpmd,
-phpinsights, pest, coverage, git su tutti i remote.
-
-## Coordinamento
-
-- `docs/chat/` letto per note sul modulo Job: nessun blocco per questa data (solo storico
-  sync precedente, `module-job-sync.md`, `services-to-actions-parallel-collision-4-modules.md`
-  — quest'ultima conferma che la migrazione Services→Actions per Job e' gia' stata fatta e
-  pushata da una sessione precedente, coerente con `job-services-to-actions.story.md`).
-- Lock preso: `bashscripts/lo
-
-### `stories/4.31.constant-type-coverage-schedule.story.md` — JOB-4.31 — `Schedule` class constants: real type declarations for `typeCoverage.constantTypeCoverage
-
-
-# JOB-4.31 — `Schedule` class constants: real type declarations for `typeCoverage.constantTypeCoverage`
-
-## Contesto
-
-Campagna repo-wide "PHPStan Modules a zero errori". Il bucket dominante e'
-`typeCoverage.constantTypeCoverage`: una percentuale calcolata su **tutto** l'albero
-`Modules/` (non per singolo modulo — `phpstan analyse Modules/Job` da solo non la
-mostra, serve `phpstan analyse Modules`), che richiede 99%+ di costanti di classe con
-un **type declaration reale** (PHP 8.3+), non un `@var` PHPDoc.
-
-File di questa story: `app/Models/Schedule.php`, costanti `STATUS_INACTIVE`,
-`STATUS_ACTIVE`, `STATUS_TRASHED`.
-
-## Attenzione: WIP di un'altra sessione scartato/corretto
-
-All'apertura della story, `git status` mostrava `app/Models/Schedule.php` gia'
-modificato (non committato) da una se
-
-### `stories/4.32.phpstan-scheduleform-getformschema-instance-fix.story.md` — JOB-4.32 — PHPStan Modules/Job a zero errori (4 -> 0)
-
-
-# JOB-4.32 — PHPStan Modules/Job a zero errori (4 -> 0)
-
-## Contesto
-
-Campagna repo-wide "PHPStan Modules a zero errori"
-(`bashscripts/docs/prompts/03-quality-gates.md`). Al momento dell'apertura di
-questa story, `Modules/Job` aveva un'estrazione Schemas/Tables live e molto
-attiva da un'altra sessione (quasi tutte le Resource del modulo modificate,
-timestamp entro pochi minuti dall'avvio di questa story — verificato con
-`git status` + `stat` sui file). Per non collidere, questa story si e' limitata
-**solo** ai 4 errori PHPStan reali su file non in conflitto con quella WIP
-(nessuna `Resource.php`/`Schemas/*Form.php`/`Schemas/*Infolist.php` toccata),
-confermato libero via `bash bashscripts/lock/check.sh <path>` prima di ogni
-edit.
-
-## Baseline
-
-`cd laravel && ./vendor/bin/phpstan analyse Mo
-
-### `stories/4.33.phpstan-pest-chain-ignore-regression.story.md` — JOB-4.33 — PHPStan Modules/Job a zero errori (20 -> 0)
-
-
-# JOB-4.33 — PHPStan Modules/Job a zero errori (20 -> 0)
-
-## Contesto
-
-Swarm PHPStan repo-wide del 2026-09-15. JOB-4.32 (2026-09-07) aveva gia'
-portato `Modules/Job` a 0 errori. La regressione odierna (20 errori in 10
-file, tutti `method.nonObject`/`function.void` sulla riga
-`uses(TestCase::class)->group('no-job-db');`) e' lo stesso falso positivo
-Pest documentato e risolto lo stesso giorno su `Modules/Media` e
-`Modules/Sigma` (story sorelle): l'estensione `pest-plugin-phpstan` risulta
-disabilitata in `phpstan.neon` (root, SACRO), quindi PHPStan non riconosce
-piu' `uses()` come chiamata bindabile (`Pest\PendingCalls\TestCall`) e la
-tratta come funzione `void`.
-
-Nota separata verificata e chiusa **prima** di questa story: il coordinatore
-segnalava un possibile ripristino di `Modules/Job/la
-
-### `stories/docs-index-audit.story.md` — Docs index audit — modulo Job
-
-
-# Docs index audit — modulo Job
-
-Audit di `docs/` (517 file `.md`) e ricostruzione di `docs/index.md` come indice
-organizzato per argomento, senza cancellare/rinominare/spostare alcun file.
-Individuati ~15 cluster di duplicati storici (dump da conflitti git in
-`raw/root-import/`, `root-md-files/`, `root-txt-files/`, `_integration/`,
-`archived/`, `llm-wiki/`, coppie case/underscore, serie di report PHPStan
-datati) raggruppati nella sezione "Storico / da consolidare" del nuovo indice,
-in attesa di una story dedicata di consolidamento/dedup.
-
-### `stories/job-module-bmad-setup.story.md` — Job Module BMAD Setup
-
-
-# Job Module BMAD Setup
-
-## Overview
-Initial BMAD documentation setup for the Job module.
-
-## Acceptance Criteria
-- [ ] All BMAD docs created in `Modules/Job/docs/`
-- [ ] decision-log.md updated
-- [ ] PHPStan passes on Job module
-- [ ] Pint --dirty passes
-
-## Notes
-Module has 4 Service directories that may need refactoring to Spatie Queuable Actions.
-
-### `stories/job-services-to-actions.story.md` — JOB — Services → Actions
-
-
-# JOB — Services → Actions
-
-## Contesto
-
-Regola "RELIGION" (`bashscripts/ai/wiki/rules/no-services-rule.md`): nessuna classe
-`app/Services/*Service` per business logic, tutto deve essere una
-`Spatie\QueueableAction\QueueableAction` con un unico entrypoint `execute(...)` sotto
-`app/Actions/<Contesto>/`.
-
-Censimento iniziale (`find Modules/Job/app/Services -name "*.php"`): **un solo file**,
-`app/Services/ScheduleService.php` (59 righe, 2 metodi pubblici: `getActives()`,
-`clearCache()`, + `getFromCache()` privato).
-
-## Collisione trovata prima di iniziare (importante per chi legge dopo)
-
-`git status --short` mostrava gia' ~177 file modificati non committati da altre sessioni
-(vedi `docs/chat/module-job-sync.md`, `docs/stories/4.29.mixed-type-reduction.story.md`).
-**Durante l'esecuzione di qu
-
-### `stories/lang-files-pipe-corruption-job.story.md` — Story: file di lingua Job corrotti da una pipe prima di ogni carattere
-
-
-# Story: file di lingua Job corrotti da una pipe prima di ogni carattere
-
-Status: done
-
-## GitHub (tracciamento)
-
-| Artefatto | URL |
-|---|---|
-| Issue (module_job_fila5) | https://github.com/laraxot/module_job_fila5/issues/58 |
-
-Pattern gemello di [`Modules/Activity/docs/stories/lang-files-pipe-corruption.story.md`](../../Activity/docs/stories/lang-files-pipe-corruption.story.md)
-(issue https://github.com/laraxot/module_job_fila5/issues/58 rimanda a
-`laraxot/module_activity_fila5` per il precedente). Story separata perche' `Modules/Job`
-e' un submodule con ownership/repo propri, non lo stesso repo di Activity.
-
-## Story
-
-Come agente che esegue root-cause di un crash live (`/user/admin`,
-`array_replace_recursive(): Argument #2 must be of type array, int given`), voglio che
-
-### `stories/phpstan-cleanup-job.dev.md` — [DEV] PHPStan cleanup — Job
-
-
-# [DEV] PHPStan cleanup — Job
-
-## Technical Plan
-
-- Valutato il riuso di `Status`: e' gia' il cast del model, le costanti intere sono residuo
-- Non toccare i dati: nessuna migration, nessuna scrittura; solo la lettura (scope) viene allineata al cast
-
-## Files to Modify
-
-- `app/Enums/Status.php` (`isActive()`, `activeCases()`)
-- `app/Models/Schedule.php` (costanti rimosse, scope)
-- `app/Actions/Schedule/GetActiveSchedulesAction.php` (usa `->active()`)
-- `app/Models/Policies/JobBasePolicy.php`
-- `app/Filament/Columns/ActionGroup.php`, `app/Filament/Tables/Columns/ActionGroup.php` (duplicati: `public const string ICON_BUTTON_VIEW`, entrambi corretti, nessuno cancellato)
-- `app/Models/JobBatch.php` (`public const ?string UPDATED_AT = null`)
-- `tests/Unit/Providers/JobProvidersCoverageTest.php
-
-### `stories/phpstan-cleanup-job.story.md` — [STORY] PHPStan cleanup — Job
-
-
-# [STORY] PHPStan cleanup — Job
-
-## User Request
-
-«sistema tutte le segnalazioni di phpstan [...] concentrati sullo scopo/funzionalità, non sull'errore; aumenta la qualità del codice; usa enum al posto delle costanti».
-
-Perimetro: segnalazioni PHPStan (level max) del modulo Job. Errori di partenza: 3 `constantTypeCoverage` (`Schedule::STATUS_*`), 1 `variable.unused` (JobBasePolicy), 1 `variable.unused` (test provider), 2 `missingType.generics` (test con classe anonima).
-
-## Analysis
-
-**Scopo del codice.** `Schedule` e' una voce di scheduler (comando + espressione cron) gestita da Filament; `GetActiveSchedulesAction`/`ScheduleService`
-leggono le voci *attive* per registrarle. Lo stato e' gia' un enum (`Modules\Job\Enums\Status`, cast in `Schedule::casts()`, usato da
-`ScheduleObserver`, dai
-
-### `stories/phpstan-job-fix.md` — Problema
-
-
-## Problema
-PHPStan errors in Modules/Job
-
-## Errori Stimati
-~30 errori
-
-## Solution
-1. Analyze with phpstan
-2. Fix pattern errors
-3. Verify with phpmd + phpinsights + pest
-4. Git sync
-
-## Esito (2026-09-06)
-15 -> 0 errori. Dettaglio completo in `./01.Job-phpstan-fix.story.md` (story canonica
-per questo fix, questo file resta come traccia storica/dedupe).
-
-### `stories/phpstan-merge-bootstrap.story.md` — PHPStan merge bootstrap — Job
-
-
-# PHPStan merge bootstrap — Job
-
-## Scopo
-
-Chiudere i residui di marker merge nei PHP Job che bloccavano il bootstrap qualità
-(PHPStan / lint) dopo collisioni forward-only. Story canonica per questo batch;
-storico ampio già in [02.Job-merge-conflict-resolution.story.md](./02.Job-merge-conflict-resolution.story.md).
-
-## Perimetro risolto
-
-| File | Decisione |
-|------|-----------|
-| `app/Http/Livewire/Schedule/Status.php` | **theirs-short**: `@return Collection<int, Event>` — `Event` già importato; FQCN ridondante |
-
-## Acceptance
-
-- [x] Zero marker `<<<<<<<` nel PHP Job toccato
-- [x] `php -l` verde su `Status.php`
-- [x] Themes: nessuno marker PHP (scan condiviso)
-
-### `stories/placeholder-translations-cleanup.story.md` — Via le traduzioni segnaposto dai file di lingua
-
-
-# Via le traduzioni segnaposto dai file di lingua
-
-Rimosse le voci `helper_text`, `placeholder`, `description`, `tooltip`, `label`, `heading` e `hint` uguali al nome del
-campo. Le aveva scritte il salvataggio automatico delle chiavi mancanti (`AutoLabelAction`, solo in locale) e
-comparivano in produzione come testo sotto e dentro i campi. Eliminati anche i file `.php` senza nome.
-
-Strumento: `php artisan lang:clean-placeholders {Modulo} [--dry-run]` (modulo Lang). Tocca solo i file di soli
-dati: quelli che chiamano funzioni restano come sono.
-
-### `stories/services-to-actions-job.story.md` — Services -> Actions nel modulo Job
-
-
-# Services -> Actions nel modulo Job
-
-## Richiesta
-
-Ordine permanente (2026-10-08): nessun `app/Services` ne' classe `*Service`; ogni use case e' una Queueable Action con
-tutti i chiamanti aggiornati.
-
-## Analisi (lo scopo, non il messaggio)
-
-`Services/ScheduleService` (commit `431b5e66`, 2026-10-07) risolve il model da `config('job::model')` e offre due use
-case: elenco dei `Schedule` attivi (con cache opzionale `job::cache.*`) e svuotamento di quella cache. La story di
-settembre [`job-services-to-actions`](./job-services-to-actions.story.md) li aveva gia' spostati sulle Action; il
-file e' ricomparso.
-
-| Metodo del Service | Action che lo copre gia' | Chiamanti di produzione |
-|---|---|---|
-| `getActives()` / `getFromCache()` | `Actions/GetActiveSchedulesAction` (identica, stesso `config
-
-### `stories/story-504-phpinsights-charset-fix.story.md` — STORY-504 — PHPInsights crash su charset iso-8859-1 in lang it
-
-
-# STORY-504 — PHPInsights crash su charset iso-8859-1 in lang it
-
-## User story
-
-Come maintainer voglio che PHPInsights specchi il codebase senza crash
-su file di traduzione, così il quality gate PHPInsights è eseguibile
-e bloccante come indicato in `bashscripts/docs/prompts/11-phpinsights.md`.
-
-## Problema verificato
-
-`laravel/Modules/Job/lang/lang/it/job.php` dichiara `charset=iso-8859-1`
-nella sua intestazione PHP (riga `@charset` o `Content-Type`), ma contiene
-byte UTF-8. PHPInsights (PHP-CS-Finder + `iconv_strlen`) va in errore su
-`iconv_strlen(): Detected an illegal character in input string` e termina
-con exit-code ≠ 0, bloccando il gate.
-
-PHPStan non è interessato (analizza AST, non encoding), quindi la issue
-si vede solo con PHPInsights — costringe a `SKIP_ENV` (regola qualità ga
-
-### `stories/uppercase-root-dir-config-regression.story.md` — Regressione naming: Modules/Job/Config
-
-
-# Regressione naming: Modules/Job/Config
-
-## Contesto
-
-Audit trasversale (2026-09-22, swarm parallelo su tutti i Moduli/Temi) per la
-regola "nessuna cartella con maiuscole nella root di un modulo" — SSoT:
-`Modules/Xot/docs/case-sensitivity-rules.md`. Trovata `Modules/Job/Config/`
-(maiuscolo) nella root, accanto alla `Modules/Job/config/` (minuscolo) già
-corretta.
-
-## Storia pregressa (git log -S / --follow)
-
-- `d2d396cd73` (2026-07-07, "Fix module directory naming convention: remove
-  capitals from root") aveva già risolto il caso, spostando
-  `Job/Config/{.gitkeep,config.php}` dentro `Job/config/Config/...`.
-- `a54cefa9e0` (2026-08-18, "fix: remove case-insensitive duplicate paths
-  with identical content") ha ulteriormente ripulito 318 coppie
-  case-duplicate a livello repo.
-- `4d7c57c2
-
-### `stories/xotbaseresourcetable-dead-code-followup-job.story.md` — Follow-up — Table class dead code + `$model` bug (`JobBatchResource`, `JobsWaitingResource`)
-
-
-# Follow-up — Table class dead code + `$model` bug (`JobBatchResource`, `JobsWaitingResource`)
-
-## Contesto
-
-Task assegnato dall'orchestratore per risolvere, nel modulo Job, i 2 item
-segnalati (non ancora agiti) dalla story root
-`xotbaseresourcetable-dead-code-duplicate-table-classes-followup.story.md`, che a
-sua volta deriva dall'epic `xotbaseresourcetable-model-property-and-column-audit`.
-La story di modulo `xotbaseresourcetable-model-audit-job-batch-a.story.md`
-(status `done`, stessa data) aveva già documentato entrambi i casi come dead code
-ma esplicitamente **non** li aveva risolti ("non è un errore da correggere in
-questo batch, la Resource è la fonte autorevole, per istruzioni task" — task
-diverso, solo audit). Questo follow-up chiude quel lavoro lasciato in sospeso.
-
-## Item 1 — `
-
-### `stories/xotbaseresourcetable-model-audit-job-batch-a.story.md` — Modulo Job — audit `$model` + colonne reali + UX sulle XotBaseResourceTable
-
-
-# Modulo Job — audit `$model` + colonne reali + UX sulle XotBaseResourceTable
-
-## Contesto
-
-Batch di audit coordinato su tutte le classi `*Table extends XotBaseResourceTable`
-del modulo Job (11 file), come da task orchestratore
-`xotbaseresourcetable-model-audit`. Nessuna issue/discussion GitHub dedicata è stata
-richiesta per questo batch: il coordinamento è avvenuto solo via lock file
-(`bashscripts/lock/lock.sh`) sul singolo file toccato, coerente con la convenzione
-locale "story a mano, niente skill bmad-*" già in memoria di progetto.
-
-## Task 1 — `protected static string $model`
-
-Alla presa in carico di questo batch, **tutti gli 11 file avevano già** la property
-`protected static string $model = X::class;` impostata correttamente (probabilmente
-un'altra sessione/batch aveva già eseguito
-
-### `strategy.md` — Product Strategy: Job Module
-
-
-# Product Strategy: Job Module
-
-## 🌍 Market Context
-Specialized requirement for Job within the Public Administration sector.
-
-## 💎 Unique Value Proposition
-Agnostic, modular, and type-safe implementation of Job logic.
-=======
 ### `stories/0001-job-phpstan-fix.story.md` — Job — PHPStan zero errori
 
 # Job — PHPStan zero errori
@@ -4359,7 +3314,6 @@ Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica 
 
 Scelta: **implementare**, perché i driver sopra.
 
->>>>>>> .merge_file_l9PAnX
 
 ### `structure.md` — Struttura del Modulo Job
 
@@ -4455,10 +3409,7 @@ discussions: []
 
 ### `tasks/cleanup-job-docs.md` — Task: Job Docs Consolidation & Cleanup
 
-<<<<<<< .merge_file_Te0WTs
-=======
 
->>>>>>> .merge_file_l9PAnX
 # Task: Job Docs Consolidation & Cleanup
 
 ## 📋 Obiettivo
@@ -4475,12 +3426,7 @@ Sfoltire l'enorme documentazione del modulo Job (120+ file), eliminando duplicat
 - [ ] Rimuovere tutti i file con estensione `.txt` se duplicati dei `.md`.
 - [ ] Eliminare i file con dimensione 1 byte o nulli.
 - [ ] Archiviare file storici o di analisi specifica in `archive/`.
-<<<<<<< .merge_file_Te0WTs
-- [ ] Consolidare le varie roadmap (`roadmap.md`) in `roadmap.md`.
-- [ ]
-=======
 - [ ] Consolidare le varie roadmap in `roadmap.md` (`roadmap-2025.md` f
->>>>>>> .merge_file_l9PAnX
 
 ### `tasks/job-filament-v5.md` — Task: Job Filament v5 Alignment (Clusters)
 
@@ -4539,32 +3485,6 @@ Lista dei task del modulo. Ogni task può essere un file .md separato nella cart
 - [Roadmap Job](../roadmap.md)
 - [Scopo moduli progetto](../../../../../docs/moduli-scopo.md)
 
-<<<<<<< .merge_file_Te0WTs
-### `tech-spec-2.md` — Technical Specification - Job Module
-
-# Technical Specification - Job Module
-
-## Overview
-Technical implementation details for the Job module.
-
-## Core Components
-- Models in app/Models/
-- Actions in app/Actions/
-- Filament resources in app/Filament/
-- Providers in app/Providers/
-
-## Quality Gates
-- PHPStan Level 10: 0 errors
-- Pint: PSR-12 compliant
-- Pest: 90%+ test coverage
-- PHPMD: 0 violations
-
-## Dependencies
-- Laravel 13.x
-- Filament 5.x
-
-=======
->>>>>>> .merge_file_l9PAnX
 ### `tech-spec.md` — Technical Specification - Job Module
 
 # Technical Specification - Job Module
@@ -4585,24 +3505,9 @@ Technical implementation details for the Job module.
 - PHPMD: 0 violations
 
 ## Dependencies
-<<<<<<< .merge_file_Te0WTs
-- Laravel 12.x
-- Filament 5.x
-
-### `test.md` — test
-
-
-
-### `test3.md` — test3
-
-
-aa
-
-=======
 - Laravel 13.x
 - Filament 5.x
 
->>>>>>> .merge_file_l9PAnX
 ### `testcase-philosophy-analysis.md` — TestCase Philosophy Analysis - Job Module
 
 
@@ -4695,15 +3600,6 @@ Modules/Job/tests/
 └── Pest.php
 ```
 
-<<<<<<< .merge_file_Te0WTs
-### `tips.md` — tips
-
-
-https://dudi.dev/optimize-laravel-database-queries/
-
-
-=======
->>>>>>> .merge_file_l9PAnX
 ### `translation-fields-critical-error.md` — Errore Critico: Rimozione Sezione "fields" dalle Traduzioni
 
 

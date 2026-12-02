@@ -11,11 +11,7 @@ Sintesi automatica di 8 documenti (chiave `code-quality`).
 
 ## ⚙️ Job Module - Code Quality Analysis Report
 
-<<<<<<< .merge_file_dlwwGP
 _Fonte: `analysis/archive/code-quality-analysis.md`_
-=======
-_Fonte: `analysis/archive/code-quality-analysis-2.md`_
->>>>>>> .merge_file_RrDvBV
 
 # ⚙️ Job Module - Code Quality Analysis Report
 
@@ -50,11 +46,7 @@ The Job module has **severe syntax errors** in policy files that prevent both PH
 
 ## ⚙️ Job Module - Code Quality Analysis Report
 
-<<<<<<< .merge_file_dlwwGP
 _Fonte: `analysis/code-quality-analysis.md`_
-=======
-_Fonte: `analysis/archive/code-quality-analysis.md`_
->>>>>>> .merge_file_RrDvBV
 
 # ⚙️ Job Module - Code Quality Analysis Report
 
@@ -85,7 +77,6 @@ The Job module has **severe syntax errors** in policy files that prevent both PH
 - Malformed method declarations
 - Possible git merge conflicts or file corruption
 
-<<<<<<< .merge_file_dlwwGP
 ## Code quality — modulo Job
 
 _Fonte: `code-quality-report.md`_
@@ -118,13 +109,6 @@ Report locale (2026-07-17). Metodo: `phpstan analyse` livello max, `phpmd` (rule
 ## ⚙️ Job Module - Code Quality Analysis Report
 
 _Fonte: `wiki/analysis/archive/code-quality-analysis-2.md`_
-=======
-### 2. **Common Patterns in Partial Analysis**
-
-## ⚙️ Job Module - Code Quality Analysis Report
-
-_Fonte: `analysis/code-quality-analysis.md`_
->>>>>>> .merge_file_RrDvBV
 
 # ⚙️ Job Module - Code Quality Analysis Report
 
@@ -155,38 +139,7 @@ The Job module has **severe syntax errors** in policy files that prevent both PH
 - Malformed method declarations
 - Possible git merge conflicts or file corruption
 
-<<<<<<< .merge_file_dlwwGP
 ### 2. **Common Patterns in Partial Analysis**
-=======
-## Code quality — modulo Job
-
-_Fonte: `code-quality-report.md`_
-
-# Code quality — modulo Job
-
-Report locale (2026-07-17). Metodo: `phpstan analyse` livello max, `phpmd` (ruleset codesize+unusedcode), grep mirati (TODO/FIXME/@deprecated, dd()/dump(), facade in app/Actions, extends Filament diretto), rapporto file test/app.
-
-## Numeri
-
-- File in `app/`: 156
-- File di test: 33 — rapporto test/app: 21%
-- File con TODO/FIXME/@deprecated: 1
-- PHPStan: 0 errori (livello max, sweep repo-wide 2026-07-16/17)
-- Violazioni PHPMD (codesize+unusedcode): 38
-- File in `app/Actions/` che importano Facade Laravel direttamente (violazione pattern QueueableAction, vedi skill `queueable-action-trait`): 3
-
-### File con Facade in Actions da convertire
-
-- Modules/Job/app/Actions/ClearScheduleCacheAction.php
-- Modules/Job/app/Actions/GetTaskCommandsAction.php
-- Modules/Job/app/Actions/GetActiveSchedulesAction.php
-
-### Complessità / dimensione classi da rivedere
-
-- Modules/Job/app/Filament/Columns/ScheduleArguments.php:58                                         CyclomaticComplexity      The method formatArrayTags() has a Cyclomatic Complexity of 10. The configured cyclomatic complexity threshold is 10.
-- Modules/Job/app/Filament/Tables/Columns/ScheduleArguments.php:56                                  CyclomaticComplexity      The method formatArrayTags() has a Cyclomatic Complexity of 10. The configured cyclomatic complexity threshold is 10.
-- Modules/Job/app/Models/Schedule.php:182                                                           CyclomaticComplexity     
->>>>>>> .merge_file_RrDvBV
 
 ## ⚙️ Job Module - Code Quality Analysis Report
 

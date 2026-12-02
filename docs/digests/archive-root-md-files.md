@@ -7,7 +7,6 @@ qmd: "digest ceiling 100 archive-root-md-files"
 
 # Digest root-md-files
 
-<<<<<<< .merge_file_zKb4qM
 Sorgenti fuse da `root-md-files/` (11 file):
 
 - `root-md-files/optimization.md` — optimization
@@ -21,8 +20,3 @@ Sorgenti fuse da `root-md-files/` (11 file):
 - `root-md-files/progress.md` — progress
 - `root-md-files/test3.md` — test3
 - `root-md-files/links.md` — links
-=======
-Sorgenti fuse da `root-md-files/` (1 file):
-
-- `root-md-files/testing.md` — Job Module Testing
->>>>>>> .merge_file_Hfh2XW
