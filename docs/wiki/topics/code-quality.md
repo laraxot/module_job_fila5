@@ -11,41 +11,6 @@ Sintesi automatica di 8 documenti (chiave `code-quality`).
 
 ## ⚙️ Job Module - Code Quality Analysis Report
 
-_Fonte: `analysis/archive/code-quality-analysis-2.md`_
-
-# ⚙️ Job Module - Code Quality Analysis Report
-
-**Date**: 2025-11-11
-**Tools Used**: PHPStan Level 10, PHPMD
-**Status**: **CRITICAL** - Syntax errors preventing analysis
-
-## Executive Summary
-
-The Job module has **severe syntax errors** in policy files that prevent both PHPStan and PHPMD from running. These errors must be fixed immediately before any meaningful code quality analysis can be performed.
-
-## Critical Issues Found
-
-### 1. **Syntax Errors Blocking Analysis**
-- **PHPStan**: 14 syntax errors in `FrequencyPolicy.php`
-- **PHPMD**: Syntax error in `TaskCommentPolicy.php`
-- Both tools unable to complete analysis due to parsing failures
-
-### 2. **Known Issues from Partial PHPMD Analysis**
-- **Static Access Violations**: Artisan facade, Webmozart assertions
-- **Naming Convention Issues**: Non-camelCase variables, short variable names
-- **Design Pattern Issues**: Boolean flags, if statement assignments
-
-## Root Cause Analysis
-
-### 1. **Policy File Corruption**
-- Multiple `public` keywords in unexpected positions
-- Malformed method declarations
-- Possible git merge conflicts or file corruption
-
-### 2. **Common Patterns in Partial Analysis**
-
-## ⚙️ Job Module - Code Quality Analysis Report
-
 _Fonte: `analysis/archive/code-quality-analysis.md`_
 
 # ⚙️ Job Module - Code Quality Analysis Report
@@ -140,6 +105,41 @@ Report locale (2026-07-17). Metodo: `phpstan analyse` livello max, `phpmd` (rule
 - Modules/Job/app/Filament/Columns/ScheduleArguments.php:58                                         CyclomaticComplexity      The method formatArrayTags() has a Cyclomatic Complexity of 10. The configured cyclomatic complexity threshold is 10.
 - Modules/Job/app/Filament/Tables/Columns/ScheduleArguments.php:56                                  CyclomaticComplexity      The method formatArrayTags() has a Cyclomatic Complexity of 10. The configured cyclomatic complexity threshold is 10.
 - Modules/Job/app/Models/Schedule.php:182                                                           CyclomaticComplexity     
+
+## ⚙️ Job Module - Code Quality Analysis Report
+
+_Fonte: `wiki/analysis/archive/code-quality-analysis-2.md`_
+
+# ⚙️ Job Module - Code Quality Analysis Report
+
+**Date**: 2025-11-11
+**Tools Used**: PHPStan Level 10, PHPMD
+**Status**: **CRITICAL** - Syntax errors preventing analysis
+
+## Executive Summary
+
+The Job module has **severe syntax errors** in policy files that prevent both PHPStan and PHPMD from running. These errors must be fixed immediately before any meaningful code quality analysis can be performed.
+
+## Critical Issues Found
+
+### 1. **Syntax Errors Blocking Analysis**
+- **PHPStan**: 14 syntax errors in `FrequencyPolicy.php`
+- **PHPMD**: Syntax error in `TaskCommentPolicy.php`
+- Both tools unable to complete analysis due to parsing failures
+
+### 2. **Known Issues from Partial PHPMD Analysis**
+- **Static Access Violations**: Artisan facade, Webmozart assertions
+- **Naming Convention Issues**: Non-camelCase variables, short variable names
+- **Design Pattern Issues**: Boolean flags, if statement assignments
+
+## Root Cause Analysis
+
+### 1. **Policy File Corruption**
+- Multiple `public` keywords in unexpected positions
+- Malformed method declarations
+- Possible git merge conflicts or file corruption
+
+### 2. **Common Patterns in Partial Analysis**
 
 ## ⚙️ Job Module - Code Quality Analysis Report
 

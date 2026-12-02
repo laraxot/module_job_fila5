@@ -31,7 +31,7 @@ _Fonte: `00-index.md`_
 ## 📊 **Monitoring & Reports**
 - 📈 **[Job Monitor UI](./filament.md)** - Dashboard di monitoraggio in Filament.
 - 📄 **[PDF Reports](./job-reports.md)** - Generazione di log e statistiche in PDF (HTML2PDF).
-- 🔗 **[Soketi & Socket.io](resources.md)** - Real-time monitoring tramite websocket.
+- 🔗 **[Soketi & Socket.io](./soketi.md)** - Real-time monitoring tramite websocket.
 
 ## 🧪 **Qualità e Sviluppo**
 - ✅ **[PHPStan Level 10](./phpstan-level-10-compliance.md)** - Conformità e fix specifici.
@@ -39,7 +39,7 @@ _Fonte: `00-index.md`_
 - 🧹 **[PHPMD & Complexity](./cyclomatic-complexity-report.md)** - Analisi della pulizia del codice.
 
 ## 📦 **Pacchetti Composer**
-- [Riferimento](../../../../bashscripts/ai/wiki/memories/migrations-composer-modules.md) | [Inventario 312 pacchetti](../../../../docs/architecture/composer-packages-full-inventory.md) - Nessuna dipendenza dirett
+- [Riferimento](../../../../docs/composer-packages-reference.md) | [Inventario 312 pacchetti](../../../../docs/architecture/composer-packages-full-inventory.md) - Nessuna dipendenza diretta; usa Xot, spipu/html2pd
 
 ## Indice BMAD — Job
 
@@ -50,13 +50,13 @@ _Fonte: `bmad/00-index.md`_
 - [Purpose](./purpose.md)
 - [Audit](./audit.md)
 - [Audit dettagliato](./audits/job-audit.md)
-- [Architettura](../architecture.md)
+- [Architettura](./architecture.md)
 - [Decision log](./decision-log.md)
 - [Epics](./epics.md)
 - [Brainstorming](./brainstorming.md)
 - [Piano di miglioramento](./piano-miglioramento.md)
 - [ECC audit](../ecc/job-ecc-audit.md)
-- [Story audit modulo](stories/0006-module-bmad-audit.story.md)
+- [Story audit modulo](./stories/module-bmad-audit.story.md)
 - [ECC](../ecc/00-index.md)
 - [Purpose root](../purpose.md)
 
@@ -103,15 +103,15 @@ _Fonte: `wiki/00-index.md`_
 ## 🎯 **Lettura Essenziale**
 1. [README.md](README.md) - Panoramica completa, Multi-Queue e Scheduling.
 2. [roadmap.md](./roadmap.md) - Visione evolutiva e obiettivi 2026.
-3. [philosophy-3.md](../../../Lang/docs/philosophy-3.md) - La gestione "Zen" dei flussi asincroni.
+3. [philosophy.md](./philosophy.md) - La gestione "Zen" dei flussi asincroni.
 
 ## 🏗️ **Core Logic & Services**
-- ⚡ **[Queue Management](../../../Notify/docs/queueable-action-2.md)** - Guida alla gestione delle code e dei worker.
+- ⚡ **[Queue Management](./queueable-action.md)** - Guida alla gestione delle code e dei worker.
 - 🕒 **[Scheduling System](./schedule.md)** - Configurazione di cron job e task pianificati.
 - 🧬 **[Batch Processing](./analysis.md)** - Elaborazione massiva di job concatenati.
 
 ## 📊 **Monitoring & Reports**
-- 📈 **[Job Monitor UI](../../../Activity/docs/filament.md)** - Dashboard di monitoraggio in Filament.
+- 📈 **[Job Monitor UI](./filament.md)** - Dashboard di monitoraggio in Filament.
 - 📄 **[PDF Reports](./job-reports.md)** - Generazione di log e statistiche in PDF (HTML2PDF).
 - 🔗 **[Soketi & Socket.io](./soketi.md)** - Real-time monitoring tramite websocket.
 
@@ -121,4 +121,7 @@ _Fonte: `wiki/00-index.md`_
 - 🧹 **[PHPMD & Complexity](./cyclomatic-complexity-report.md)** - Analisi della pulizia del codice.
 
 ## 📦 **Pacchetti Composer**
-- [Riferimento composer packages](../../../../../bashscripts/ai/wiki/memories/migrations-composer-modules.md#composer-packages-reference) - Nessuna dipe
+- [Riferimento composer packages](../../../../bashscripts/ai/wiki/memories/composer-packages-reference.md) - Nessuna dipendenza diretta; usa Xot, spipu/html2pdf (via Xot)
+
+## 🔗 **Moduli Correlati**
+- [Xot](../../xot

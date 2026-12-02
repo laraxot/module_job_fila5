@@ -4,7 +4,7 @@ type: ecc-audit
 status: review
 updated: 2026-11-16
 module: Job
-qmd: "ECC audit Job checklist security-review clean-code verification-loop inventario misurato finding scheduler policy"
+qmd: "ECC audit Job verification security testing laravel checklist security-review clean-code verification-loop inventario misurato finding scheduler policy"
 related:
   - ./00-index.md
   - ../bmad/audits/job-audit.md

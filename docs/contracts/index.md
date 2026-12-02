@@ -1,36 +1,32 @@
 ---
-title: "INDEX contratti — Job"
+title: "Indice operativo dei contratti — Job"
 type: index
 module: Job
 status: active
-created: 2026-11-23
-updated: 2026-11-24
-qmd: "job contracts index copertura invarianti backlog"
+updated: 2026-11-26
 ---
 
-# Indice dei contratti — Job
+# Indice operativo dei contratti — Job
 
-Copertura = `coperto` solo se per ogni ID esiste `->group('<ID>')` nei test del modulo
-(verifica: `rg -n "group\('<ID>'\)" laravel/Modules/Job/tests`, nessun risultato per questi ID).
+Registro generato dai contratti presenti in questa cartella (ADR 0012 di Xot). Copertura = invarianti con `->group('<ID>')` in `tests/` del modulo, contate il 2026-11-26. Comandi da `laravel/`; un gruppo = una promessa: `vendor/bin/pest Modules/Job/tests --group=<ID>`.
 
-| Operazione | Contract | Classe | Invarianti | Copertura | Comando |
+| Operazione | Contratto | Classe | Invarianti | Copertura | Comando di esempio |
 |---|---|---|---|---|---|
-| Invalidare la cache degli schedule | [clear-schedule-cache-action](clear-schedule-cache-action.md) | `Modules\Job\Actions\Schedule\ClearScheduleCacheAction` | JOB-CACHE-INV-1, JOB-CACHE-INV-2 | non coperto | `vendor/bin/pest --group=JOB-CACHE-INV-1` |
-| Ammettere un comando Artisan dal pannello | [assert-allowed-artisan-command-action](assert-allowed-artisan-command-action.md) | `Modules\Job\Actions\Console\AssertAllowedArtisanCommandAction` | JOB-CMD-INV-1, JOB-CMD-INV-2 | non coperto (test esistenti senza group) | `vendor/bin/pest --group=JOB-CMD-INV-1` |
-| Costruire il comando del worker | [build-queue-worker-command-action](build-queue-worker-command-action.md) | `Modules\Job\Actions\BuildQueueWorkerCommandAction` | JOB-WORKER-INV-1, JOB-WORKER-INV-2 | non coperto (test esistenti senza group) | `vendor/bin/pest --group=JOB-WORKER-INV-1` |
+| AssertAllowedArtisanCommandAction | [assert-allowed-artisan-command-action](assert-allowed-artisan-command-action.md) | `Modules\Job\Actions\Console\AssertAllowedArtisanCommandAction` | JOB-ARTISAN-INV-1..2 | dimostrate 2/2 | `vendor/bin/pest Modules/Job/tests --group=JOB-ARTISAN-INV-1` |
+| BuildQueueWorkerCommandAction | [build-queue-worker-command-action](build-queue-worker-command-action.md) | `Modules\Job\Actions\BuildQueueWorkerCommandAction` | JOB-WORKER-CMD-INV-1..3 | dimostrate 2/3 | `vendor/bin/pest Modules/Job/tests --group=JOB-WORKER-CMD-INV-1` |
+| ExecuteTaskAction | [execute-task-action](execute-task-action.md) | `Modules\Job\Actions\ExecuteTaskAction` | JOB-EXEC-INV-1 | dimostrate 0/1 | `vendor/bin/pest Modules/Job/tests --group=JOB-EXEC-INV-1` |
+| DummyAction | [dummy-action](dummy-action.md) | `Modules\Job\Actions\DummyAction` | JOB-DUMMY-INV-1 | dimostrate 0/1 | `vendor/bin/pest Modules/Job/tests --group=JOB-DUMMY-INV-1` |
+| Schedule\ClearScheduleCacheAction | [clear-schedule-cache-action](clear-schedule-cache-action.md) | `Modules\Job\Actions\Schedule\ClearScheduleCacheAction` | JOB-SCHEDCACHE-INV-1..2 | dimostrate 0/2 | `vendor/bin/pest Modules/Job/tests --group=JOB-SCHEDCACHE-INV-1` |
+| ClearScheduleCacheAction (radice, deprecata) | [root-clear-schedule-cache-action](root-clear-schedule-cache-action.md) | `Modules\Job\Actions\ClearScheduleCacheAction` | JOB-SCHEDCACHE-ROOT-INV-1 | dimostrate 0/1 | `vendor/bin/pest Modules/Job/tests --group=JOB-SCHEDCACHE-ROOT-INV-1` |
+| Schedule\GetActiveSchedulesAction | [get-active-schedules-action](get-active-schedules-action.md) | `Modules\Job\Actions\Schedule\GetActiveSchedulesAction` | JOB-ACTIVESCHED-INV-1..3 | dimostrate 0/3 | `vendor/bin/pest Modules/Job/tests --group=JOB-ACTIVESCHED-INV-1` |
+| GetActiveSchedulesAction (radice, deprecata) | [root-get-active-schedules-action](root-get-active-schedules-action.md) | `Modules\Job\Actions\GetActiveSchedulesAction` | JOB-ACTIVESCHED-ROOT-INV-1 | dimostrate 0/1 | `vendor/bin/pest Modules/Job/tests --group=JOB-ACTIVESCHED-ROOT-INV-1` |
+| GetTaskCommandsAction | [get-task-commands-action](get-task-commands-action.md) | `Modules\Job\Actions\GetTaskCommandsAction` | JOB-TASKCMD-INV-1..2 | dimostrate 0/2 | `vendor/bin/pest Modules/Job/tests --group=JOB-TASKCMD-INV-1` |
+| GetTaskFrequenciesAction | [get-task-frequencies-action](get-task-frequencies-action.md) | `Modules\Job\Actions\GetTaskFrequenciesAction` | JOB-FREQ-INV-1..2 | dimostrate 2/2 | `vendor/bin/pest Modules/Job/tests --group=JOB-FREQ-INV-1` |
+| GetCommandArgumentsActions | [get-command-arguments-actions](get-command-arguments-actions.md) | `Modules\Job\Actions\Command\GetCommandArgumentsActions` | JOB-CMDARGS-INV-1..2 | dimostrate 1/2 | `vendor/bin/pest Modules/Job/tests --group=JOB-CMDARGS-INV-1` |
+| GetCommandOptionsActions | [get-command-options-actions](get-command-options-actions.md) | `Modules\Job\Actions\Command\GetCommandOptionsActions` | JOB-CMDOPTS-INV-1..2 | dimostrate 1/2 | `vendor/bin/pest Modules/Job/tests --group=JOB-CMDOPTS-INV-1` |
+| GetCommandsAction | [get-commands-action](get-commands-action.md) | `Modules\Job\Actions\Command\GetCommandsAction` | JOB-CMDLIST-INV-1..3 | dimostrate 0/3 | `vendor/bin/pest Modules/Job/tests --group=JOB-CMDLIST-INV-1` |
+| GetJobStatusCommandsAction | [get-job-status-commands-action](get-job-status-commands-action.md) | `Modules\Job\Actions\Console\GetJobStatusCommandsAction` | JOB-JSTATCMD-INV-1 | dimostrate 0/1 | `vendor/bin/pest Modules/Job/tests --group=JOB-JSTATCMD-INV-1` |
+| GetQueueSubcommandsAction | [get-queue-subcommands-action](get-queue-subcommands-action.md) | `Modules\Job\Actions\Console\GetQueueSubcommandsAction` | JOB-QSUB-INV-1 | dimostrate 0/1 | `vendor/bin/pest Modules/Job/tests --group=JOB-QSUB-INV-1` |
+| GetScheduleStatusCommandsAction | [get-schedule-status-commands-action](get-schedule-status-commands-action.md) | `Modules\Job\Actions\Console\GetScheduleStatusCommandsAction` | JOB-SSTATCMD-INV-1 | dimostrate 0/1 | `vendor/bin/pest Modules/Job/tests --group=JOB-SSTATCMD-INV-1` |
 
-I comandi `--group` restituirebbero zero test finche' i gruppi non sono aggiunti ai test (fuori scope docs).
-
-## Note
-
-- Marker `@contract` presente solo in `Actions/Schedule/ClearScheduleCacheAction.php`; mancante in `AssertAllowedArtisanCommandAction` e `BuildQueueWorkerCommandAction` (fuori scope docs).
-- `Actions/ClearScheduleCacheAction.php` (root) e' un duplicato `@deprecated` dichiarato nel suo docblock: il contract vale per la versione `Schedule\`.
-
-## Backlog contract
-
-Action ad alto rischio senza contract:
-
-- `laravel/Modules/Job/app/Actions/ExecuteTaskAction.php`: lancia sempre `BadMethodCallException` («not implemented yet»); contract da scrivere quando sara' implementata.
-- `laravel/Modules/Job/app/Actions/Schedule/GetActiveSchedulesAction.php`: legge/popola la cache con `rememberForever` (accoppiata al contract della cache).
-
-Totale Action nel modulo: 16 file in `app/Actions` (`find app/Actions -name '*.php' | wc -l`), di cui 3 con contract.
+Totale: 28 invarianti, 8 dimostrate da un test con group.
