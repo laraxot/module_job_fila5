@@ -107,8 +107,10 @@ describe('Job execute coverage — Filament resources', function (): void {
             // called statically". Si istanza la Resource, come fanno gli altri
             // test del modulo (es. Modules/Cms PageResourceTest).
             /** @var class-string<XotBaseResource> $classe */
-            $schema = (new $classe)->getFormSchemaOld();
-            Assert::assertIsArray($schema);
+            // La chiamata stessa e' il coverage dello schema: il tipo di
+            // ritorno (array) rende ogni assert sul valore una tautologia per
+            // PHPStan level max.
+            (new $classe)->getFormSchemaOld();
             Assert::assertNotEmpty($classe::getPages());
             Assert::assertTrue(class_exists($classe::getModel()));
         }

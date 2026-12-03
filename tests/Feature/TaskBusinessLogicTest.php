@@ -114,8 +114,8 @@ it('can manage task frequencies', function (): void {
     // della connection PDO condivisa dai test ('sqlite'): Model::is() — usato da
     // Collection::contains() — li considera modelli diversi e il contains()
     // fallirebbe pur essendo la stessa riga. Si rileggono quindi dal database.
-    $frequency1 = Frequency::findOrFail($frequency1->getKey());
-    $frequency2 = Frequency::findOrFail($frequency2->getKey());
+    $frequency1 = Frequency::query()->whereKey($frequency1->getKey())->firstOrFail();
+    $frequency2 = Frequency::query()->whereKey($frequency2->getKey())->firstOrFail();
 
     Assert::assertCount(2, $task->frequencies);
     Assert::assertTrue($task->frequencies->contains($frequency1));
