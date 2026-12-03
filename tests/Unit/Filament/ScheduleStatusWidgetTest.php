@@ -10,7 +10,7 @@ use PHPUnit\Framework\Assert;
 uses(TestCase::class);
 
 test('ScheduleStatusWidget espone solo comandi schedule in whitelist', function (): void {
-    $kernel = Mockery::mock(Kernel::class);
+    $kernel = \Mockery::mock(Kernel::class);
     $kernel->shouldReceive('call')->never();
     app()->instance(Kernel::class, $kernel);
 

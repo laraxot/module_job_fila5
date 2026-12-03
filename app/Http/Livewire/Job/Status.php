@@ -201,7 +201,9 @@ class Status extends Component
     public function dummyAction(): void
     {
         for ($i = 0; $i < 1000; $i++) {
-            app(DummyAction::class)->onQueue()->execute();
+            /** @var \Modules\Job\Actions\DummyAction $action */
+            $action = app(DummyAction::class)->onQueue();
+            $action->execute();
         }
 
         session()->flash('message', '1000 dummy Action');
