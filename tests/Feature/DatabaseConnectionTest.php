@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Modules\Job\Tests\TestCase;
 
 uses(TestCase::class);
@@ -16,6 +17,9 @@ test('database connection works', function () {
 test('can create a simple database record without model', function () {
     // Test direct database insert without using Eloquent models
     $result = DB::table('users')->insert([
+        // users.id è varchar NOT NULL (HasUuids su BaseUser): senza id l'insert
+        // fallisce con "NOT NULL constraint failed: users.id".
+        'id' => (string) Str::uuid(),
         'name' => 'Test User',
         'email' => 'test@example.com',
         'password' => 'password123',
