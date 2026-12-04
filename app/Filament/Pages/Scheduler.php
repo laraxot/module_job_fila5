@@ -10,6 +10,7 @@ use Modules\Job\Filament\Resources\FailedJobResource;
 use Modules\Job\Filament\Resources\JobResource;
 use Modules\Xot\Filament\Pages\XotBasePage;
 use Modules\Xot\Filament\Traits\NavigationLabelTrait;
+use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 
 /**
  * Pianificazione: i comandi pianificati nel codice da tutti i moduli (lo Schedule di Laravel), quando ripartono, se lo
@@ -23,6 +24,8 @@ final class Scheduler extends XotBasePage
 {
     // Etichetta, gruppo, icona e ordine nel menu dal file di lingua della pagina.
     use NavigationLabelTrait;
+
+    use SuperAdminOnlyTrait;
 
     protected static ?string $slug = 'scheduler';
 
