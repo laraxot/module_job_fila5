@@ -44,23 +44,6 @@ PHPStan + Pest, aggiornamento docs/QMD. Dettaglio: [audit profondo](../bmad/audi
 | `documentation-sync` | **fatto in questo giro** | gap-fill purpose/architecture/decision-log/epics/brainstorming; 101/625 `.md` senza frontmatter |
 | `context-engineering` | ok | story 12.1 riaperta dal decision-log (D-4) |
 
-## Input misurato (2026-11-16)
-
-ECC non sostituisce `AGENTS.md`/BMAD. Ogni finding: story BMAD, lock, fix alla causa,
-PHPStan + Pest, aggiornamento docs/QMD. Dettaglio: [audit profondo](../bmad/audits/job-audit.md).
-
-## Checklist (stato misurato 2026-11-16)
-
-| Skill ECC | Stato | Evidenza |
-|---|---|---|
-| `clean-code` | **aperto** | 1 Service morto (`ScheduleService`), 2 coppie di Action duplicate, junk `.aaa`/`.pid`/`.backup`, `Config/` vs `config/` |
-| `security-review` | **P0-1 chiuso; resta P0-2 + P1** | E1: deny-default + JobResource senza create; Livewire Status allowlist; scheduler D-2 e widget guard aperti |
-| `laravel-verification` | **aperto** | scheduler non cablato (`JobServiceProvider.php:38,48-66`); `ExecuteTaskAction.php:18` stub |
-| `verification-loop` | PHPStan: 0 errori — Pest: parziale (17 pass su `JobStatusAuthorizationTest`) | |
-| `tdd-workflow` | **aperto** | 0 `Livewire::test`; `migrate:fresh` non mockato in `ScheduleStatusWidgetTest.php:14` |
-| `documentation-sync` | **fatto in questo giro** | gap-fill purpose/architecture/decision-log/epics/brainstorming; 101/625 `.md` senza frontmatter |
-| `context-engineering` | ok | story 12.1 riaperta dal decision-log (D-4) |
-
 ## Inventario misurato
 
 | Voce | N |

@@ -222,7 +222,6 @@ $avgTime = $jobMonitor->getAverageProcessingTime();
 - [Activity Module](../../Activity/docs/index.md) - Activity logging
 - [Notify Module](../../Notify/docs/index.md) - Notification system
 - [User Module](../../User/docs/readme.md) - User authentication and management
-- [User Module](../../User/docs/README.md) - User authentication and management
 
 ## Troubleshooting
 Common issues and solutions:
@@ -234,6 +233,27 @@ Common issues and solutions:
 
 ## Mappa delle cartelle
 
+Elenco generato dall'audit qualita' (issue #64): ogni cartella di `docs/` con il numero di file `.md`.
+Le cartelle di import grezzo (`raw/`, `root-*-files/`), immagini e log sono escluse.
+
+| Cartella | File .md |
+|---|---|
+| [`analysis/`](analysis/) | 2 |
+| [`bmad/`](bmad/index.md) | 33 |
+| [`components/`](components/) | 1 |
+| [`concepts/`](concepts/) | 1 |
+| [`ecc/`](ecc/) | 2 |
+| [`epics/`](epics/) | 1 |
+| [`investigation/`](investigation/) | 1 |
+| [`legacy/`](legacy/) | 10 |
+| [`llm-wiki/`](llm-wiki/index.md) | 4 |
+| [`packages/`](packages/) | 4 |
+| [`performance/`](performance/) | 1 |
+| [`providers/`](providers/) | 1 |
+| [`roadmap/`](roadmap/index.md) | 27 |
+| [`stories/`](stories/) | 29 |
+| [`tasks/`](tasks/) | 4 |
+| [`wiki/`](wiki/index.md) | 54 |
 Elenco aggiornato al cleanup docs (issue #65): ogni cartella di `docs/` con il numero di file `.md` (2026-11-26: 99 file totali, tetto 100).
 
 | Cartella | File .md |
