@@ -24,7 +24,6 @@ final class Scheduler extends XotBasePage
 {
     // Etichetta, gruppo, icona e ordine nel menu dal file di lingua della pagina.
     use NavigationLabelTrait;
-
     use SuperAdminOnlyTrait;
 
     protected static ?string $slug = 'scheduler';
