@@ -29,8 +29,6 @@ final class Scheduler extends XotBasePage
 
     protected static ?string $slug = 'scheduler';
 
-    protected string $view = 'job::filament.pages.scheduler';
-
     public function getTitle(): string
     {
         return trans('job::scheduler.title');
