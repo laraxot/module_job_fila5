@@ -11,6 +11,4 @@ class JobMonitor extends XotBasePage
 {
     // Etichetta, gruppo, icona e ordine nel menu dal file di lingua della pagina.
     use NavigationLabelTrait;
-
-    protected string $view = 'job::filament.pages.job-monitor';
 }

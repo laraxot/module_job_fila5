@@ -21,8 +21,6 @@ class JobStatus extends XotBasePage
 
     public string $out = '';
 
-    protected string $view = 'job::filament.pages.job-status';
-
     public function getHeaderWidgets(): array
     {
         return [
