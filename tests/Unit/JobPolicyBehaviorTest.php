@@ -30,7 +30,6 @@ use Modules\Job\Models\TaskComment;
 use Modules\Job\Rules\Corn;
 use Modules\Job\Tests\TestCase;
 use Modules\Xot\Contracts\UserContract;
-use Modules\Xot\Tests\XotBaseTestCase;
 use PHPUnit\Framework\Assert;
 
 uses(TestCase::class)->group('no-job-db');
@@ -44,17 +43,17 @@ function jobBehaviorUser(array $permissions = [], array $roles = [], bool $ownsT
 {
     /** @var MockInterface&UserContract $user */
     $user = Mockery::mock(UserContract::class);
-    XotBaseTestCase::singleExpectation($user, 'hasPermissionTo')
+    TestCase::singleExpectation($user, 'hasPermissionTo')
         ->andReturnUsing(static fn (string $permission): bool => in_array($permission, $permissions, true));
-    XotBaseTestCase::singleExpectation($user, 'hasRole')
+    TestCase::singleExpectation($user, 'hasRole')
         ->andReturnUsing(static function (array|string $richiesti) use ($roles): bool {
             /** @var list<string> $normalizzati */
             $normalizzati = is_array($richiesti) ? $richiesti : [$richiesti];
 
             return array_intersect($normalizzati, $roles) !== [];
         });
-    XotBaseTestCase::singleExpectation($user, 'ownsTeam')->andReturn($ownsTeam);
-    XotBaseTestCase::singleExpectation($user, 'belongsToTeam')->andReturn($belongsToTeam);
+    TestCase::singleExpectation($user, 'ownsTeam')->andReturn($ownsTeam);
+    TestCase::singleExpectation($user, 'belongsToTeam')->andReturn($belongsToTeam);
 
     return $user;
 }

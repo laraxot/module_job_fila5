@@ -4,8 +4,21 @@ type: module-readme
 module: Job
 status: active
 created: 2026-09-14
-updated: 2026-11-26
-tags: [module, laraxot, job, queue, async, scheduler]
+updated: 2026-10-07
+tags: [module, laraxot, job, queue, async, retries, scheduler]
+qmd: "job queue async actions retries scheduler module documentation"
+issues:
+  - "https://github.com/laraxot/module_job_fila5/issues/54"
+  - "https://github.com/laraxot/module_job_fila5/issues/59"
+discussions:
+  - "https://github.com/laraxot/module_job_fila5/discussions/55"
+related:
+  - "./docs/"
+  - "./docs/architecture.md"
+  - "./docs/bmad/livewire-inventory.md"
+  - "./docs/stories/12.1.retire-job-http-livewire.story.md"
+  - "./docs/stories/02.job-merge-conflict-resolution.story.md"
+sources: []
 ---
 
 <p align="center">
@@ -51,7 +64,8 @@ il progetto ospitante decide branding, ruoli, notifiche e configurazione.
 - [Manuale utente](docs/manuals/manuale-utente.md)
 - [Contratti](docs/contracts/) · [ADR](docs/adr/) · [Story BMAD](docs/stories/)
 
-## Sviluppo
+Ultimo esito noto: PHPStan su `Modules/Job` exit 0 dopo la risoluzione dei marker
+di merge (story [02.Job-merge-conflict-resolution](docs/stories/0002-job-merge-conflict-resolution.story.md)).
 
 - Branch di lavoro: `dev`. I test girano nel contesto dell'app Laravel
   ospitante (`vendor/bin/pest Modules/Job`, `phpstan analyse Modules/Job`).

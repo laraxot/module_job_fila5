@@ -12,7 +12,6 @@ use Modules\Job\Actions\Command\GetCommandsAction;
 use Modules\Job\Datas\CommandData;
 use Modules\Job\Filament\Resources\ScheduleResource\Schemas\ScheduleForm;
 use Modules\Job\Tests\TestCase;
-use Modules\Xot\Tests\XotBaseTestCase;
 use PHPUnit\Framework\Assert;
 use Spatie\LaravelData\DataCollection;
 
@@ -43,7 +42,7 @@ describe('ScheduleForm coverage', function (): void {
 
         /** @var MockInterface&GetCommandsAction $action */
         $action = Mockery::mock(GetCommandsAction::class);
-        XotBaseTestCase::singleExpectation($action, 'execute')->andReturn($commands);
+        TestCase::singleExpectation($action, 'execute')->andReturn($commands);
         app()->instance(GetCommandsAction::class, $action);
 
         $schema = (new ScheduleForm)->getFormSchema();
