@@ -268,7 +268,7 @@ return [
     'plural_label' => 'Schedule (Plurale)',
     'actions' => [
         'create' => [
-            'label' => 'Crea Schedule',
+            'label' => 'Nuova pianificazione',
         ],
         'edit' => [
             'label' => 'Modifica Schedule',
@@ -318,6 +318,18 @@ return [
         'reorder' => [
             'label' => 'reorder',
         ],
+<<<<<<< .merge_file_YGcDcP
+=======
+        'applyTableColumnManager' => [
+            'label' => 'applyTableColumnManager',
+        ],
+        'openColumnManager' => [
+            'label' => 'openColumnManager',
+        ],
+        'resetColumnManager' => [
+            'label' => 'resetColumnManager',
+        ],
+>>>>>>> .merge_file_8IGaYy
     ],
     'crud_widget' => [
         'heading' => 'Attività pianificate',

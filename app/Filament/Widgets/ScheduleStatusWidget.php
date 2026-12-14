@@ -15,11 +15,13 @@ use Modules\Xot\Filament\Widgets\XotBaseWidget;
 class ScheduleStatusWidget extends XotBaseWidget
 {
     use SuperAdminOnlyTrait;
+<<<<<<< .merge_file_hTloUP
 
     public string $out = '';
+=======
+>>>>>>> .merge_file_w43rqH
 
-    /** @var view-string */
-    protected string $view = 'job::filament.widgets.schedule-status';
+    public string $out = '';
 
     protected int|string|array $columnSpan = 'full';
 
