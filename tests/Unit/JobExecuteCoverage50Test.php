@@ -50,6 +50,7 @@ use Modules\Job\Rules\Corn;
 use Modules\Job\Tests\TestCase;
 use Modules\Job\Traits\FormatSeconds;
 use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Filament\Resources\XotBaseResource;
 use PHPUnit\Framework\Assert;
 
 use function Safe\ob_get_clean;
@@ -101,8 +102,15 @@ describe('Job execute coverage — Filament resources', function (): void {
         ];
 
         foreach ($classi as $classe) {
-            $schema = $classe::getFormSchemaOld();
-            Assert::assertIsArray($schema);
+            // getFormSchemaOld() e' un metodo di istanza su XotBaseResource:
+            // chiamarlo staticamente solleva "Non-static method ... cannot be
+            // called statically". Si istanza la Resource, come fanno gli altri
+            // test del modulo (es. Modules/Cms PageResourceTest).
+            /** @var class-string<XotBaseResource> $classe */
+            // La chiamata stessa e' il coverage dello schema: il tipo di
+            // ritorno (array) rende ogni assert sul valore una tautologia per
+            // PHPStan level max.
+            (new $classe)->getFormSchemaOld();
             Assert::assertNotEmpty($classe::getPages());
             Assert::assertTrue(class_exists($classe::getModel()));
         }

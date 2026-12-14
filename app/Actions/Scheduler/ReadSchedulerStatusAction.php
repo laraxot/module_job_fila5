@@ -36,7 +36,11 @@ final class ReadSchedulerStatusAction
     {
         $path = RecordSchedulerHeartbeatAction::path();
         $beat = File::exists($path) ? trim(File::get($path)) : null;
-        $lastBeat = is_string($beat) && $beat !== '' ? Carbon::parse($beat) : null;
+        try {
+            $lastBeat = is_string($beat) && $beat !== '' ? Carbon::parse($beat) : null;
+        } catch (Throwable) {
+            $lastBeat = null;
+        }
         $connection = config('queue.default');
         $connection = is_string($connection) ? $connection : 'sync';
 
