@@ -185,9 +185,6 @@ return [
         'resetColumnManager' => [
             'label' => 'resetColumnManager',
         ],
-        'profile' => [
-            'label' => 'profile',
-        ],
     ],
     'messages' => [
         'no_failed_jobs' => 'Nessun job fallito',

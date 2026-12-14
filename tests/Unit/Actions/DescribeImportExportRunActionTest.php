@@ -8,7 +8,7 @@ use Modules\Job\Filament\Resources\FailedImportRowResource\Tables\FailedImportRo
 use Modules\Job\Models\Export;
 use Modules\Job\Models\Import;
 use Modules\Job\Tests\TestCase;
-use Modules\TechPlanner\Filament\Imports\ClientImporter;
+use Modules\Progressioni\Filament\Imports\CedDiffImporter;
 
 uses(TestCase::class);
 
@@ -25,7 +25,7 @@ function importRunLike(array $attributes): Import
     $import->setRawAttributes($attributes + [
         'id' => 1,
         'file_name' => 'Clienti_data.csv',
-        'importer' => ClientImporter::class,
+        'importer' => CedDiffImporter::class,
         'total_rows' => 691,
         'processed_rows' => 691,
         'successful_rows' => 691,
@@ -77,7 +77,7 @@ test('exports are described with the same columns', function (): void {
 });
 
 test('the subject is the model declared by the importer', function (): void {
-    $subject = app(DescribeImportExportRunAction::class)->subject(ClientImporter::class);
+    $subject = app(DescribeImportExportRunAction::class)->subject(CedDiffImporter::class);
 
     expect($subject)->toBeString()->not->toBe('');
 });

@@ -318,6 +318,15 @@ return [
         'reorder' => [
             'label' => 'reorder',
         ],
+        'applyTableColumnManager' => [
+            'label' => 'applyTableColumnManager',
+        ],
+        'openColumnManager' => [
+            'label' => 'openColumnManager',
+        ],
+        'resetColumnManager' => [
+            'label' => 'resetColumnManager',
+        ],
     ],
     'crud_widget' => [
         'heading' => 'Attività pianificate',

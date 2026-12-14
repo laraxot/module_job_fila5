@@ -32,21 +32,4 @@ return [
         'create' => ['label' => 'Nuovo'],
         'edit' => ['label' => 'Modifica'],
     ],
-    'actions' => [
-        'create' => [
-            'label' => 'create',
-        ],
-        'layout' => [
-            'label' => 'layout',
-        ],
-        'view' => [
-            'label' => 'view',
-        ],
-        'edit' => [
-            'label' => 'edit',
-        ],
-        'delete' => [
-            'label' => 'delete',
-        ],
-    ],
 ];

@@ -30,13 +30,29 @@ return [
     ],
     'actions' => [
         'layout' => [
-            'label' => 'layout',
+            'label' => 'Vista',
         ],
         'view' => [
-            'label' => 'view',
+            'label' => 'Dettaglio',
         ],
         'delete' => [
-            'label' => 'delete',
+            'label' => 'Elimina',
         ],
+        'created_at' => [
+            'label' => 'Messo in coda',
+        ],
+        'available_at' => [
+            'label' => 'Eseguibile da',
+        ],
+        'reserved_at' => [
+            'label' => 'Preso dal worker',
+        ],
+        'status' => [
+            'label' => 'Stato',
+        ],
+    ],
+    'filters' => [
+        'state' => ['label' => 'Stato'],
+        'queue' => ['label' => 'Coda'],
     ],
 ];

@@ -35,18 +35,4 @@ return [
         'edit' => ['label' => 'Modifica'],
         'delete' => ['label' => 'Elimina'],
     ],
-    'actions' => [
-        'prune_batches' => [
-            'label' => 'prune_batches',
-        ],
-        'view' => [
-            'label' => 'view',
-        ],
-        'edit' => [
-            'label' => 'edit',
-        ],
-        'delete' => [
-            'label' => 'delete',
-        ],
-    ],
 ];

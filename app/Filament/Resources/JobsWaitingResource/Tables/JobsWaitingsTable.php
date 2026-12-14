@@ -7,6 +7,7 @@ namespace Modules\Job\Filament\Resources\JobsWaitingResource\Tables;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Override;
 
 /**
  * Tabella della coda dei job in attesa (model JobsWaiting).
@@ -32,7 +33,6 @@ class JobsWaitingsTable extends XotBaseResourceTable
     /**
      * @return array<string, Column>
      */
-    #[Override]
     public function getTableColumns(): array
     {
         return [

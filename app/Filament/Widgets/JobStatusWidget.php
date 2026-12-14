@@ -177,6 +177,7 @@ class JobStatusWidget extends XotBaseWidget
 
         for ($i = 0; $i < 1000; $i++) {
             /** @var \Modules\Job\Actions\DummyAction $action */
+            /** @var DummyAction $action */
             $action = app(DummyAction::class)->onQueue();
             $action->execute();
         }

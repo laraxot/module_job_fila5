@@ -46,27 +46,4 @@ return [
         'forceDelete' => ['label' => 'Elimina definitivamente'],
         'view' => ['label' => 'Dettaglio'],
     ],
-    'actions' => [
-        'create' => [
-            'label' => 'create',
-        ],
-        'layout' => [
-            'label' => 'layout',
-        ],
-        'edit' => [
-            'label' => 'edit',
-        ],
-        'restore' => [
-            'label' => 'restore',
-        ],
-        'delete' => [
-            'label' => 'delete',
-        ],
-        'forceDelete' => [
-            'label' => 'forceDelete',
-        ],
-        'view' => [
-            'label' => 'view',
-        ],
-    ],
 ];
