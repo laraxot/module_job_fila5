@@ -36,11 +36,8 @@ class JobStatus extends XotBasePage
         'route:list' => false,
     ];
 
-<<<<<<< .merge_file_zsHywb
-=======
     public string $out = '';
 
->>>>>>> .merge_file_f0Rwrm
     public function getHeaderWidgets(): array
     {
         return [

@@ -176,11 +176,7 @@ class JobStatusWidget extends XotBaseWidget
         $this->authorizeSuperAdmin();
 
         for ($i = 0; $i < 1000; $i++) {
-<<<<<<< .merge_file_y9luOe
-            /** @var \Modules\Job\Actions\DummyAction $action */
-=======
             /** @var DummyAction $action */
->>>>>>> .merge_file_lk5Iha
             $action = app(DummyAction::class)->onQueue();
             $action->execute();
         }

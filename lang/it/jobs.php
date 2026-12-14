@@ -24,22 +24,6 @@ return [
             'label' => 'Tentativi',
             'max' => 'massimo :max',
         ],
-<<<<<<< .merge_file_YKPQ27
-        'status' => [
-            'label' => 'status',
-        ],
-    ],
-    'actions' => [
-        'layout' => [
-            'label' => 'layout',
-        ],
-        'view' => [
-            'label' => 'view',
-        ],
-        'delete' => [
-            'label' => 'delete',
-        ],
-=======
         'created_at' => ['label' => 'Messo in coda'],
         'available_at' => ['label' => 'Eseguibile da'],
         'reserved_at' => ['label' => 'Preso dal worker'],
@@ -53,6 +37,5 @@ return [
         'layout' => ['label' => 'Vista'],
         'view' => ['label' => 'Dettaglio'],
         'delete' => ['label' => 'Elimina'],
->>>>>>> .merge_file_nHmOEK
     ],
 ];

@@ -32,34 +32,6 @@ return [
             'confirm' => 'I job falliti vengono cancellati e non si possono più riprovare.',
             'done' => 'Job falliti eliminati',
         ],
-<<<<<<< .merge_file_9GkdpN
-        'uuid' => [
-            'label' => 'uuid',
-        ],
-        'payload' => [
-            'label' => 'payload',
-        ],
-        'exception' => [
-            'label' => 'exception',
-        ],
-    ],
-    'actions' => [
-        'retry_all' => [
-            'label' => 'retry_all',
-        ],
-        'delete_all' => [
-            'label' => 'delete_all',
-        ],
-        'view' => [
-            'label' => 'view',
-        ],
-        'edit' => [
-            'label' => 'edit',
-        ],
-        'delete' => [
-            'label' => 'delete',
-        ],
-=======
         'view' => ['label' => 'Dettaglio'],
         'edit' => ['label' => 'Modifica'],
         'delete' => ['label' => 'Elimina'],
@@ -72,6 +44,5 @@ return [
         'connection_refused' => 'Database o servizio non raggiungibile al momento dell\'esecuzione: se ora risponde, riprova.',
         'model_not_found' => 'Il record su cui lavorava il job non esiste più (cancellato prima dell\'esecuzione): riprovare non serve, elimina il job.',
         'timeout' => 'Il job ha superato il tempo o i tentativi: va reso più leggero o va alzato il timeout del worker.',
->>>>>>> .merge_file_5wqcS9
     ],
 ];

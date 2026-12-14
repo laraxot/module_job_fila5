@@ -318,8 +318,6 @@ return [
         'reorder' => [
             'label' => 'reorder',
         ],
-<<<<<<< .merge_file_YGcDcP
-=======
         'applyTableColumnManager' => [
             'label' => 'applyTableColumnManager',
         ],
@@ -329,7 +327,6 @@ return [
         'resetColumnManager' => [
             'label' => 'resetColumnManager',
         ],
->>>>>>> .merge_file_8IGaYy
     ],
     'crud_widget' => [
         'heading' => 'Attività pianificate',
