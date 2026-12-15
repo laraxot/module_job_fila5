@@ -189,6 +189,7 @@ return [
         'logout' => [
             'label' => 'logout',
         ],
+<<<<<<< .merge_file_Hgq72w
         'submit' => [
             'label' => 'submit',
         ],
@@ -201,6 +202,8 @@ return [
         'resetColumnManager' => [
             'label' => 'resetColumnManager',
         ],
+=======
+>>>>>>> .merge_file_GRuwg0
     ],
     'messages' => [
         'no_failed_jobs' => 'Nessun job fallito',

@@ -23,19 +23,52 @@ return [
         'attempts' => [
             'label' => 'Tentativi',
             'max' => 'massimo :max',
+<<<<<<< .merge_file_FJX71t
         ],
         'created_at' => ['label' => 'Messo in coda'],
         'available_at' => ['label' => 'Eseguibile da'],
         'reserved_at' => ['label' => 'Preso dal worker'],
         'status' => ['label' => 'Stato'],
+=======
+        ],
+        'status' => [
+            'label' => 'status',
+        ],
+    ],
+    'actions' => [
+        'layout' => [
+            'label' => 'Vista',
+        ],
+        'view' => [
+            'label' => 'Dettaglio',
+        ],
+        'delete' => [
+            'label' => 'Elimina',
+        ],
+        'created_at' => [
+            'label' => 'Messo in coda',
+        ],
+        'available_at' => [
+            'label' => 'Eseguibile da',
+        ],
+        'reserved_at' => [
+            'label' => 'Preso dal worker',
+        ],
+        'status' => [
+            'label' => 'Stato',
+        ],
+>>>>>>> .merge_file_1rU85R
     ],
     'filters' => [
         'state' => ['label' => 'Stato'],
         'queue' => ['label' => 'Coda'],
+<<<<<<< .merge_file_FJX71t
     ],
     'actions' => [
         'layout' => ['label' => 'Vista'],
         'view' => ['label' => 'Dettaglio'],
         'delete' => ['label' => 'Elimina'],
+=======
+>>>>>>> .merge_file_1rU85R
     ],
 ];

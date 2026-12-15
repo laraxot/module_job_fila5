@@ -256,6 +256,7 @@ return [
         'logout' => [
             'label' => 'logout',
         ],
+<<<<<<< .merge_file_KMTjbL
         'applyTableColumnManager' => [
             'label' => 'applyTableColumnManager',
         ],
@@ -265,6 +266,8 @@ return [
         'resetColumnManager' => [
             'label' => 'resetColumnManager',
         ],
+=======
+>>>>>>> .merge_file_O4uW7C
     ],
     'messages' => [
         'no_jobs' => 'Nessun Job Manager presente',
