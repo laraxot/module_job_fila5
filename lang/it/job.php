@@ -426,7 +426,6 @@ return [
         'logout' => [
             'label' => 'logout',
         ],
-<<<<<<< .merge_file_za9VBr
         'applyTableColumnManager' => [
             'label' => 'applyTableColumnManager',
         ],
@@ -436,8 +435,6 @@ return [
         'resetColumnManager' => [
             'label' => 'resetColumnManager',
         ],
-=======
->>>>>>> .merge_file_ifduXs
     ],
     'messages' => [
         'created' => 'Job creato con successo',
