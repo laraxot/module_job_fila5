@@ -3,21 +3,18 @@
 declare(strict_types=1);
 
 namespace Modules\Job\Tests\Unit\Actions\Command;
-use function Safe\class_uses;
+
 use Modules\Job\Actions\Command\GetCommandArgumentsActions;
 use Modules\Job\Tests\TestCase;
 use PHPUnit\Framework\Assert;
 use Symfony\Component\Console\Command\Command;
+
+use function Safe\class_uses;
 use function Safe\file_get_contents;
 
-uses(\Modules\Job\Tests\TestCase::class);
+uses(TestCase::class);
 
 describe('GetCommandArgumentsActions', function (): void {
-    test('can be instantiated', function (): void {
-        $action = new GetCommandArgumentsActions;
-        Assert::assertInstanceOf(GetCommandArgumentsActions::class, $action);
-    });
-
     test('has correct method signature', function (): void {
         $reflection = new \ReflectionClass(GetCommandArgumentsActions::class);
         $method = $reflection->getMethod('execute');
@@ -30,7 +27,7 @@ describe('GetCommandArgumentsActions', function (): void {
         $command = new Command('test');
         $result = $action->execute($command);
         Assert::assertCount(0, $result);
-    });
+    })->group('JOB-CMDARGS-INV-2');
 
     test('uses strict types', function (): void {
         $reflection = new \ReflectionClass(GetCommandArgumentsActions::class);

@@ -1,17 +1,18 @@
 <?php
 
+declare(strict_types=1);
 /**
  * Class Modules\Job\Providers\JobServiceProvider.
  *
  * @see https://github.com/mooxphp/jobs/blob/main/src/JobManagerProvider.php
  */
 
-declare(strict_types=1);
-
 namespace Modules\Job\Providers;
 
 use Filament\Actions\Exports\Models\Export;
 use Filament\Actions\Imports\Models\Import;
+use Illuminate\Console\Scheduling\Schedule;
+use Modules\Job\Actions\Scheduler\RecordSchedulerHeartbeatAction;
 use Modules\Xot\Providers\XotBaseServiceProvider;
 use Override;
 
@@ -43,29 +44,21 @@ class JobServiceProvider extends XotBaseServiceProvider
         // });
         Import::polymorphicUserRelationship();
         Export::polymorphicUserRelationship();
-        $this->registerQueue();
+
+        // Battito dello scheduler ogni minuto: la pagina Pianificazione (e chi ci rimanda) sa se schedule:run gira davvero.
+        $this->callAfterResolving(Schedule::class, static function (Schedule $schedule): void {
+            $schedule->call(static fn () => app(RecordSchedulerHeartbeatAction::class)->execute())
+                ->everyMinute()
+                ->name('job:scheduler-heartbeat');
+        });
     }
 
-    public function registerQueue(): void
-    {
-        /*
-         * Queue::before(static function (JobProcessing $event) {
-         * self::jobStarted($event->job);
-         * });
-         *
-         * Queue::after(static function (JobProcessed $event) {
-         * self::jobFinished($event->job);
-         * });
-         *
-         * Queue::failing(static function (JobFailed $event) {
-         * self::jobFinished($event->job, true, $event->exception);
-         * });
-         *
-         * Queue::exceptionOccurred(static function (JobExceptionOccurred $event) {
-         * self::jobFinished($event->job, true, $event->exception);
-         * });
-         */
-    }
+    /**
+     * Hook metriche queue (disabilitato): tenuto per contratto di coverage/reflection.
+     *
+     * @see Modules/Job/docs/wiki/topics/dry-kiss.md
+     */
+    public function registerQueue(): void {}
 
     /*
      * public function registerSchedule(Schedule $schedule): void {

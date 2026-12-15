@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Modules\Job\Filament\Columns;
 
+use Illuminate\Support\Collection;
+use Modules\Xot\Actions\Cast\SafeStringCastAction;
 use Modules\Xot\Filament\Tables\Columns\XotBaseTextColumn;
 use Webmozart\Assert\Assert;
 
 class ScheduleArguments extends XotBaseTextColumn
 {
-    protected string $view = 'job::filament.columns.schedule-arguments';
-
     protected bool $withValue = true;
 
     /**
@@ -57,11 +57,12 @@ class ScheduleArguments extends XotBaseTextColumn
      */
     protected function formatArrayTags(array $tags): array
     {
+        /** @var Collection<int|string, array<array-key, mixed>|bool|float|int|string|null> $collection */
         $collection = collect($tags);
 
         if ($this->withValue) {
             $collection = $collection->filter(
-                static function (mixed $value): bool {
+                static function (array|bool|float|int|string|null $value): bool {
                     if (! is_array($value)) {
                         return false;
                     }
@@ -73,17 +74,17 @@ class ScheduleArguments extends XotBaseTextColumn
 
         return $collection
             ->map(
-                function (mixed $value, int|string $key): string {
+                function (array|bool|float|int|string|null $value, int|string $key): string {
                     if ($this->withValue && is_array($value)) {
                         $name = isset($value['name']) && is_string($value['name'])
                             ? $value['name']
                             : (string) $key;
-                        $val = isset($value['value']) ? (string) Assert::scalar($value['value']) : '';
+                        $val = isset($value['value']) ? SafeStringCastAction::cast($value['value']) : '';
 
                         return $name.'='.$val;
                     }
 
-                    return (string) $key.'='.(string) Assert::scalar($value);
+                    return (string) $key.'='.SafeStringCastAction::cast($value);
                 },
             )
             ->values()

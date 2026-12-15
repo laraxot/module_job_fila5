@@ -10,6 +10,14 @@ use Modules\Job\Models\Schedule;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
 
+/**
+ * SUPERSEDED — duplicato flat. Usare {@see \Modules\Job\Actions\Schedule\GetActiveSchedulesAction}.
+ *
+ * @deprecated Prefer Modules\Job\Actions\Schedule\GetActiveSchedulesAction
+ * @see docs/contracts/root-get-active-schedules-action.md
+ *
+ * @contract docs/contracts/root-get-active-schedules-action.md
+ */
 class GetActiveSchedulesAction
 {
     use QueueableAction;
@@ -18,7 +26,7 @@ class GetActiveSchedulesAction
 
     public function __construct()
     {
-        Assert::string($modelClass = config('job::model'), '['.__LINE__.']['.class_basename($this).']');
+        Assert::string($modelClass = config('job::model', Schedule::class), '['.__LINE__.']['.class_basename($this).']');
 
         $model = app($modelClass);
         Assert::isInstanceOf($model, Schedule::class, '['.__LINE__.']['.class_basename($this).']');

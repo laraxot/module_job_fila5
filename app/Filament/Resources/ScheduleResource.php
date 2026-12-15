@@ -1,10 +1,9 @@
 <?php
 
+declare(strict_types=1);
 /**
  * @see https://github.com/husam-tariq/filament-database-schedule/blob/main/src/Filament/resources/ScheduleResource.php
  */
-
-declare(strict_types=1);
 
 namespace Modules\Job\Filament\Resources;
 
@@ -31,7 +30,7 @@ use Modules\Xot\Filament\Resources\XotBaseResource;
 use Override;
 use Spatie\LaravelData\DataCollection;
 use Webmozart\Assert\Assert;
-use Filament\Forms\Components\Field;
+
 class ScheduleResource extends XotBaseResource
 {
     protected static ?string $model = Schedule::class;
@@ -60,17 +59,8 @@ class ScheduleResource extends XotBaseResource
         ];
     }
 
-    /**
-
-
-     * @return array<string, mixed>
-
-
-     */
-
-
-    //#[Override]
-    public static function getFormSchemaOld(): array
+    #[Override]
+    public function getFormSchemaOld(): array
     {
         static::$commands = app(GetCommandsAction::class)->execute();
         $commands_opts = static::$commands->toCollection()->pluck('full_name', 'name')->toArray();
@@ -79,13 +69,13 @@ class ScheduleResource extends XotBaseResource
             'main_section' => Section::make([
                 Select::make('command')
                     ->options(fn () => $commands_opts)
-                    ->reactive()
+                    ->live()
                     ->searchable()
                     ->required()
                     ->afterStateUpdated(function (Set $set, ?string $state): void {
                         Assert::string($state);
                         Assert::isInstanceOf(
-                            $command = static::$commands->toCollection()->where('name', $state)->first(),
+                            $command = static::$commands->toCollection()->firstWhere('name', $state),
                             CommandData::class,
                         );
                         $params = $command->arguments;
@@ -95,14 +85,15 @@ class ScheduleResource extends XotBaseResource
                         $set('options_with_value', $options_with_value);
                     }),
                 Repeater::make('params')
+                    ->defaultItems(0)
                     ->schema([
                         Hidden::make('name'),
                         TextInput::make('value')
                             ->label(function (Get $get): string {
                                 $name = $get('name');
-                                Assert::string($name);
 
-                                return $name;
+                                // Un elemento ancora vuoto (prima di scegliere il comando) non ha nome: etichetta vuota, non un errore 500.
+                                return is_string($name) ? $name : '';
                             })
                             ->required(function (Get $get): bool {
                                 $required = $get('required');
@@ -114,15 +105,16 @@ class ScheduleResource extends XotBaseResource
                     ->deletable(false)
                     ->reorderable(false),
                 Repeater::make('options_with_value')
+                    ->defaultItems(0)
                     ->schema([
                         Hidden::make('name'),
                         Hidden::make('type')->default('string'),
                         TextInput::make('value')
                             ->label(function (Get $get): string {
                                 $name = $get('name');
-                                Assert::string($name);
 
-                                return $name;
+                                // Un elemento ancora vuoto (prima di scegliere il comando) non ha nome: etichetta vuota, non un errore 500.
+                                return is_string($name) ? $name : '';
                             })
                             ->required(function (Get $get): bool {
                                 $required = $get('required');

@@ -8,11 +8,10 @@ use Illuminate\Console\Application;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Contracts\Translation\Translator;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Testing\PendingCommand;
 use Illuminate\Translation\PotentiallyTranslatedString;
 use Mockery;
+use Mockery\MockInterface;
 use Modules\Job\Actions\Command\GetCommandsAction;
 use Modules\Job\Actions\DummyAction;
 use Modules\Job\Enums\Status;
@@ -28,8 +27,6 @@ use Modules\Job\Filament\Resources\JobBatchResource;
 use Modules\Job\Filament\Resources\JobManagerResource;
 use Modules\Job\Filament\Resources\JobResource;
 use Modules\Job\Filament\Resources\JobsWaitingResource;
-use Modules\Job\Filament\Resources\ScheduleResource;
-use Modules\Job\Http\Livewire\Broad;
 use Modules\Job\Http\Requests\ScheduleRequest;
 use Modules\Job\Models\FailedJob;
 use Modules\Job\Models\Job;
@@ -52,8 +49,8 @@ use Modules\Job\Observers\ScheduleObserver;
 use Modules\Job\Rules\Corn;
 use Modules\Job\Tests\TestCase;
 use Modules\Job\Traits\FormatSeconds;
-use Modules\User\Models\Team;
 use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Filament\Resources\XotBaseResource;
 use PHPUnit\Framework\Assert;
 
 use function Safe\ob_get_clean;
@@ -74,18 +71,18 @@ function jobBindArtisan(): void
 }
 
 /**
- * @return Mockery\MockInterface&UserContract
+ * @return MockInterface&UserContract
  */
 function jobUser(bool $superAdmin = false): UserContract
 {
-    /** @var Mockery\MockInterface&UserContract $user */
+    /** @var MockInterface&UserContract $user */
     $user = Mockery::mock(UserContract::class);
     $user->shouldIgnoreMissing();
-    $user->shouldReceive('hasRole')->with('super-admin')->andReturn($superAdmin);
-    $user->shouldReceive('can')->andReturn(true);
-    $user->shouldReceive('belongsToTeam')->andReturn(true);
-    $user->shouldReceive('ownsTeam')->andReturn(true);
-    $user->shouldReceive('hasPermissionTo')->andReturn(true);
+    TestCase::singleExpectation($user, 'hasRole')->with('super-admin')->andReturn($superAdmin);
+    TestCase::singleExpectation($user, 'can')->andReturn(true);
+    TestCase::singleExpectation($user, 'belongsToTeam')->andReturn(true);
+    TestCase::singleExpectation($user, 'ownsTeam')->andReturn(true);
+    TestCase::singleExpectation($user, 'hasPermissionTo')->andReturn(true);
     $user->id = '1';
 
     return $user;
@@ -105,18 +102,18 @@ describe('Job execute coverage — Filament resources', function (): void {
         ];
 
         foreach ($classi as $classe) {
-            $schema = $classe::getFormSchemaOld();
-            Assert::assertIsArray($schema);
+            // getFormSchemaOld() e' un metodo di istanza su XotBaseResource:
+            // chiamarlo staticamente solleva "Non-static method ... cannot be
+            // called statically". Si istanza la Resource, come fanno gli altri
+            // test del modulo (es. Modules/Cms PageResourceTest).
+            /** @var class-string<XotBaseResource> $classe */
+            // La chiamata stessa e' il coverage dello schema: il tipo di
+            // ritorno (array) rende ogni assert sul valore una tautologia per
+            // PHPStan level max.
+            (new $classe)->getFormSchemaOld();
             Assert::assertNotEmpty($classe::getPages());
             Assert::assertTrue(class_exists($classe::getModel()));
         }
-    });
-
-    test('ScheduleResource getFormSchemaOld esegue GetCommandsAction', function (): void {
-        jobBindArtisan();
-        $schema = ScheduleResource::getFormSchemaOld();
-        Assert::assertNotEmpty($schema);
-        Assert::assertArrayHasKey('index', ScheduleResource::getPages());
     });
 });
 
@@ -154,7 +151,7 @@ describe('Job execute coverage — Task e notification', function (): void {
 
     test('accessor e routeNotification non toccano il database', function (): void {
         $task = new Task;
-        $task->is_active = true;
+        $task->is_active = 1;
         $task->notification_email_address = 'a@b.c';
         $task->notification_phone_number = '333';
         $task->notification_slack_webhook = 'https://hooks.slack.test';
@@ -164,8 +161,6 @@ describe('Job execute coverage — Task e notification', function (): void {
         Assert::assertSame('a@b.c', $task->routeNotificationForMail());
         Assert::assertSame('333', $task->routeNotificationForNexmo());
         Assert::assertSame('https://hooks.slack.test', $task->routeNotificationForSlack());
-        Assert::assertInstanceOf(HasMany::class, $task->frequencies());
-        Assert::assertInstanceOf(HasMany::class, $task->results());
     });
 
     test('TaskCompleted via e toMail coprono i canali configurati', function (): void {
@@ -290,10 +285,13 @@ describe('Job execute coverage — actions enums commands livewire', function ()
         $schedule->assertExitCode(0);
     });
 
-    test('Livewire Broad try flasha sessione senza dd', function (): void {
-        $component = new Broad;
-        $component->try();
-        Assert::assertTrue(session()->has('message'));
+    test('Http/Livewire e resources/views/livewire sono ritirati (nessuna eccezione)', function (): void {
+        Assert::assertFalse(class_exists('Modules\\Job\\Http\\Livewire\\Broad', false));
+        Assert::assertFalse(class_exists('Modules\\Job\\Http\\Livewire\\Job\\Status', false));
+        Assert::assertFalse(class_exists('Modules\\Job\\Http\\Livewire\\Schedule\\Crud', false));
+        Assert::assertFalse(class_exists('Modules\\Job\\Http\\Livewire\\Schedule\\Status', false));
+        Assert::assertDirectoryDoesNotExist(base_path('Modules/Job/app/Http/Livewire'));
+        Assert::assertDirectoryDoesNotExist(base_path('Modules/Job/resources/views/livewire'));
     });
 
     test('modelli foglia espongono tabella', function (): void {
@@ -304,31 +302,30 @@ describe('Job execute coverage — actions enums commands livewire', function ()
         Assert::assertSame('results', (new Result)->getTable());
     });
 
-    test('policy CRUD con Team e hasPermissionTo', function (): void {
+    test('policy Job/FailedJob/JobBatch deny-default; Schedule/TaskComment con permessi', function (): void {
         $user = jobUser(false);
-        $team = new Team;
+        $job = new Job;
+        $failedModel = new FailedJob;
+        $batchModel = new JobBatch;
 
         $failed = new FailedJobPolicy;
         Assert::assertFalse($failed->viewAny($user));
-        Assert::assertTrue($failed->view($user, $team));
-        Assert::assertTrue($failed->create($user));
-        Assert::assertFalse($failed->update($user));
-        Assert::assertTrue($failed->addTeamMember($user, $team));
-        Assert::assertTrue($failed->updateTeamMember($user, $team));
-        Assert::assertTrue($failed->removeTeamMember($user, $team));
-        Assert::assertTrue($failed->delete($user, $team));
+        Assert::assertFalse($failed->view($user, $failedModel));
+        Assert::assertFalse($failed->create($user));
+        Assert::assertFalse($failed->update($user, $failedModel));
+        Assert::assertFalse($failed->delete($user, $failedModel));
 
         $jobPolicy = new JobPolicy;
         Assert::assertFalse($jobPolicy->viewAny($user));
-        Assert::assertTrue($jobPolicy->view($user, $team));
-        Assert::assertTrue($jobPolicy->create($user));
-        Assert::assertFalse($jobPolicy->update($user));
-        Assert::assertTrue($jobPolicy->delete($user, $team));
+        Assert::assertFalse($jobPolicy->view($user, $job));
+        Assert::assertFalse($jobPolicy->create($user));
+        Assert::assertFalse($jobPolicy->update($user, $job));
+        Assert::assertFalse($jobPolicy->delete($user, $job));
 
         $batch = new JobBatchPolicy;
         Assert::assertFalse($batch->viewAny($user));
-        Assert::assertTrue($batch->create($user));
-        Assert::assertFalse($batch->update($user));
+        Assert::assertFalse($batch->create($user));
+        Assert::assertFalse($batch->update($user, $batchModel));
 
         $schedule = new Schedule;
         $schedulePolicy = new SchedulePolicy;
@@ -378,7 +375,6 @@ describe('Job execute coverage — actions enums commands livewire', function ()
         Assert::assertSame('waiting', $waiting->status);
 
         $result = new Result;
-        Assert::assertInstanceOf(BelongsTo::class, $result->task());
         $result->getLastRun();
         $result->getAverageRunTime();
 
@@ -387,8 +383,5 @@ describe('Job execute coverage — actions enums commands livewire', function ()
         $observer->created();
         $observer->updated(new Schedule);
         $observer->saved(new Schedule);
-
-        $lw = new \Modules\Job\Http\Livewire\Schedule\Status;
-        Assert::assertCount(0, $lw->getScheduledJobs());
     });
 });

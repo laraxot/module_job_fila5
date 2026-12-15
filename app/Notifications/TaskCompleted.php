@@ -38,15 +38,15 @@ class TaskCompleted extends Notification implements ShouldQueue
     public function via(Task $notifiable): array
     {
         $channels = [];
-        if ($notifiable->routeNotificationForMail() !== null) {
+        if ($notifiable->notification_email_address) {
             $channels[] = 'mail';
         }
 
-        if ($notifiable->routeNotificationForNexmo() !== null) {
+        if ($notifiable->notification_phone_number) {
             $channels[] = 'nexmo';
         }
 
-        if ($notifiable->routeNotificationForSlack() !== null) {
+        if ($notifiable->notification_slack_webhook !== '' && $notifiable->notification_slack_webhook !== '0') {
             $channels[] = 'slack';
         }
 
@@ -68,7 +68,7 @@ class TaskCompleted extends Notification implements ShouldQueue
     /*
      * Get the Nexmo / SMS representation of the notification.
      *
-     * public function toNexmo(mixed $notifiable): NexmoMessage
+     * public function toNexmo(Task $notifiable): NexmoMessage
      * {
      * return (new NexmoMessage())
      * ->content($notifiable->description.' just finished running.');
@@ -77,7 +77,7 @@ class TaskCompleted extends Notification implements ShouldQueue
     /*
      * Get the Slack representation of the notification.
      *
-     * public function toSlack(mixed $notifiable): SlackMessage
+     * public function toSlack(Task $notifiable): SlackMessage
      * {
      * return (new SlackMessage())
      * ->content(config('app.name'))

@@ -6,11 +6,11 @@ created: 2026-07-12
 updated: 2026-07-12
 qmd: "Job module no Support AllowedArtisanCommands queue schedule whitelist"
 issues:
-  - "https://github.com/laraxot/platform/issues/372"
+  - "https://github.com/laraxot/base_fixcity_fila5/issues/372"
 discussions:
-  - "https://github.com/laraxot/platform/discussions/273"
+  - "https://github.com/laraxot/base_fixcity_fila5/discussions/273"
 related:
-  - ../../../../docs/wiki/concepts/no-app-support-monorepo-migration.md
+  - ../../../../../../bashscripts/ai/wiki/concepts/modules-structure-rules.md#no-app-support-monorepo-migration
 ---
 
 # Job — `app/Support/` eliminato
@@ -30,4 +30,4 @@ Consumer: `Job/Status`, `Schedule/Status`, `Filament/Pages/JobStatus`.
 
 ## Collegamenti
 
-- [no-app-support-monorepo-migration](../../../../docs/wiki/concepts/no-app-support-monorepo-migration.md)
+- [no-app-support-monorepo-migration](../../../../../../bashscripts/ai/wiki/concepts/modules-structure-rules.md#no-app-support-monorepo-migration)

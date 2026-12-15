@@ -1,7 +1,7 @@
 <?php
 
 declare(strict_types=1);
-
+use Modules\Job\Models\Frequency;
 use Modules\Job\Models\Result;
 use Modules\Job\Models\Task;
 use Modules\Job\Tests\TestCase;
@@ -108,6 +108,14 @@ it('can manage task frequencies', function (): void {
         'label' => 'weekly',
         'interval' => json_encode(['day' => 'monday', 'time' => '09:00']),
     ]);
+
+    // I modelli nati da una relazione ->create() mantengono la connection
+    // dichiarata ('job'), mentre quelli idratati da una query ereditano il nome
+    // della connection PDO condivisa dai test ('sqlite'): Model::is() — usato da
+    // Collection::contains() — li considera modelli diversi e il contains()
+    // fallirebbe pur essendo la stessa riga. Si rileggono quindi dal database.
+    $frequency1 = Frequency::query()->whereKey($frequency1->getKey())->firstOrFail();
+    $frequency2 = Frequency::query()->whereKey($frequency2->getKey())->firstOrFail();
 
     Assert::assertCount(2, $task->frequencies);
     Assert::assertTrue($task->frequencies->contains($frequency1));
@@ -265,12 +273,15 @@ it('can handle task status transitions', function (): void {
 
     // Testiamo solo il campo is_active che esiste veramente
     Assert::assertSame(1, $task->is_active);
-    // Cambia is_active a 0
+    // Ogni transizione si rilegge dal database: l'attributo in memoria di $task
+    // vale il valore passato a update() anche se il salvataggio non avvenisse.
     $task->update(['is_active' => 0]);
-    Assert::assertSame(0, $task->is_active);
-    // Ripristina is_active a 1
+    $deactivated = Task::findOrFail($task->id);
+    Assert::assertSame(0, $deactivated->is_active);
+
     $task->update(['is_active' => 1]);
-    Assert::assertSame(1, $task->is_active);
+    $reactivated = Task::findOrFail($task->id);
+    Assert::assertSame(1, $reactivated->is_active);
 });
 
 it('can handle task ordering and sorting', function (): void {

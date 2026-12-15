@@ -100,6 +100,12 @@ return [
             'icon' => 'stop',
             'color' => 'danger',
         ],
+        'profile' => [
+            'label' => 'profile',
+        ],
+        'logout' => [
+            'label' => 'logout',
+        ],
     ],
     'messages' => [
         'no_jobs' => 'Nessun job monitorato al momento',
@@ -108,7 +114,7 @@ return [
         'job_resumed' => 'Monitoraggio del job ripreso',
         'job_stopped' => 'Monitoraggio del job fermato',
     ],
-    'title' => 'job monitor',
+    'title' => 'Monitoraggio job',
     'label' => 'Job Monitor',
     'plural_label' => 'Job Monitor (Plurale)',
 ];

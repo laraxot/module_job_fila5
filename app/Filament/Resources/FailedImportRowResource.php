@@ -6,25 +6,17 @@ namespace Modules\Job\Filament\Resources;
 
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Modules\Job\Filament\Resources\FailedImportRowResource\Pages\ListFailedImportRows;
 use Modules\Job\Models\FailedImportRow;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 use Override;
-use Filament\Forms\Components\Field;
+
 class FailedImportRowResource extends XotBaseResource
 {
     protected static ?string $model = FailedImportRow::class;
 
-    /**
-
-
-     * @return array<string, mixed>
-
-
-     */
-
-
-    //#[Override]
-    public static function getFormSchemaOld(): array
+    #[Override]
+    public function getFormSchemaOld(): array
     {
         return [
             'import_class' => TextInput::make('import_class')->required()->maxLength(255),
@@ -38,5 +30,17 @@ class FailedImportRowResource extends XotBaseResource
     public static function getRelations(): array
     {
         return [];
+    }
+
+    /**
+     * Sola consultazione: le righe scartate le scrive il job Filament `ImportCsv` durante l'importazione; creare o modificare
+     * a mano un record di log non ha senso. Le pagine Create/Edit restano su disco ma non sono più instradate.
+     */
+    #[Override]
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListFailedImportRows::route('/'),
+        ];
     }
 }

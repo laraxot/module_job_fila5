@@ -1,13 +1,12 @@
 <?php
 
+declare(strict_types=1);
 /**
  * ---.
  *
  * @see https://philo.dev/laravel-batches-and-real-time-progress-with-livewire/
  * @see https://philo.dev/laravel-batches-and-real-time-progress-with-livewire/
  */
-
-declare(strict_types=1);
 
 namespace Modules\Job\Models;
 
@@ -17,7 +16,6 @@ use Illuminate\Support\Collection;
 use Modules\Job\Database\Factories\JobBatchFactory;
 use Modules\Xot\Contracts\ProfileContract;
 use Override;
-use Webmozart\Assert\Assert;
 
 /**
  * Modules\Job\Models\JobBatch.
@@ -56,7 +54,7 @@ use Webmozart\Assert\Assert;
  */
 class JobBatch extends BaseModel
 {
-    public const UPDATED_AT = null;
+    public const ?string UPDATED_AT = null;
 
     public $incrementing = false;
 
@@ -82,8 +80,8 @@ class JobBatch extends BaseModel
      */
     public function processedJobs(): int|float
     {
-        $totalJobs = (int) Assert::integerish($this->attributes['total_jobs'] ?? 0);
-        $pendingJobs = (int) Assert::integerish($this->attributes['pending_jobs'] ?? 0);
+        $totalJobs = $this->integerAttribute('total_jobs');
+        $pendingJobs = $this->integerAttribute('pending_jobs');
 
         return $totalJobs - $pendingJobs;
     }
@@ -93,7 +91,7 @@ class JobBatch extends BaseModel
      */
     public function progress(): int
     {
-        $totalJobs = (int) Assert::integerish($this->attributes['total_jobs'] ?? 0);
+        $totalJobs = $this->integerAttribute('total_jobs');
         $progress = $totalJobs > 0 ? round($this->processedJobs() / $totalJobs * 100) : 0;
 
         return (int) $progress;
@@ -104,7 +102,7 @@ class JobBatch extends BaseModel
      */
     public function hasPendingJobs(): bool
     {
-        $pendingJobs = (int) Assert::integerish($this->attributes['pending_jobs'] ?? 0);
+        $pendingJobs = $this->integerAttribute('pending_jobs');
 
         return $pendingJobs > 0;
     }
@@ -122,7 +120,7 @@ class JobBatch extends BaseModel
      */
     public function hasFailures(): bool
     {
-        $failedJobs = (int) Assert::integerish($this->attributes['failed_jobs'] ?? 0);
+        $failedJobs = $this->integerAttribute('failed_jobs');
 
         return $failedJobs > 0;
     }
@@ -132,8 +130,8 @@ class JobBatch extends BaseModel
      */
     public function failed(): bool
     {
-        $failedJobs = (int) Assert::integerish($this->attributes['failed_jobs'] ?? 0);
-        $totalJobs = (int) Assert::integerish($this->attributes['total_jobs'] ?? 0);
+        $failedJobs = $this->integerAttribute('failed_jobs');
+        $totalJobs = $this->integerAttribute('total_jobs');
 
         return $failedJobs === $totalJobs;
     }
@@ -144,6 +142,13 @@ class JobBatch extends BaseModel
     public function cancelled(): bool
     {
         return $this->cancelled_at !== null;
+    }
+
+    private function integerAttribute(string $attribute): int
+    {
+        $value = $this->getAttribute($attribute);
+
+        return is_numeric($value) ? (int) $value : 0;
     }
 
     /**  @return array<string, string>  */

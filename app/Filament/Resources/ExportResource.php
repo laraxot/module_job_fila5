@@ -4,54 +4,24 @@ declare(strict_types=1);
 
 namespace Modules\Job\Filament\Resources;
 
-use Filament\Forms\Components\DateTimePicker;
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\TextInput;
+use Modules\Job\Filament\Resources\ExportResource\Pages\ListExports;
 use Modules\Job\Models\Export;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 use Override;
-use Filament\Forms\Components\Field;
+
 class ExportResource extends XotBaseResource
 {
     protected static ?string $model = Export::class;
 
     /**
-
-
-     * @return array<string, mixed>
-
-
+     * Sola consultazione: le righe le scrive Filament (`ExportAction`) durante l'esportazione; creare o modificare
+     * a mano un record di log non ha senso. Le pagine Create/Edit restano su disco ma non sono più instradate.
      */
-
-
-    //#[Override]
-    public static function getFormSchemaOld(): array
+    #[Override]
+    public static function getPages(): array
     {
         return [
-            'name' => TextInput::make('name')->required()->maxLength(255),
-            'type' => Select::make('type')
-                ->required()
-                ->options([
-                    'csv' => 'CSV',
-                    'excel' => 'Excel',
-                    'pdf' => 'PDF',
-                ])
-                ->default('csv'),
-            'status' => Select::make('status')
-                ->required()
-                ->options([
-                    'pending' => 'Pending',
-                    'processing' => 'Processing',
-                    'completed' => 'Completed',
-                    'failed' => 'Failed',
-                ])
-                ->default('pending'),
-            'error_message' => Textarea::make('error_message')
-                ->maxLength(65535)
-                ->columnSpanFull(),
-            'created_at' => DateTimePicker::make('created_at')->disabled(),
-            'updated_at' => DateTimePicker::make('updated_at')->disabled(),
+            'index' => ListExports::route('/'),
         ];
     }
 }

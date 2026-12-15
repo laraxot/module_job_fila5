@@ -3,11 +3,6 @@
 declare(strict_types=1);
 
 return [
-    'actions' => [
-        'delete' => [
-            'label' => 'delete',
-        ],
-    ],
     'label' => 'Edit Failed Import Row',
     'plural_label' => 'Edit Failed Import Row (Plurale)',
     'navigation' => [
@@ -19,7 +14,7 @@ return [
         ],
         'label' => 'Edit Failed Import Row',
         'sort' => 1,
-        'icon' => 'heroicon-o-rectangle-stack',
+        'icon' => 'heroicon-o-collection',
     ],
     'fields' => [
         'id' => [

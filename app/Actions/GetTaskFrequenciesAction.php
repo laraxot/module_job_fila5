@@ -7,6 +7,11 @@ namespace Modules\Job\Actions;
 use Exception;
 use Spatie\QueueableAction\QueueableAction;
 
+/**
+ * @see docs/contracts/get-task-frequencies-action.md
+ *
+ * @contract docs/contracts/get-task-frequencies-action.md
+ */
 class GetTaskFrequenciesAction
 {
     use QueueableAction;
@@ -18,8 +23,10 @@ class GetTaskFrequenciesAction
     {
         $res = config('totem.frequencies');
         if (\is_array($res)) {
-            /** @var array<int|string, mixed> */
-            return $res;
+            /** @var array<int|string, mixed> $frequencies */
+            $frequencies = $res;
+
+            return $frequencies;
         }
 
         throw new Exception('['.__LINE__.']['.class_basename($this).']');

@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Modules\Job\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Modules\Job\Database\Factories\FrequencyFactory;
+use Modules\Job\Models\Traits\FrequencyRelations;
 use Modules\Xot\Contracts\ProfileContract;
 
 // use Modules\Job\Models\Traits\HasParameters;
@@ -25,7 +26,7 @@ use Modules\Xot\Contracts\ProfileContract;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read ProfileContract|null $creator
- * @property-read Collection<int, Parameter> $parameters
+ * @property-read EloquentCollection<int, Parameter> $parameters
  * @property-read int|null $parameters_count
  * @property-read Task|null $task
  * @property-read ProfileContract|null $updater
@@ -49,6 +50,8 @@ use Modules\Xot\Contracts\ProfileContract;
  */
 class Frequency extends BaseModel
 {
+    use FrequencyRelations;
+
     // use HasParameters;
 
     // protected $table = 'task_frequencies';
@@ -62,18 +65,10 @@ class Frequency extends BaseModel
     /**
      * @return BelongsTo<Task, $this>
      */
-    public function task(): BelongsTo
-    {
-        return $this->belongsTo(Task::class);
-    }
 
     /**
      * @return HasMany<Parameter, $this>
      */
-    public function parameters(): HasMany
-    {
-        return $this->hasMany(Parameter::class);
-    }
 
     /**
      * Get the attributes that should be cast.

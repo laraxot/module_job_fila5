@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Navigation Label',
+        'label' => 'Jobs in attesa',
         'group' => 'Job',
         'icon' => 'heroicon-o-cog',
         'sort' => 50,
@@ -12,81 +12,54 @@ return [
     'fields' => [
         'id' => [
             'label' => 'ID',
-            'description' => 'Unique identifier for the job',
-            'helper_text' => 'Auto-generated job identifier',
+            'description' => 'Identificativo univoco del job',
+            'helper_text' => 'Identificativo del job generato automaticamente',
             'tooltip' => '',
         ],
         'queue' => [
-            'label' => 'Queue',
-            'description' => 'Queue name where the job is waiting',
-            'helper_text' => 'Name of the queue this job belongs to',
+            'label' => 'Coda',
+            'description' => 'Nome della coda in cui il job è in attesa',
+            'helper_text' => 'Nome della coda a cui appartiene il job',
             'tooltip' => '',
         ],
         'payload' => [
             'label' => 'Payload',
-            'description' => 'Job data and parameters',
-            'helper_text' => 'Serialized job data and parameters',
+            'description' => 'Dati e parametri del job',
+            'helper_text' => 'Dati e parametri del job serializzati',
             'tooltip' => '',
         ],
         'attempts' => [
-            'label' => 'Attempts',
-            'description' => 'Number of execution attempts',
-            'helper_text' => 'How many times this job has been attempted',
+            'label' => 'Tentativi',
+            'description' => 'Numero di tentativi di esecuzione',
+            'helper_text' => 'Quante volte è stata tentata l\'esecuzione del job',
             'tooltip' => '',
         ],
         'reserved_at' => [
-            'label' => 'Reserved At',
-            'description' => 'When the job was reserved for processing',
-            'helper_text' => 'Timestamp when job was picked up for processing',
+            'label' => 'Riservato il',
+            'description' => 'Quando il job è stato riservato per l\'elaborazione',
+            'helper_text' => 'Timestamp in cui il job è stato preso in carico',
             'tooltip' => '',
         ],
         'available_at' => [
-            'label' => 'Available At',
-            'description' => 'When the job becomes available for processing',
-            'helper_text' => 'Timestamp when job becomes available for execution',
+            'label' => 'Disponibile dal',
+            'description' => 'Quando il job diventa disponibile per l\'elaborazione',
+            'helper_text' => 'Timestamp in cui il job diventa eseguibile',
             'tooltip' => '',
         ],
         'created_at' => [
-            'label' => 'Created At',
-            'description' => 'When the job was created',
-            'helper_text' => 'Timestamp when job was added to queue',
+            'label' => 'Creato il',
+            'description' => 'Quando il job è stato creato',
+            'helper_text' => 'Timestamp in cui il job è stato accodato',
             'tooltip' => '',
         ],
-        'job_id' => [
-            'label' => 'job_id',
-            'placeholder' => 'job_id',
-            'helper_text' => 'job_id',
-            'description' => 'job_id',
+        'display_name' => [
+            'label' => 'Nome',
         ],
-        'started_at' => [
-            'label' => 'started_at',
-            'placeholder' => 'started_at',
-            'helper_text' => 'started_at',
-            'description' => 'started_at',
+        'updated_at' => [
+            'label' => 'Aggiornato il',
         ],
-        'finished_at' => [
-            'label' => 'finished_at',
-            'placeholder' => 'finished_at',
-            'helper_text' => 'finished_at',
-            'description' => 'finished_at',
-        ],
-        'failed' => [
-            'label' => 'failed',
-            'placeholder' => 'failed',
-            'helper_text' => 'failed',
-            'description' => 'failed',
-        ],
-        'attempt' => [
-            'label' => 'attempt',
-            'placeholder' => 'attempt',
-            'helper_text' => 'attempt',
-            'description' => 'attempt',
-        ],
-        'exception_message' => [
-            'label' => 'exception_message',
-            'placeholder' => 'exception_message',
-            'helper_text' => 'exception_message',
-            'description' => 'exception_message',
+        'value' => [
+            'label' => 'value',
         ],
     ],
     'actions' => [
@@ -146,6 +119,24 @@ return [
                 'success' => 'Job riprovato con successo',
             ],
         ],
+        'create' => [
+            'label' => 'create',
+        ],
+        'applyFilters' => [
+            'label' => 'applyFilters',
+        ],
+        'resetFilters' => [
+            'label' => 'resetFilters',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'applyTableColumnManager',
+        ],
+        'openColumnManager' => [
+            'label' => 'openColumnManager',
+        ],
+        'resetColumnManager' => [
+            'label' => 'resetColumnManager',
+        ],
     ],
     'messages' => [
         'no_jobs' => 'Nessun job in attesa',
@@ -171,6 +162,6 @@ return [
         'recurring' => 'Ricorrente',
         'batch' => 'Batch',
     ],
-    'label' => 'Jobs Waiting',
-    'plural_label' => 'Jobs Waiting (Plurale)',
+    'label' => 'Job in attesa',
+    'plural_label' => 'Jobs in attesa',
 ];

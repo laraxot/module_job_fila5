@@ -1,52 +1,49 @@
 <?php
 
+declare(strict_types=1);
 /**
  * @see https://github.com/mooxphp/jobs/blob/main/src/resources/JobsWaitingResource.php
  */
 
-declare(strict_types=1);
-
 namespace Modules\Job\Filament\Resources;
 
-use Filament\Forms\Components\DateTimePicker;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Toggle;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Modules\Job\Filament\Resources\JobsWaitingResource\Pages\ListJobsWaitings;
 use Modules\Job\Filament\Resources\JobsWaitingResource\Widgets\JobsWaitingOverview;
-use Modules\Job\Models\Job;
+use Modules\Job\Models\JobsWaiting;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 use Override;
-use Filament\Forms\Components\Field;
+
 class JobsWaitingResource extends XotBaseResource
 {
-    protected static ?string $model = Job::class;
+    protected static ?string $model = JobsWaiting::class;
 
     protected static bool $shouldRegisterNavigation = true;
 
     /**
-
-
-     * @return array<string, mixed>
-
-
+     * Solo i job che nessun worker ha ancora preso: `reserved_at` nullo, come in `DatabaseQueue::isAvailable()`.
+     *
+     * @return Builder<Model>
      */
+    #[Override]
+    public static function getEloquentQuery(): Builder
+    {
+        return parent::getEloquentQuery()->whereNull('reserved_at');
+    }
 
-
-    //#[Override]
-    public static function getFormSchemaOld(): array
+    /**
+     * Solo l'elenco: le righe della coda le scrive `dispatch()`, non una persona (stessa ragione di ADR 0002 per JobResource).
+     */
+    #[Override]
+    public static function getPages(): array
     {
         return [
-            'job_id' => TextInput::make('job_id')->required()->maxLength(255),
-            'name' => TextInput::make('name')->maxLength(255),
-            'queue' => TextInput::make('queue')->maxLength(255),
-            'started_at' => DateTimePicker::make('started_at'),
-            'finished_at' => DateTimePicker::make('finished_at'),
-            'failed' => Toggle::make('failed')->required(),
-            'attempt' => TextInput::make('attempt')->required(),
-            'exception_message' => Textarea::make('exception_message')->maxLength(65535),
+            'index' => ListJobsWaitings::route('/'),
         ];
     }
 
+    #[Override]
     public static function getWidgets(): array
     {
         return [

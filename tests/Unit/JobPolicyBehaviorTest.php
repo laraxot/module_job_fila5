@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 namespace Modules\Job\Tests\Unit;
 
-use Mockery;
 use Illuminate\Contracts\Translation\Translator;
 use Illuminate\Translation\PotentiallyTranslatedString;
+use Mockery;
+use Mockery\MockInterface;
+use Modules\Job\Models\FailedJob;
+use Modules\Job\Models\Job;
+use Modules\Job\Models\JobBatch;
 use Modules\Job\Models\Policies\ExportPolicy;
 use Modules\Job\Models\Policies\FailedImportRowPolicy;
 use Modules\Job\Models\Policies\FailedJobPolicy;
@@ -25,7 +29,6 @@ use Modules\Job\Models\Task;
 use Modules\Job\Models\TaskComment;
 use Modules\Job\Rules\Corn;
 use Modules\Job\Tests\TestCase;
-use Modules\User\Models\Team;
 use Modules\Xot\Contracts\UserContract;
 use PHPUnit\Framework\Assert;
 
@@ -34,23 +37,23 @@ uses(TestCase::class)->group('no-job-db');
 /**
  * @param  list<string>  $permissions
  * @param  list<string>  $roles
- * @return Mockery\MockInterface&UserContract
+ * @return MockInterface&UserContract
  */
 function jobBehaviorUser(array $permissions = [], array $roles = [], bool $ownsTeam = false, bool $belongsToTeam = false): UserContract
 {
-    /** @var Mockery\MockInterface&UserContract $user */
+    /** @var MockInterface&UserContract $user */
     $user = Mockery::mock(UserContract::class);
-    $user->shouldReceive('hasPermissionTo')
+    TestCase::singleExpectation($user, 'hasPermissionTo')
         ->andReturnUsing(static fn (string $permission): bool => in_array($permission, $permissions, true));
-    $user->shouldReceive('hasRole')
+    TestCase::singleExpectation($user, 'hasRole')
         ->andReturnUsing(static function (array|string $richiesti) use ($roles): bool {
             /** @var list<string> $normalizzati */
             $normalizzati = is_array($richiesti) ? $richiesti : [$richiesti];
 
             return array_intersect($normalizzati, $roles) !== [];
         });
-    $user->shouldReceive('ownsTeam')->andReturn($ownsTeam);
-    $user->shouldReceive('belongsToTeam')->andReturn($belongsToTeam);
+    TestCase::singleExpectation($user, 'ownsTeam')->andReturn($ownsTeam);
+    TestCase::singleExpectation($user, 'belongsToTeam')->andReturn($belongsToTeam);
 
     return $user;
 }
@@ -60,7 +63,6 @@ afterEach(function (): void {
 });
 
 /**
- * @param  string|null  $message
  * @return \Closure(string, ?string=): PotentiallyTranslatedString
  */
 function jobValidationFailure(?string &$message): \Closure
@@ -73,7 +75,7 @@ function jobValidationFailure(?string &$message): \Closure
 }
 
 test('JobBasePolicy before concede tutto al super-admin e passa oltre altrimenti', function (): void {
-    $policy = new TaskPolicy();
+    $policy = new TaskPolicy;
     $super = jobBehaviorUser([], ['super-admin']);
     Assert::assertTrue($policy->before($super, 'viewAny'));
 
@@ -83,8 +85,8 @@ test('JobBasePolicy before concede tutto al super-admin e passa oltre altrimenti
 });
 
 test('TaskPolicy rifiuta utente senza permessi e concede con permessi', function (): void {
-    $policy = new TaskPolicy();
-    $task = new Task();
+    $policy = new TaskPolicy;
+    $task = new Task;
     $denied = jobBehaviorUser();
     $allowed = jobBehaviorUser([
         'task.viewAny', 'task.view', 'task.create', 'task.update', 'task.delete',
@@ -104,34 +106,29 @@ test('TaskPolicy rifiuta utente senza permessi e concede con permessi', function
     Assert::assertTrue($policy->delete($allowed, $task));
 });
 
-test('JobPolicy: viewAny e update sempre false; create true; team ops solo owner', function (): void {
-    $policy = new JobPolicy();
-    $team = new Team();
-    $outsider = jobBehaviorUser(ownsTeam: false, belongsToTeam: false);
-    $member = jobBehaviorUser(ownsTeam: false, belongsToTeam: true);
-    $owner = jobBehaviorUser(ownsTeam: true, belongsToTeam: true);
+test('JobPolicy: deny-default; before apre solo super-admin e job::admin', function (): void {
+    $policy = new JobPolicy;
+    $job = new Job;
+    $outsider = jobBehaviorUser();
+    $admin = jobBehaviorUser(roles: ['job::admin']);
+    $super = jobBehaviorUser(roles: ['super-admin']);
 
     Assert::assertFalse($policy->viewAny($outsider));
-    Assert::assertFalse($policy->viewAny($owner));
-    Assert::assertTrue($policy->create($outsider));
-    Assert::assertFalse($policy->update($owner));
+    Assert::assertFalse($policy->create($outsider));
+    Assert::assertFalse($policy->view($outsider, $job));
+    Assert::assertFalse($policy->update($outsider, $job));
+    Assert::assertFalse($policy->delete($outsider, $job));
 
-    Assert::assertFalse($policy->view($outsider, $team));
-    Assert::assertTrue($policy->view($member, $team));
-
-    Assert::assertFalse($policy->addTeamMember($member, $team));
-    Assert::assertTrue($policy->addTeamMember($owner, $team));
-    Assert::assertTrue($policy->updateTeamMember($owner, $team));
-    Assert::assertTrue($policy->removeTeamMember($owner, $team));
-    Assert::assertTrue($policy->delete($owner, $team));
-    Assert::assertFalse($policy->delete($member, $team));
+    Assert::assertTrue($policy->before($admin, 'create'));
+    Assert::assertTrue($policy->before($super, 'create'));
+    Assert::assertNull($policy->before($outsider, 'create'));
 });
 
 test('Schedule e history policy rispettano permessi specifici', function (): void {
-    $schedule = new Schedule();
-    $history = new ScheduleHistory();
-    $sp = new SchedulePolicy();
-    $hp = new ScheduleHistoryPolicy();
+    $schedule = new Schedule;
+    $history = new ScheduleHistory;
+    $sp = new SchedulePolicy;
+    $hp = new ScheduleHistoryPolicy;
 
     Assert::assertFalse($sp->viewAny(jobBehaviorUser()));
     Assert::assertTrue($sp->viewAny(jobBehaviorUser(['schedule.viewAny'])));
@@ -142,29 +139,34 @@ test('Schedule e history policy rispettano permessi specifici', function (): voi
 });
 
 test('TaskCommentPolicy deny/allow su permesso task_comment.view', function (): void {
-    $policy = new TaskCommentPolicy();
-    $comment = new TaskComment();
+    $policy = new TaskCommentPolicy;
+    $comment = new TaskComment;
     Assert::assertFalse($policy->view(jobBehaviorUser(), $comment));
     Assert::assertTrue($policy->view(jobBehaviorUser(['task_comment.view']), $comment));
 });
 
-test('FailedJobPolicy e JobBatchPolicy legano view al membership del team', function (): void {
-    $team = new Team();
-    foreach ([new FailedJobPolicy(), new JobBatchPolicy()] as $policy) {
-        Assert::assertFalse($policy->viewAny(jobBehaviorUser(belongsToTeam: true)));
-        Assert::assertTrue($policy->create(jobBehaviorUser()));
-        Assert::assertFalse($policy->view(jobBehaviorUser(belongsToTeam: false), $team));
-        Assert::assertTrue($policy->view(jobBehaviorUser(belongsToTeam: true), $team));
+test('FailedJobPolicy e JobBatchPolicy deny-default create/view', function (): void {
+    $failed = new FailedJob;
+    $batch = new JobBatch;
+    foreach ([
+        [new FailedJobPolicy, $failed],
+        [new JobBatchPolicy, $batch],
+    ] as [$policy, $model]) {
+        $user = jobBehaviorUser();
+        Assert::assertFalse($policy->viewAny($user));
+        Assert::assertFalse($policy->create($user));
+        Assert::assertFalse($policy->view($user, $model));
+        Assert::assertTrue($policy->before(jobBehaviorUser(roles: ['job::admin']), 'viewAny'));
     }
 });
 
 test('Export Import JobsWaiting JobManager FailedImportRow: solo before super-admin (policy vuote)', function (): void {
     foreach ([
-        new ExportPolicy(),
-        new ImportPolicy(),
-        new JobsWaitingPolicy(),
-        new JobManagerPolicy(),
-        new FailedImportRowPolicy(),
+        new ExportPolicy,
+        new ImportPolicy,
+        new JobsWaitingPolicy,
+        new JobManagerPolicy,
+        new FailedImportRowPolicy,
     ] as $policy) {
         Assert::assertTrue($policy->before(jobBehaviorUser(roles: ['super-admin']), 'viewAny'));
         Assert::assertNull($policy->before(jobBehaviorUser(), 'viewAny'));
@@ -172,7 +174,7 @@ test('Export Import JobsWaiting JobManager FailedImportRow: solo before super-ad
 });
 
 test('Corn rule: rifiuta non-stringa e cron invalido; accetta espressione valida', function (): void {
-    $rule = new Corn();
+    $rule = new Corn;
 
     $msg = null;
     $rule->validate('expression', 123, jobValidationFailure($msg));

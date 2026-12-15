@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-
 use Modules\Job\Actions\GetTaskFrequenciesAction;
 use Modules\Job\Tests\TestCase;
 use PHPUnit\Framework\Assert;
@@ -9,6 +8,11 @@ use PHPUnit\Framework\Assert;
 uses(TestCase::class);
 
 describe('GetTaskFrequenciesAction Integration', function () {
+    beforeEach(function () {
+        /** @var TestCase $this */
+        $this->action = new GetTaskFrequenciesAction;
+    });
+
     it('returns array when config exists', function () {
         /** @var TestCase $this */
         config(['totem.frequencies' => [
@@ -20,35 +24,35 @@ describe('GetTaskFrequenciesAction Integration', function () {
             'monthly' => 'Monthly',
         ]]);
 
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         $result = $action->execute();
 
         Assert::assertIsArray($result);
         Assert::assertSame('Every Minute', $result['everyMinute']);
         Assert::assertSame('Hourly', $result['hourly']);
         Assert::assertSame('Daily', $result['daily']);
-    });
+    })->group('JOB-FREQ-INV-1');
 
     it('throws exception when config is not array', function () {
         /** @var TestCase $this */
         config(['totem.frequencies' => 'invalid_value']);
         $this->expectApplicationException(Exception::class);
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         $action->execute();
-    });
+    })->group('JOB-FREQ-INV-2');
 
     it('throws exception when config is null', function () {
         /** @var TestCase $this */
         config(['totem.frequencies' => null]);
         $this->expectApplicationException(Exception::class);
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         $action->execute();
-    });
+    })->group('JOB-FREQ-INV-2');
 
     it('handles empty array config', function () {
         /** @var TestCase $this */
         config(['totem.frequencies' => []]);
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         $result = $action->execute();
 
         Assert::assertIsArray($result);
@@ -57,18 +61,18 @@ describe('GetTaskFrequenciesAction Integration', function () {
 
     it('can be queued', function () {
         /** @var TestCase $this */
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         Assert::assertTrue(method_exists($action, 'onQueue'));
     });
 
     it('integrates with Laravel service container', function () {
         $actionFromContainer = app(GetTaskFrequenciesAction::class);
-        Assert::assertInstanceOf(GetTaskFrequenciesAction::class, $actionFromContainer);
+        Assert::assertSame(GetTaskFrequenciesAction::class, $actionFromContainer::class);
     });
 
     it('handles configuration changes dynamically', function () {
         /** @var TestCase $this */
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
 
         config(['totem.frequencies' => ['initial' => 'Initial Value']]);
         $result1 = $action->execute();
@@ -92,14 +96,14 @@ describe('GetTaskFrequenciesAction Integration', function () {
             'boolean_key' => true,
         ]]);
 
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         $result = $action->execute();
 
         Assert::assertIsArray($result);
         Assert::assertSame('string_value', $result['string_key']);
         Assert::assertSame(['nested', 'array'], $result['another_key']);
         Assert::assertSame(123, $result['numeric_key']);
-        Assert::assertSame(true, $result['boolean_key']);
+        Assert::assertTrue($result['boolean_key']);
     });
 
     it('preserves array key types', function () {
@@ -110,7 +114,7 @@ describe('GetTaskFrequenciesAction Integration', function () {
             1 => 'value3',
         ]]);
 
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         $result = $action->execute();
 
         Assert::assertIsArray($result);
@@ -129,7 +133,7 @@ describe('GetTaskFrequenciesAction Integration', function () {
             'another_key' => 'Another Value',
         ]]);
 
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         $results = [];
         for ($i = 0; $i < 3; $i++) {
             $results[] = $action->execute();
@@ -155,7 +159,7 @@ describe('GetTaskFrequenciesAction Integration', function () {
             'yearly' => 'Yearly',
         ]]);
 
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         $result = $action->execute();
 
         Assert::assertIsArray($result);

@@ -358,6 +358,10 @@ return [
             'helper_text' => '',
             'description' => '',
         ],
+        'value' => [
+            'helper_text' => '',
+            'label' => 'value',
+        ],
     ],
     'actions' => [
         'create' => [
@@ -409,6 +413,27 @@ return [
             'label' => 'Riprova Falliti',
             'icon' => 'heroicon-o-arrow-path',
             'tooltip' => 'Riprova tutti i job falliti',
+        ],
+        'applyFilters' => [
+            'label' => 'applyFilters',
+        ],
+        'resetFilters' => [
+            'label' => 'resetFilters',
+        ],
+        'profile' => [
+            'label' => 'profile',
+        ],
+        'logout' => [
+            'label' => 'logout',
+        ],
+        'applyTableColumnManager' => [
+            'label' => 'applyTableColumnManager',
+        ],
+        'openColumnManager' => [
+            'label' => 'openColumnManager',
+        ],
+        'resetColumnManager' => [
+            'label' => 'resetColumnManager',
         ],
     ],
     'messages' => [
@@ -541,4 +566,8 @@ return [
     'search_placeholder' => 'Cerca per nome, tipo o stato...',
     'label' => 'Job',
     'plural_label' => 'Job (Plurale)',
+    'stream_widget' => [
+        'start_stop' => 'Avvia/Ferma',
+        'time' => 'Ora',
+    ],
 ];

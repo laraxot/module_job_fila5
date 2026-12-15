@@ -1,14 +1,14 @@
 ---
-title: "Job Module Wiki Index"
-module: "Job"
-type: concept
-tags: [index]
-created: 2026-07-14
-updated: 2026-07-14
+title: "index"
+type: note
+tags: [documentation]
+created: 2026-09-26
+updated: 2026-09-26
 qmd: "index"
-related:
-  - "./phpstan-fixes-archive-2.md"
+issues: []
+discussions: []
 ---
+
 # Job Module Wiki Index
 
 > **Module**: Job
@@ -17,6 +17,14 @@ related:
 
 ---
 
+title: "index"
+type: note
+tags: [documentation]
+created: 2026-09-26
+updated: 2026-09-26
+qmd: "index"
+issues: []
+discussions: []
 ## Concepts
 
 _No concept pages created yet_
@@ -54,7 +62,7 @@ _No troubleshooting pages created yet_
 ### Related Project Concepts
 
 - [Laraxot Architecture](../../docs/wiki/concepts/laraxot-architecture.md)
-- [Actions Over Services](../../docs/wiki/concepts/actions-over-services.md)
+- [Actions Over Services](../../docs/wiki/concepts/0017-actions-over-services.md)
 - [PHPStan Level 10](../../docs/wiki/concepts/phpstan-level10.md)
 
 ## Module's Role in Project

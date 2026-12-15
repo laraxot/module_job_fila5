@@ -21,7 +21,7 @@ function jobDeepContext(): array
 describe('Job deep coverage — execute code paths', function (): void {
     test('GetTaskFrequenciesAction execute returns config array', function (): void {
         config(['totem.frequencies' => ['daily' => 'Daily']]);
-        $result = (new GetTaskFrequenciesAction())->execute();
+        $result = (new GetTaskFrequenciesAction)->execute();
         Assert::assertSame(['daily' => 'Daily'], $result);
     });
 

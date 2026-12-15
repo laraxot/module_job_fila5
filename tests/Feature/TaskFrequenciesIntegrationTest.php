@@ -1,7 +1,6 @@
 <?php
 
 declare(strict_types=1);
-
 use Modules\Job\Actions\GetTaskFrequenciesAction;
 use Modules\Job\Tests\TestCase;
 use PHPUnit\Framework\Assert;
@@ -9,6 +8,11 @@ use PHPUnit\Framework\Assert;
 uses(TestCase::class);
 
 describe('TaskFrequencies Integration', function () {
+    beforeEach(function () {
+        /** @var TestCase $this */
+        $this->action = new GetTaskFrequenciesAction;
+    });
+
     it('integrates with Laravel config system', function () {
         /** @var TestCase $this */
         config(['totem.frequencies' => [
@@ -29,7 +33,7 @@ describe('TaskFrequencies Integration', function () {
             'yearly' => 'Yearly',
         ]]);
 
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         $result = $action->execute();
 
         Assert::assertIsArray($result);
@@ -47,7 +51,7 @@ describe('TaskFrequencies Integration', function () {
             'monthly' => 'Monthly',
         ]]);
 
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         $result = $action->execute();
 
         Assert::assertIsArray($result);
@@ -61,13 +65,13 @@ describe('TaskFrequencies Integration', function () {
     it('can be used in queue context', function () {
         /** @var TestCase $this */
         config(['totem.frequencies' => ['test' => 'Test Frequency']]);
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         Assert::assertTrue(method_exists($action, 'onQueue'));
     });
 
     it('handles configuration changes dynamically', function () {
         /** @var TestCase $this */
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
 
         config(['totem.frequencies' => ['initial' => 'Initial Value']]);
         $result1 = $action->execute();
@@ -93,7 +97,7 @@ describe('TaskFrequencies Integration', function () {
             ],
         ]]);
 
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         $result = $action->execute();
 
         Assert::assertIsArray($result);
@@ -105,7 +109,7 @@ describe('TaskFrequencies Integration', function () {
     it('handles empty configuration gracefully', function () {
         /** @var TestCase $this */
         config(['totem.frequencies' => []]);
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         $result = $action->execute();
 
         Assert::assertIsArray($result);
@@ -121,7 +125,7 @@ describe('TaskFrequencies Integration', function () {
             'mixed_123' => 'Mixed Key Value',
         ]]);
 
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         $result = $action->execute();
 
         Assert::assertIsArray($result);
@@ -133,13 +137,13 @@ describe('TaskFrequencies Integration', function () {
 
     it('integrates with Laravel service container', function () {
         $actionFromContainer = app(GetTaskFrequenciesAction::class);
-        Assert::assertInstanceOf(GetTaskFrequenciesAction::class, $actionFromContainer);
+        Assert::assertSame(GetTaskFrequenciesAction::class, $actionFromContainer::class);
     });
 
     it('handles concurrent access correctly', function () {
         /** @var TestCase $this */
         config(['totem.frequencies' => ['concurrent' => 'Concurrent Value']]);
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
 
         $result1 = $action->execute();
         $result2 = $action->execute();
@@ -161,7 +165,7 @@ describe('TaskFrequencies Integration', function () {
             new stdClass,
         ];
 
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
 
         foreach ($invalidConfigs as $invalidConfig) {
             config(['totem.frequencies' => $invalidConfig]);
@@ -169,7 +173,6 @@ describe('TaskFrequencies Integration', function () {
                 $action->execute();
                 Assert::fail('Expected exception for invalid config');
             } catch (Exception $exception) {
-                Assert::assertInstanceOf(Exception::class, $exception);
             }
         }
     });
@@ -181,7 +184,7 @@ describe('TaskFrequencies Integration', function () {
             'another_key' => 'Another Value',
         ]]);
 
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         $results = [];
         for ($i = 0; $i < 5; $i++) {
             $results[] = $action->execute();
@@ -223,7 +226,7 @@ describe('TaskFrequencies Integration', function () {
             'yearlyOn' => 'Yearly On',
         ]]);
 
-        $action = new GetTaskFrequenciesAction();
+        $action = $this->getAction(GetTaskFrequenciesAction::class);
         $result = $action->execute();
 
         Assert::assertIsArray($result);

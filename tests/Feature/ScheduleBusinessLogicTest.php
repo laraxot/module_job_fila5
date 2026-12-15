@@ -14,7 +14,6 @@ uses(TestCase::class);
 
 describe('Schedule Business Logic', function (): void {
     test('_can_create_schedule_with_basic_information', function (): void {
-        /** @var TestCase $this */
         $schedule = Schedule::create([
             'command' => 'inspire',
             'expression' => '0 2 * * *',
