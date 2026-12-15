@@ -8,7 +8,7 @@ use Modules\Job\Filament\Resources\FailedImportRowResource\Tables\FailedImportRo
 use Modules\Job\Models\Export;
 use Modules\Job\Models\Import;
 use Modules\Job\Tests\TestCase;
-use Modules\TechPlanner\Filament\Imports\ClientImporter;
+use Modules\Quaeris\Filament\Imports\ContactImporter;
 
 uses(TestCase::class);
 
@@ -25,7 +25,7 @@ function importRunLike(array $attributes): Import
     $import->setRawAttributes($attributes + [
         'id' => 1,
         'file_name' => 'Clienti_data.csv',
-        'importer' => ClientImporter::class,
+        'importer' => ContactImporter::class,
         'total_rows' => 691,
         'processed_rows' => 691,
         'successful_rows' => 691,
@@ -47,7 +47,7 @@ test('a completed import with every row imported is completed, with its duration
         ->and($info['successful'])->toBe(691)
         ->and($info['total'])->toBe(691)
         ->and($info['duration'])->toBe('23 secondi')
-        ->and($info['processor'])->toBe('ClientImporter');
+        ->and($info['processor'])->toBe('ContactImporter');
 });
 
 test('rows not imported are total minus successful, like Filament getFailedRowsCount()', function (): void {
@@ -77,7 +77,7 @@ test('exports are described with the same columns', function (): void {
 });
 
 test('the subject is the model declared by the importer', function (): void {
-    $subject = app(DescribeImportExportRunAction::class)->subject(ClientImporter::class);
+    $subject = app(DescribeImportExportRunAction::class)->subject(ContactImporter::class);
 
     expect($subject)->toBeString()->not->toBe('');
 });
