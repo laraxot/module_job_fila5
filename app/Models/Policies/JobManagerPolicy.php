@@ -4,4 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\Job\Models\Policies;
 
-class JobManagerPolicy extends JobBasePolicy {}
+class JobManagerPolicy extends JobBasePolicy
+{
+    // ...
+}

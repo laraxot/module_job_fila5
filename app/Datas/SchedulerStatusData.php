@@ -25,7 +25,8 @@ final class SchedulerStatusData extends Data
         public string $queueConnection,
         public ?int $pendingJobs,
         public ?int $failedJobs,
-    ) {}
+    ) {
+    }
 
     /** Con la coda `sync` i lavori girano subito, dentro chi li lancia: non serve un worker. */
     public function needsWorker(): bool

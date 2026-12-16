@@ -22,7 +22,9 @@ final class FakeTenantJobConfig
             /**
              * @param  array<string, int>  $config
              */
-            public function __construct(private readonly array $config) {}
+            public function __construct(private readonly array $config)
+            {
+            }
 
             /**
              * @return array<string, int>
