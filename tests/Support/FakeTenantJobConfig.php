@@ -22,13 +22,9 @@ final class FakeTenantJobConfig
             /**
              * @param  array<string, int>  $config
              */
-<<<<<<< HEAD
-            public function __construct(private readonly array $config) {}
-=======
             public function __construct(private readonly array $config)
             {
             }
->>>>>>> laraxot/dev
 
             /**
              * @return array<string, int>

@@ -56,11 +56,7 @@ class JobStatus extends XotBasePage
     public function artisan(string $cmd): void
     {
         if (! static::canAccess()) {
-<<<<<<< HEAD
-            throw new AuthorizationException();
-=======
             throw new AuthorizationException;
->>>>>>> laraxot/dev
         }
 
         $this->out = '';
@@ -104,10 +100,6 @@ class JobStatus extends XotBasePage
      */
     public function getActs(): array
     {
-<<<<<<< HEAD
-
-=======
->>>>>>> laraxot/dev
         $out = [];
         foreach (self::COMMANDS as $name => $danger) {
             $label = __('job::job_status.commands.'.str_replace([':', ' '], '_', $name));

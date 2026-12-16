@@ -20,11 +20,7 @@ test('the widget reads the queue connection from config, not from the process en
 
     try {
         $method = new ReflectionMethod(JobStatusWidgetProbe::class, 'currentQueueConnection');
-<<<<<<< HEAD
-        expect($method->invoke(new JobStatusWidgetProbe()))->toBe('database');
-=======
         expect($method->invoke(new JobStatusWidgetProbe))->toBe('database');
->>>>>>> laraxot/dev
     } finally {
         if ($previous !== false) {
             putenv('QUEUE_CONNECTION='.$previous);

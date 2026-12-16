@@ -17,11 +17,7 @@ uses(TestCase::class);
  */
 function jobBatchLike(array $attributes): JobBatch
 {
-<<<<<<< HEAD
-    $batch = new JobBatch();
-=======
     $batch = new JobBatch;
->>>>>>> laraxot/dev
     $batch->setRawAttributes($attributes + ['name' => '', 'total_jobs' => 7, 'pending_jobs' => 0, 'failed_jobs' => 0, 'options' => '', 'finished_at' => null, 'cancelled_at' => null]);
 
     return $batch;

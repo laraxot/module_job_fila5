@@ -19,11 +19,7 @@ uses(TestCase::class);
  */
 function failedJobLike(string $exception, array $payload): FailedJob
 {
-<<<<<<< HEAD
-    $job = new FailedJob();
-=======
     $job = new FailedJob;
->>>>>>> laraxot/dev
     $job->setRawAttributes(['id' => 194, 'payload' => json_encode($payload), 'exception' => $exception]);
 
     return $job;
