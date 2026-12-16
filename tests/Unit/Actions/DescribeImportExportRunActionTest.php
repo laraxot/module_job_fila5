@@ -8,11 +8,27 @@ use Modules\Job\Filament\Resources\FailedImportRowResource\Tables\FailedImportRo
 use Modules\Job\Models\Export;
 use Modules\Job\Models\Import;
 use Modules\Job\Tests\TestCase;
+<<<<<<< .merge_file_8WsrA2
 <<<<<<< HEAD
 use Modules\Quaeris\Filament\Imports\ContactImporter;
 =======
 use Modules\Progressioni\Filament\Imports\CedDiffImporter;
 >>>>>>> laraxot/dev
+=======
+<<<<<<< .merge_file_qfWAwW
+<<<<<<< .merge_file_BMM1Pu
+<<<<<<< .merge_file_JPsGix
+use Modules\TechPlanner\Filament\Imports\ClientImporter;
+=======
+use Modules\Progressioni\Filament\Imports\CedDiffImporter;
+>>>>>>> .merge_file_XT8x1g
+=======
+use Modules\Quaeris\Filament\Imports\ContactImporter;
+>>>>>>> .merge_file_sKBg7C
+=======
+use Modules\Quaeris\Filament\Imports\ContactImporter;
+>>>>>>> .merge_file_7elWT2
+>>>>>>> .merge_file_FVHo7K
 
 uses(TestCase::class);
 
@@ -30,7 +46,19 @@ function importRunLike(array $attributes): Import
     $import->setRawAttributes($attributes + [
         'id' => 1,
         'file_name' => 'Clienti_data.csv',
+<<<<<<< .merge_file_qfWAwW
+<<<<<<< .merge_file_BMM1Pu
+<<<<<<< .merge_file_JPsGix
+        'importer' => ClientImporter::class,
+=======
+        'importer' => CedDiffImporter::class,
+>>>>>>> .merge_file_XT8x1g
+=======
         'importer' => ContactImporter::class,
+>>>>>>> .merge_file_sKBg7C
+=======
+        'importer' => ContactImporter::class,
+<<<<<<< .merge_file_8WsrA2
 =======
     $import = new Import;
     $import->setRawAttributes($attributes + [
@@ -38,6 +66,9 @@ function importRunLike(array $attributes): Import
         'file_name' => 'Clienti_data.csv',
         'importer' => CedDiffImporter::class,
 >>>>>>> laraxot/dev
+=======
+>>>>>>> .merge_file_7elWT2
+>>>>>>> .merge_file_FVHo7K
         'total_rows' => 691,
         'processed_rows' => 691,
         'successful_rows' => 691,
@@ -97,11 +128,27 @@ test('exports are described with the same columns', function (): void {
 });
 
 test('the subject is the model declared by the importer', function (): void {
+<<<<<<< .merge_file_8WsrA2
 <<<<<<< HEAD
     $subject = app(DescribeImportExportRunAction::class)->subject(ContactImporter::class);
 =======
     $subject = app(DescribeImportExportRunAction::class)->subject(CedDiffImporter::class);
 >>>>>>> laraxot/dev
+=======
+<<<<<<< .merge_file_qfWAwW
+<<<<<<< .merge_file_BMM1Pu
+<<<<<<< .merge_file_JPsGix
+    $subject = app(DescribeImportExportRunAction::class)->subject(ClientImporter::class);
+=======
+    $subject = app(DescribeImportExportRunAction::class)->subject(CedDiffImporter::class);
+>>>>>>> .merge_file_XT8x1g
+=======
+    $subject = app(DescribeImportExportRunAction::class)->subject(ContactImporter::class);
+>>>>>>> .merge_file_sKBg7C
+=======
+    $subject = app(DescribeImportExportRunAction::class)->subject(ContactImporter::class);
+>>>>>>> .merge_file_7elWT2
+>>>>>>> .merge_file_FVHo7K
 
     expect($subject)->toBeString()->not->toBe('');
 });
