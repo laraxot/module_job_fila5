@@ -16,13 +16,9 @@ final class StubGetCommandsAction
     /**
      * @param  DataCollection<int, CommandData>  $commands
      */
-<<<<<<< HEAD
-    public function __construct(private readonly DataCollection $commands) {}
-=======
     public function __construct(private readonly DataCollection $commands)
     {
     }
->>>>>>> laraxot/dev
 
     /**
      * @return DataCollection<int, CommandData>

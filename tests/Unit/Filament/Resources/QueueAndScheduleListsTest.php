@@ -37,11 +37,7 @@ it('drops the worker column and the running states on the waiting list', functio
 });
 
 it('turns the unix integers of the jobs table into dates', function (): void {
-<<<<<<< HEAD
-    $job = new Job();
-=======
     $job = new Job;
->>>>>>> laraxot/dev
     $job->setRawAttributes(['id' => 1, 'payload' => '{}', 'created_at' => 1_765_700_000, 'available_at' => 1_765_700_000, 'reserved_at' => null]);
 
     expect(JobsTable::timestamp($job, 'created_at')?->getTimestamp())->toBe(1_765_700_000)
@@ -49,11 +45,7 @@ it('turns the unix integers of the jobs table into dates', function (): void {
 });
 
 it('reads the schedule status raw, including the 0 the enum cannot cast', function (mixed $status, ?string $deletedAt, string $expected): void {
-<<<<<<< HEAD
-    $schedule = new Schedule();
-=======
     $schedule = new Schedule;
->>>>>>> laraxot/dev
     $schedule->setRawAttributes(['id' => 1, 'status' => $status, 'deleted_at' => $deletedAt]);
 
     expect(SchedulesTable::state($schedule))->toBe($expected);
@@ -66,11 +58,7 @@ it('reads the schedule status raw, including the 0 the enum cannot cast', functi
 ]);
 
 it('shows the custom command, its arguments and the next cron match', function (): void {
-<<<<<<< HEAD
-    $schedule = new Schedule();
-=======
     $schedule = new Schedule;
->>>>>>> laraxot/dev
     $schedule->setRawAttributes([
         'id' => 1,
         'command' => 'custom',
@@ -92,26 +80,16 @@ it('shows the custom command, its arguments and the next cron match', function (
 });
 
 it('says when a cron expression is not valid instead of breaking', function (): void {
-<<<<<<< HEAD
-    $schedule = new Schedule();
-=======
     $schedule = new Schedule;
->>>>>>> laraxot/dev
     $schedule->setRawAttributes(['id' => 1, 'command' => 'list', 'expression' => 'every day']);
 
     expect(SchedulesTable::nextMatch($schedule))->toBe(__('job::schedules.fields.expression.invalid'));
 });
 
 it('measures a job run from start to finish', function (): void {
-<<<<<<< HEAD
-    $run = new JobManager();
-    $run->setRawAttributes(['id' => 1, 'started_at' => '2026-12-14 10:00:00', 'finished_at' => '2026-12-14 10:01:30']);
-    $open = new JobManager();
-=======
     $run = new JobManager;
     $run->setRawAttributes(['id' => 1, 'started_at' => '2026-12-14 10:00:00', 'finished_at' => '2026-12-14 10:01:30']);
     $open = new JobManager;
->>>>>>> laraxot/dev
     $open->setRawAttributes(['id' => 2, 'started_at' => '2026-12-14 10:00:00', 'finished_at' => null]);
 
     expect(JobManagersTable::duration($run))->not->toBeNull()

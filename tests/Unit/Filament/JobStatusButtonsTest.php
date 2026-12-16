@@ -15,11 +15,7 @@ uses(TestCase::class);
  * l'etichetta è la descrizione in italiano, non il nome del comando; niente pulsante di prova «zibibbo».
  */
 it('offers only buttons that do something, described in italian, and marks the destructive ones', function (): void {
-<<<<<<< HEAD
-    $acts = (new JobStatus())->getActs();
-=======
     $acts = (new JobStatus)->getActs();
->>>>>>> laraxot/dev
     $byName = [];
     foreach ($acts as $act) {
         $byName[$act->name] = $act;
