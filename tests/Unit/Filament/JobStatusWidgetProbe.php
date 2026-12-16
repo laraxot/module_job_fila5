@@ -10,7 +10,13 @@ final class JobStatusWidgetProbe extends JobStatusWidget
 {
     public string $probeEnvFile = '';
 
+<<<<<<< HEAD
     public function __construct() {}
+=======
+    public function __construct()
+    {
+    }
+>>>>>>> laraxot/dev
 
     protected function envFilePath(): string
     {

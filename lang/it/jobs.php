@@ -16,14 +16,30 @@ return [
         'delayed' => 'Programmato',
     ],
     'fields' => [
+<<<<<<< HEAD
         'id' => ['label' => 'ID'],
         'state' => ['label' => 'Stato'],
         'job' => ['label' => 'Job → per chi'],
         'queue' => ['label' => 'Coda'],
+=======
+        'id' => [
+            'label' => 'ID',
+        ],
+        'state' => [
+            'label' => 'Stato',
+        ],
+        'job' => [
+            'label' => 'Job → per chi',
+        ],
+        'queue' => [
+            'label' => 'Coda',
+        ],
+>>>>>>> laraxot/dev
         'attempts' => [
             'label' => 'Tentativi',
             'max' => 'massimo :max',
         ],
+<<<<<<< HEAD
         'created_at' => ['label' => 'Messo in coda'],
         'available_at' => ['label' => 'Eseguibile da'],
         'reserved_at' => ['label' => 'Preso dal worker'],
@@ -37,5 +53,38 @@ return [
         'layout' => ['label' => 'Vista'],
         'view' => ['label' => 'Dettaglio'],
         'delete' => ['label' => 'Elimina'],
+=======
+        'created_at' => [
+            'label' => 'Messo in coda',
+        ],
+        'available_at' => [
+            'label' => 'Eseguibile da',
+        ],
+        'reserved_at' => [
+            'label' => 'Preso dal worker',
+        ],
+        'status' => [
+            'label' => 'Stato',
+        ],
+    ],
+    'filters' => [
+        'state' => [
+            'label' => 'Stato',
+        ],
+        'queue' => [
+            'label' => 'Coda',
+        ],
+    ],
+    'actions' => [
+        'layout' => [
+            'label' => 'Vista',
+        ],
+        'view' => [
+            'label' => 'Dettaglio',
+        ],
+        'delete' => [
+            'label' => 'Elimina',
+        ],
+>>>>>>> laraxot/dev
     ],
 ];

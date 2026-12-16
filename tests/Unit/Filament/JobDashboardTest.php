@@ -10,5 +10,9 @@ uses(TestCase::class);
 
 /* La dashboard del pannello Job era vuota (story Job 0031): ora apre sul cruscotto della coda. */
 test('the job dashboard shows the queue overview', function (): void {
+<<<<<<< HEAD
     expect((new Dashboard())->getWidgets())->toBe(['queue_overview' => QueueOverviewWidget::class]);
+=======
+    expect((new Dashboard)->getWidgets())->toBe(['queue_overview' => QueueOverviewWidget::class]);
+>>>>>>> laraxot/dev
 });

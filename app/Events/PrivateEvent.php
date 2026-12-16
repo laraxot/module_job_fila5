@@ -25,7 +25,12 @@ class PrivateEvent implements ShouldBroadcast
      */
     public function __construct(
         public string $message,
+<<<<<<< HEAD
     ) {}
+=======
+    ) {
+    }
+>>>>>>> laraxot/dev
 
     /**
      * Get the channels the event should broadcast on.

@@ -49,4 +49,11 @@ use Modules\Xot\Contracts\ProfileContract;
  *
  * @mixin \Eloquent
  */
+<<<<<<< HEAD
 class JobsWaiting extends Job {}
+=======
+class JobsWaiting extends Job
+{
+    // ...
+}
+>>>>>>> laraxot/dev

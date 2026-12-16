@@ -18,5 +18,10 @@ class TaskEvent extends Event
      */
     public function __construct(
         public Task $task,
+<<<<<<< HEAD
     ) {}
+=======
+    ) {
+    }
+>>>>>>> laraxot/dev
 }

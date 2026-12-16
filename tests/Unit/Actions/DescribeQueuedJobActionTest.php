@@ -17,7 +17,11 @@ uses(TestCase::class)->group('no-job-db');
  */
 test('it names a queued notification and its notifiable', function (): void {
     $command = 'O:48:"Illuminate\Notifications\SendQueuedNotifications":3:{s:11:"notifiables";O:45:"Illuminate\Contracts\Database\ModelIdentifier":5:{s:5:"class";s:24:"Modules\User\Models\User";s:2:"id";a:1:{i:0;s:36:"9ddf70bd-561e-4513-a742-5523567ef10b";}}}';
+<<<<<<< HEAD
     $job = new Job();
+=======
+    $job = new Job;
+>>>>>>> laraxot/dev
     $job->setRawAttributes([
         'id' => 1,
         'payload' => json_encode(['displayName' => 'Modules\Notify\Notifications\RecordNotification', 'maxTries' => 5, 'timeout' => 120, 'data' => ['command' => $command]]),
@@ -36,7 +40,11 @@ test('it names a queued notification and its notifiable', function (): void {
 
 test('it derives the state like DatabaseQueue', function (?int $reservedAt, int $availableAt, string $expected): void {
     config(['queue.connections.database.retry_after' => 90]);
+<<<<<<< HEAD
     $job = new Job();
+=======
+    $job = new Job;
+>>>>>>> laraxot/dev
     $job->setRawAttributes(['id' => 2, 'payload' => '{}', 'reserved_at' => $reservedAt, 'available_at' => $availableAt]);
 
     expect(app(DescribeQueuedJobAction::class)->execute($job, Carbon::createFromTimestamp(10_000))['state'])->toBe($expected);
@@ -48,7 +56,11 @@ test('it derives the state like DatabaseQueue', function (?int $reservedAt, int 
 ]);
 
 test('it never breaks on an odd payload', function (): void {
+<<<<<<< HEAD
     $job = new Job();
+=======
+    $job = new Job;
+>>>>>>> laraxot/dev
     $job->setRawAttributes(['id' => 3, 'payload' => 'not json', 'reserved_at' => null, 'available_at' => 0]);
 
     $info = app(DescribeQueuedJobAction::class)->execute($job);

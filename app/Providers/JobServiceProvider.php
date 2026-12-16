@@ -58,7 +58,13 @@ class JobServiceProvider extends XotBaseServiceProvider
      *
      * @see Modules/Job/docs/wiki/topics/dry-kiss.md
      */
+<<<<<<< HEAD
     public function registerQueue(): void {}
+=======
+    public function registerQueue(): void
+    {
+    }
+>>>>>>> laraxot/dev
 
     /*
      * public function registerSchedule(Schedule $schedule): void {

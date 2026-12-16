@@ -12,11 +12,19 @@ uses(TestCase::class);
 
 /*
  * failed_jobs con la colonna «char(36)» al posto di «uuid» (produzione, 14/12/2026): 321 email rifiutate da Resend per la
+<<<<<<< HEAD
  * quota giornaliera non sono finite tra i job falliti e si sono perse. La migrazione di riparazione rinomina la colonna.
  */
 function jobFailedJobsMigration(): object
 {
     $migration = require dirname(__DIR__, 2).'/database/migrations/2026_12_14_000001_fix_failed_jobs_uuid_column.php';
+=======
+ * quota giornaliera non sono finite tra i job falliti e si sono perse. La create owner (che ha assorbito la riparazione) rinomina la colonna.
+ */
+function jobFailedJobsMigration(): object
+{
+    $migration = require dirname(__DIR__, 2).'/database/migrations/2026_12_16_140201_create_failed_jobs_table.php';
+>>>>>>> laraxot/dev
     if (! is_object($migration) || ! method_exists($migration, 'up')) {
         throw new RuntimeException('Migrazione non valida');
     }

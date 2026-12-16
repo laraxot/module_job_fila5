@@ -159,7 +159,11 @@ class JobStatusWidget extends XotBaseWidget
     protected function authorizeSuperAdmin(): void
     {
         if (! static::canAccess()) {
+<<<<<<< HEAD
             throw new AuthorizationException();
+=======
+            throw new AuthorizationException;
+>>>>>>> laraxot/dev
         }
     }
 
