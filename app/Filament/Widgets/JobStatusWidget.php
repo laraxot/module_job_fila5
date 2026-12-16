@@ -159,11 +159,7 @@ class JobStatusWidget extends XotBaseWidget
     protected function authorizeSuperAdmin(): void
     {
         if (! static::canAccess()) {
-<<<<<<< HEAD
             throw new AuthorizationException;
-=======
-            throw new AuthorizationException();
->>>>>>> laraxot/dev
         }
     }
 
@@ -180,10 +176,6 @@ class JobStatusWidget extends XotBaseWidget
         $this->authorizeSuperAdmin();
 
         for ($i = 0; $i < 1000; $i++) {
-<<<<<<< HEAD
-=======
-            /** @var \Modules\Job\Actions\DummyAction $action */
->>>>>>> laraxot/dev
             /** @var DummyAction $action */
             $action = app(DummyAction::class)->onQueue();
             $action->execute();

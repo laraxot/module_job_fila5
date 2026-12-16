@@ -32,12 +32,9 @@ return [
             'confirm' => 'I job falliti vengono cancellati e non si possono più riprovare.',
             'done' => 'Job falliti eliminati',
         ],
-<<<<<<< HEAD
         'view' => ['label' => 'Dettaglio'],
         'edit' => ['label' => 'Modifica'],
         'delete' => ['label' => 'Elimina'],
-=======
->>>>>>> laraxot/dev
     ],
     'hints' => [
         'data_truncated' => 'Il valore non entra nella colonna: tipo o lunghezza della colonna non adatti (es. ID UUID in una colonna numerica). Correggi lo schema, poi riprova.',

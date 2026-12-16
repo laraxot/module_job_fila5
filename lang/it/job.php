@@ -426,7 +426,6 @@ return [
         'logout' => [
             'label' => 'logout',
         ],
-<<<<<<< HEAD
         'applyTableColumnManager' => [
             'label' => 'applyTableColumnManager',
         ],
@@ -436,8 +435,6 @@ return [
         'resetColumnManager' => [
             'label' => 'resetColumnManager',
         ],
-=======
->>>>>>> laraxot/dev
     ],
     'messages' => [
         'created' => 'Job creato con successo',

@@ -189,7 +189,6 @@ return [
         'logout' => [
             'label' => 'logout',
         ],
-<<<<<<< HEAD
         'submit' => [
             'label' => 'submit',
         ],
@@ -202,8 +201,6 @@ return [
         'resetColumnManager' => [
             'label' => 'resetColumnManager',
         ],
-=======
->>>>>>> laraxot/dev
     ],
     'messages' => [
         'no_failed_jobs' => 'Nessun job fallito',

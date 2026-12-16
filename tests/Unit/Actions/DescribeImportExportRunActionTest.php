@@ -21,11 +21,7 @@ uses(TestCase::class);
  */
 function importRunLike(array $attributes): Import
 {
-<<<<<<< HEAD
     $import = new Import;
-=======
-    $import = new Import();
->>>>>>> laraxot/dev
     $import->setRawAttributes($attributes + [
         'id' => 1,
         'file_name' => 'Clienti_data.csv',
@@ -51,11 +47,7 @@ test('a completed import with every row imported is completed, with its duration
         ->and($info['successful'])->toBe(691)
         ->and($info['total'])->toBe(691)
         ->and($info['duration'])->toBe('23 secondi')
-<<<<<<< HEAD
         ->and($info['processor'])->toBe('CedDiffImporter');
-=======
-        ->and($info['processor'])->toBe('ClientImporter');
->>>>>>> laraxot/dev
 });
 
 test('rows not imported are total minus successful, like Filament getFailedRowsCount()', function (): void {
@@ -74,11 +66,7 @@ test('without completed_at the run is not completed and has no duration', functi
 });
 
 test('exports are described with the same columns', function (): void {
-<<<<<<< HEAD
     $export = new Export;
-=======
-    $export = new Export();
->>>>>>> laraxot/dev
     $export->setRawAttributes(['exporter' => 'Not\\An\\Exporter', 'total_rows' => 5, 'processed_rows' => 5, 'successful_rows' => 5, 'completed_at' => null, 'created_at' => null]);
 
     $info = app(DescribeImportExportRunAction::class)->execute($export);

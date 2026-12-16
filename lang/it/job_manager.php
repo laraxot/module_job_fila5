@@ -256,7 +256,6 @@ return [
         'logout' => [
             'label' => 'logout',
         ],
-<<<<<<< HEAD
         'applyTableColumnManager' => [
             'label' => 'applyTableColumnManager',
         ],
@@ -266,8 +265,6 @@ return [
         'resetColumnManager' => [
             'label' => 'resetColumnManager',
         ],
-=======
->>>>>>> laraxot/dev
     ],
     'messages' => [
         'no_jobs' => 'Nessun Job Manager presente',
