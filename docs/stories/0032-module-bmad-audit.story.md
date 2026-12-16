@@ -39,7 +39,7 @@ Scelta: **implementare**, perché i driver sopra.
 
 - [audit](../audit.md)
 - [piano](../piano-miglioramento.md)
-- [ECC](../../ecc/job-ecc-audit.md)
+- [ECC](../ecc/job-ecc-audit.md)
 
 ## Esito
 
@@ -60,7 +60,7 @@ Audit source-first del modulo che deve rendere governabile il lavoro asincrono e
 ## Acceptance
 
 - [x] Inventario misurato e finding con `path:line` ([audit profondo](../audits/job-audit.md)).
-- [x] Sintesi + gate ([audit](../audit.md)), checklist ([ECC](../../ecc/job-ecc-audit.md)).
+- [x] Sintesi + gate ([audit](../audit.md)), checklist ([ECC](../ecc/job-ecc-audit.md)).
 - [x] Gap-fill: [purpose](../purpose.md), [architecture](../architecture.md), [decision-log](../decision-log.md), [epics](../epics.md), [brainstorming](../brainstorming.md).
 - [x] Story 12.1 riaperta nel decision-log (D-4): il codice smentisce `done`.
 - [x] PHPStan `Modules/Job`: 0 errori (exit 0).
@@ -77,7 +77,7 @@ Audit source-first del modulo che deve rendere governabile il lavoro asincrono e
 
 - [audit](../audit.md)
 - [piano](../piano-miglioramento.md)
-- [ECC](../../ecc/job-ecc-audit.md)
+- [ECC](../ecc/job-ecc-audit.md)
 
 ## Esito
 
