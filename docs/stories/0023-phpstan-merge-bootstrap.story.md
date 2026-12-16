@@ -1,4 +1,5 @@
 ---
+updated: 2026-12-16
 title: "PHPStan merge bootstrap — Job"
 type: story
 module: Job
