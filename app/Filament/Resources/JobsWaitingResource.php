@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\Job\Filament\Resources\JobsWaitingResource\Pages\ListJobsWaitings;
 use Modules\Job\Filament\Resources\JobsWaitingResource\Widgets\JobsWaitingOverview;
 use Modules\Job\Models\JobsWaiting;
+use Modules\Xot\Actions\User\GetUserIdsVisibleToViewerAction;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 use Override;
 
@@ -23,13 +24,22 @@ class JobsWaitingResource extends XotBaseResource
 
     /**
      * Solo i job che nessun worker ha ancora preso: `reserved_at` nullo, come in `DatabaseQueue::isAvailable()`.
+     * Righe di sistema senza proprietario (quattordicesimo giro
+     * laraxot/module_quaeris_fila5#72, REQ-17): payload e soggetto
+     * sono dati dei gestori e la tabella non porta ne' utente ne'
+     * gestore a cui restringere, quindi solo super-admin,
+     * fail-closed per chiunque altro.
      *
      * @return Builder<Model>
      */
     #[Override]
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()->whereNull('reserved_at');
+        $query = parent::getEloquentQuery()->whereNull('reserved_at');
+
+        return app(GetUserIdsVisibleToViewerAction::class)->execute() === null
+            ? $query
+            : $query->whereRaw('1 = 0');
     }
 
     /**

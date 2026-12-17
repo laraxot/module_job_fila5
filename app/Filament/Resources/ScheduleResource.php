@@ -26,6 +26,7 @@ use Modules\Job\Filament\Resources\ScheduleResource\Pages\ListSchedules;
 use Modules\Job\Filament\Resources\ScheduleResource\Pages\ViewSchedule;
 use Modules\Job\Models\Schedule;
 use Modules\Job\Rules\Corn;
+use Modules\Xot\Actions\User\ScopeRecordsToViewerAction;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 use Override;
 use Spatie\LaravelData\DataCollection;
@@ -42,10 +43,19 @@ class ScheduleResource extends XotBaseResource
 
     public static function getEloquentQuery(): Builder
     {
-        return parent::getEloquentQuery()
-            ->withoutGlobalScopes([
+        // Le schedule sono di sistema, senza proprietario ne' gestore a
+        // cui restringere (quindicesimo giro #72): nel pannello Job
+        // senza tenancy `job::admin` bypassa le policy, e la lista
+        // espone comando, parametri ed email di output di tutti, con
+        // pagine di creazione e modifica. Regola delle righe di
+        // sistema, come le code: solo super-admin, fail-closed per
+        // nessun principale e utente comune (nessuna colonna
+        // proprietario dichiarata = nessuna riga).
+        return app(ScopeRecordsToViewerAction::class)->execute(
+            parent::getEloquentQuery()->withoutGlobalScopes([
                 SoftDeletingScope::class,
-            ]);
+            ]),
+        );
     }
 
     #[Override]
