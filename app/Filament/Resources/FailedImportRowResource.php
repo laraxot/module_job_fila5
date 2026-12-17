@@ -6,8 +6,11 @@ namespace Modules\Job\Filament\Resources;
 
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Modules\Job\Filament\Resources\FailedImportRowResource\Pages\ListFailedImportRows;
 use Modules\Job\Models\FailedImportRow;
+use Modules\Xot\Actions\User\ScopeRecordsToViewerAction;
 use Modules\Xot\Filament\Resources\XotBaseResource;
 use Override;
 
@@ -42,5 +45,18 @@ class FailedImportRowResource extends XotBaseResource
         return [
             'index' => ListFailedImportRows::route('/'),
         ];
+    }
+
+    /**
+     * Il pannello del modulo non ha tenancy e il ruolo admin bypassa le
+     * policy: senza questa restrizione la lista mostrava le righe di ogni
+     * gestore (laraxot/module_quaeris_fila5#163, #72, REQ-17).
+     *
+     * @return Builder<Model>
+     */
+    #[Override]
+    public static function getEloquentQuery(): Builder
+    {
+        return app(ScopeRecordsToViewerAction::class)->execute(parent::getEloquentQuery(), relatedOwner: ['foreign_key' => 'import_id', 'table' => 'imports', 'key' => 'id', 'owner_column' => 'user_id', 'owner' => 'user']);
     }
 }
