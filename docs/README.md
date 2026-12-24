@@ -59,7 +59,7 @@ questo file, non esistono nel modulo.
 ## Collegamenti
 
 - [Architettura](./architecture.md)
-- [Inventario Livewire e widget Filament](./bmad/livewire-inventory.md)
+- [Inventario Livewire e widget Filament](wiki/reference/raccolta-storie-e-requisiti.md#livewire-inventory-2296922195)
 - [Xot base](../../Xot/docs/README.md)
 - [Notify](../../Notify/docs/readme.md) per le notifiche di fallimento job
 - [Activity](../../Activity/docs/README.md) per il log di esecuzione

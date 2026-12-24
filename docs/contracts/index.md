@@ -3,7 +3,7 @@ title: "Indice operativo dei contratti — Job"
 type: index
 module: Job
 status: active
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Indice operativo dei contratti — Job
@@ -28,3 +28,7 @@ Registro generato dai contratti presenti in questa cartella (ADR 0012 di Xot). C
 | GetScheduleStatusCommandsAction | [get-schedule-status-commands-action](get-schedule-status-commands-action.md) | `Modules\Job\Actions\Console\GetScheduleStatusCommandsAction` | JOB-SSTATCMD-INV-1 | dimostrate 0/1 | `vendor/bin/pest Modules/Job/tests --group=JOB-SSTATCMD-INV-1` |
 
 Totale: 26 invarianti, 8 dimostrate da un test con group.
+
+## Altre voci
+
+- e il template [_template.md](_template.md). Il comportamento legacy e' documentato cosi'

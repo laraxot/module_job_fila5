@@ -29,8 +29,8 @@ related:
 
 ## Indices
 - [Rules](rules/index.md)
-- [Skills](skills/index.md)
-- [Commands](commands/index.md)
+- [Skills](reference/raccolta-conoscenza.md#index-2816e1273d)
+- [Commands](reference/raccolta-conoscenza.md#index-a9e785de64)
 - [Memories](memories/index.md)
 - [Concepts](concepts/index.md)
 
