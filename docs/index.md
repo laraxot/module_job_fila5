@@ -240,19 +240,19 @@ Le cartelle di import grezzo (`raw/`, `root-*-files/`), immagini e log sono escl
 |---|---|
 | [`analysis/`](analysis/) | 2 |
 | [`bmad/`](bmad/index.md) | 33 |
-| [`components/`](components/) | 1 |
-| [`concepts/`](concepts/) | 1 |
+| `components/` | 1 |
+| `concepts/` | 1 |
 | [`ecc/`](ecc/) | 2 |
-| [`epics/`](epics/) | 1 |
-| [`investigation/`](investigation/) | 1 |
-| [`legacy/`](legacy/) | 10 |
+| `epics/` | 1 |
+| `investigation/` | 1 |
+| `legacy/` | 10 |
 | [`llm-wiki/`](llm-wiki/index.md) | 4 |
-| [`packages/`](packages/) | 4 |
-| [`performance/`](performance/) | 1 |
-| [`providers/`](providers/) | 1 |
+| `packages/` | 4 |
+| `performance/` | 1 |
+| `providers/` | 1 |
 | [`roadmap/`](roadmap/index.md) | 27 |
 | [`stories/`](stories/) | 29 |
-| [`tasks/`](tasks/) | 4 |
+| `tasks/` | 4 |
 | [`wiki/`](wiki/index.md) | 54 |
 Elenco aggiornato al cleanup docs (issue #65): ogni cartella di `docs/` con il numero di file `.md` (2026-11-26: 99 file totali, tetto 100).
 
