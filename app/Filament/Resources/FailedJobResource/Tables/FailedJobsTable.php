@@ -10,8 +10,8 @@ use Filament\Notifications\Notification;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Support\Facades\Artisan;
 use Modules\Job\Actions\DescribeFailedJobAction;
+use Modules\Job\Actions\Queue\RetryFailedJobsAction;
 use Modules\Job\Models\FailedJob;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
@@ -70,7 +70,7 @@ class FailedJobsTable extends XotBaseResourceTable
                 ->modalDescription(__('job::failed_jobs.actions.retry.confirm'))
                 ->hidden(static fn (FailedJob $record): bool => blank($record->uuid))
                 ->action(static function (FailedJob $record): void {
-                    Artisan::call('queue:retry', ['id' => [$record->uuid]]);
+                    app(RetryFailedJobsAction::class)->execute($record->uuid);
                     Notification::make()->success()->title(__('job::failed_jobs.actions.retry.done'))->send();
                 }),
             ...parent::getTableActions(),
@@ -88,7 +88,7 @@ class FailedJobsTable extends XotBaseResourceTable
                 ->requiresConfirmation()
                 ->modalDescription(__('job::failed_jobs.actions.retry_all.confirm'))
                 ->action(static function (): void {
-                    Artisan::call('queue:retry', ['id' => ['all']]);
+                    app(RetryFailedJobsAction::class)->execute();
                     Notification::make()->success()->title(__('job::failed_jobs.actions.retry_all.done'))->send();
                 }),
             'delete_all' => Action::make('delete_all')

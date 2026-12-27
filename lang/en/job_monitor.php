@@ -100,6 +100,10 @@ return [
             'icon' => 'stop',
             'color' => 'danger',
         ],
+        'retry' => 'Retry',
+        'retry_all' => 'Retry all',
+        'view_all' => 'View all',
+        'view_all_runs' => 'View all',
     ],
     'messages' => [
         'no_jobs' => 'No jobs currently monitored',
@@ -108,7 +112,44 @@ return [
         'job_resumed' => 'Job monitoring resumed',
         'job_stopped' => 'Job monitoring stopped',
     ],
-    'title' => 'Job monitor',
+    'title' => 'Queue monitoring',
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
+    'stats' => [
+        'waiting' => [
+            'label' => 'Queued',
+            'description' => ':running running',
+        ],
+        'failed' => [
+            'label' => 'Failed jobs',
+            'some' => 'Check and retry them',
+            'none' => 'No errors',
+        ],
+        'runs' => [
+            'label' => 'Runs (24 hours)',
+            'description' => ':succeeded succeeded · :failed failed',
+        ],
+        'batches' => [
+            'label' => 'Running batches',
+            'description' => 'With failed jobs: :failing',
+        ],
+    ],
+    'failed' => [
+        'heading' => 'Latest failed jobs',
+        'empty' => 'No failed jobs',
+    ],
+    'runs' => [
+        'heading' => 'Latest runs',
+        'empty' => 'No runs recorded',
+        'empty_description' => 'Runs appear here when a worker processes the queued jobs.',
+    ],
+    'columns' => [
+        'job' => 'Job',
+        'queue' => 'Queue',
+        'error' => 'Error',
+        'failed_at' => 'Failed',
+        'status' => 'Result',
+        'started_at' => 'Started',
+        'duration' => 'Duration',
+    ],
 ];
