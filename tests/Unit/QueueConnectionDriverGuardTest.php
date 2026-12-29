@@ -18,7 +18,7 @@ uses(TestCase::class);
 it('connessioni pulse/exports: driver database di default, retry_after coerenti', function (): void {
     Assert::assertSame('database', config('queue.connections.pulse.driver'));
     Assert::assertSame('database', config('queue.connections.exports.driver'));
-    Assert::assertGreaterThan(900, (int) config('queue.connections.exports.retry_after'));
+    Assert::assertGreaterThan(900, config()->integer('queue.connections.exports.retry_after'));
     Assert::assertSame('database-uuids', config('queue.failed.driver'));
 });
 

@@ -63,8 +63,8 @@ describe('Status', function () {
 
     it('ogni caso ha un icona tradotta', function () {
         foreach (Status::cases() as $case) {
-            Assert::assertStringStartsNotWith('fix:', $case->getIcon(), $case->value);
-            Assert::assertStringStartsWith('heroicon-', $case->getIcon(), $case->value);
+            Assert::assertStringStartsNotWith('fix:', (string) $case->getIcon(), $case->value);
+            Assert::assertStringStartsWith('heroicon-', (string) $case->getIcon(), $case->value);
         }
     });
 

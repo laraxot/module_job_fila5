@@ -14,6 +14,7 @@ use Modules\Job\Filament\Resources\ScheduleResource\Tables\SchedulesTable;
 use Modules\Job\Models\Schedule;
 use Modules\Job\Models\ScheduleHistory;
 use Modules\Job\Tests\TestCase;
+use PHPUnit\Framework\Assert;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\NullOutput;
 
@@ -65,7 +66,7 @@ it('ignores disabled and trashed rows, also where status is a MySQL tinyint', fu
     savedSchedule(['status' => '0']);
     savedSchedule(['deleted_at' => now()]);
 
-    expect(app(GetActiveSchedulesAction::class)->execute()->modelKeys())->toBe([$active->id]);
+    expect(app(GetActiveSchedulesAction::class)->execute()->pluck('id')->all())->toBe([$active->id]);
 });
 
 it('never runs a command outside the allowed list', function (string $command): void {
@@ -112,6 +113,7 @@ it('builds the command line from the form values and escapes every one of them',
 });
 
 it('skips only the broken row', function (array $broken): void {
+    /** @var array<string, mixed> $broken */
     savedSchedule($broken);
     $good = savedSchedule();
 
@@ -149,7 +151,9 @@ it('records a failure only when asked to', function (): void {
 
 it('does not offer the global Artisan options in the schedule form data', function (): void {
     $inspire = app(GetCommandsAction::class)->execute()->toCollection()->firstWhere('name', 'inspire');
-    $optionNames = array_column($inspire?->options['withValue'] ?? [], 'name');
+    $withValue = $inspire?->options['withValue'] ?? [];
+    Assert::assertIsArray($withValue);
+    $optionNames = array_column($withValue, 'name');
 
     expect($optionNames)->not->toContain('env')
         ->and($optionNames)->not->toContain('help')

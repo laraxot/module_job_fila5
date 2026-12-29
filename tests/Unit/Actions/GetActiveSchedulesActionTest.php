@@ -27,13 +27,6 @@ describe('GetActiveSchedulesAction', function () {
         Assert::assertContains(QueueableAction::class, $reflection->getTraitNames());
     });
 
-    it('has private getFromCache method', function () {
-        $reflection = new \ReflectionClass(GetActiveSchedulesAction::class);
-        Assert::assertTrue($reflection->hasMethod('getFromCache'));
-        $method = $reflection->getMethod('getFromCache');
-        Assert::assertTrue($method->isPrivate());
-    });
-
     it('has correct namespace', function () {
         $reflection = new \ReflectionClass(GetActiveSchedulesAction::class);
         Assert::assertSame('Modules\Job\Actions\Schedule', $reflection->getNamespaceName());

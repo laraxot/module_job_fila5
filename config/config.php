@@ -2,7 +2,9 @@
 
 declare(strict_types=1);
 
-$scheduleCommands = env('JOB_DATABASE_SCHEDULE_COMMANDS', 'inspire,auth:clear-resets,cache:prune-stale-tags,backup:monitor,health:check');
+use Illuminate\Support\Env;
+
+$scheduleCommands = Env::get('JOB_DATABASE_SCHEDULE_COMMANDS', 'inspire,auth:clear-resets,cache:prune-stale-tags,backup:monitor,health:check');
 
 return [
     'name' => 'Job',

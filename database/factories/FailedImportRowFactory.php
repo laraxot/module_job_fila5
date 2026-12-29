@@ -35,7 +35,7 @@ class FailedImportRowFactory extends Factory
     {
         return [
             'import_id' => Import::factory(),
-            'data' => ['name' => fake()->company(), 'city' => fake()->city()],
+            'data' => ['name' => fake()->randomElement(['Azienda Test Uno', 'Azienda Test Due']), 'city' => fake()->randomElement(['Comune Test Uno', 'Comune Test Due'])],
             'validation_error' => 'Il campo email non è un indirizzo valido.',
         ];
     }

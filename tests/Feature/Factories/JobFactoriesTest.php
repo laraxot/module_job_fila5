@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Job\Models\Export;
 use Modules\Job\Models\FailedImportRow;
@@ -18,27 +19,27 @@ use Modules\Job\Tests\TestCase;
  */
 uses(TestCase::class);
 
-it('crea e rilegge un record con la factory', function (string $modelClass): void {
-    /** @var class-string<Model> $modelClass */
-    $record = $modelClass::factory()->create();
+it('crea e rilegge un record con la factory', function (Factory $factory): void {
+    /** @var Factory<Model> $factory */
+    $record = $factory->createOne();
 
-    $stored = $modelClass::query()->find($record->getKey());
+    $stored = $record->newQuery()->whereKey($record->getKey())->first();
 
-    expect($stored)->toBeInstanceOf($modelClass)
-        ->and((string) $stored?->getKey())->toBe((string) $record->getKey());
+    expect($stored)->toBeInstanceOf($record::class)
+        ->and($stored?->is($record))->toBeTrue();
 })->with([
-    'job falliti' => [FailedJob::class],
-    'esecuzioni dei job' => [JobManager::class],
-    'esportazioni' => [Export::class],
-    'importazioni' => [Import::class],
-    'righe scartate' => [FailedImportRow::class],
-    'lotti' => [JobBatch::class],
-    'job in coda' => [Job::class],
+    'job falliti' => [fn (): Factory => FailedJob::factory()],
+    'esecuzioni dei job' => [fn (): Factory => JobManager::factory()],
+    'esportazioni' => [fn (): Factory => Export::factory()],
+    'importazioni' => [fn (): Factory => Import::factory()],
+    'righe scartate' => [fn (): Factory => FailedImportRow::factory()],
+    'lotti' => [fn (): Factory => JobBatch::factory()],
+    'job in coda' => [fn (): Factory => Job::factory()],
 ]);
 
 it('salva il job fallito con payload leggibile e senza timestamp di Eloquent', function (): void {
     $failed = FailedJob::factory()->create();
-    $stored = FailedJob::query()->findOrFail($failed->getKey());
+    $stored = FailedJob::query()->whereKey($failed->getKey())->firstOrFail();
 
     expect($stored->payload)->toHaveKey('displayName')
         ->and($stored->failed_at)->not->toBeNull()
@@ -60,6 +61,6 @@ it('salva le date dei lotti e dei job in coda come interi Unix', function (): vo
 
     expect(is_object($batchRow) && is_numeric($batchRow->created_at))->toBeTrue()
         ->and(is_object($jobRow) && is_numeric($jobRow->created_at))->toBeTrue()
-        ->and(JobBatch::query()->findOrFail($batch->getKey())->hasFailures())->toBeTrue()
-        ->and(Job::query()->findOrFail($job->getKey())->status)->toBe('running');
+        ->and(JobBatch::query()->whereKey($batch->getKey())->firstOrFail()->hasFailures())->toBeTrue()
+        ->and(Job::query()->whereKey($job->getKey())->firstOrFail()->status)->toBe('running');
 });
