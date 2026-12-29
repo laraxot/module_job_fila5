@@ -5,49 +5,49 @@ declare(strict_types=1);
 return [
     'pages' => [
         'index' => [
-            'title' => 'Elenco Jobs',
+            'title' => 'Elenco job',
             'subtitle' => 'Gestione dei processi in background',
             'description' => 'Visualizza e gestisci tutti i job del sistema',
         ],
         'create' => [
-            'title' => 'Nuovo Job',
+            'title' => 'Nuovo job',
             'subtitle' => 'Crea un nuovo job',
             'description' => 'Inserisci i dettagli per creare un nuovo job',
         ],
         'edit' => [
-            'title' => 'Modifica Job',
+            'title' => 'Modifica job',
             'subtitle' => 'Modifica i dettagli del job',
             'description' => 'Aggiorna le informazioni del job selezionato',
         ],
         'view' => [
-            'title' => 'Dettagli Job',
+            'title' => 'Dettagli job',
             'subtitle' => 'Visualizza i dettagli completi del job',
             'description' => 'Informazioni dettagliate sul job selezionato',
         ],
     ],
     'widgets' => [
         'job_overview' => [
-            'title' => 'Panoramica Jobs',
+            'title' => 'Panoramica Job',
             'description' => 'Statistiche sui job del sistema',
         ],
         'recent_jobs' => [
-            'title' => 'Jobs Recenti',
+            'title' => 'Job Recenti',
             'description' => 'Ultimi job eseguiti',
         ],
         'failed_jobs' => [
-            'title' => 'Jobs Falliti',
-            'description' => 'Jobs che hanno avuto errori',
+            'title' => 'Job falliti',
+            'description' => 'Job che hanno avuto errori',
         ],
     ],
     'navigation' => [
         'name' => 'Job',
-        'plural' => 'Jobs',
+        'plural' => 'Job',
         'group' => [
-            'name' => 'Jobs',
+            'name' => 'Coda',
             'description' => 'Gestione dei processi in background',
         ],
-        'label' => 'Jobs',
-        'sort' => 30,
+        'label' => 'Job in coda',
+        'sort' => 10,
         'icon' => 'heroicon-o-cpu-chip',
         'tooltip' => 'Gestisci i processi in background',
         'helper_text' => '',
@@ -336,7 +336,7 @@ return [
             'description' => '',
         ],
         'error_message' => [
-            'label' => 'Messaggio di Errore',
+            'label' => 'Messaggio di errore',
             'placeholder' => 'Dettagli dell\'errore',
             'help' => 'Messaggio di errore in caso di fallimento',
             'tooltip' => 'Errore del job',
@@ -359,7 +359,7 @@ return [
             'description' => '',
         ],
         'value' => [
-            'label' => 'value',
+            'label' => 'Valore',
             'placeholder' => 'value',
             'helper_text' => '',
             'description' => 'value',
@@ -367,22 +367,22 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Crea Job',
+            'label' => 'Crea job',
             'icon' => 'heroicon-o-plus',
             'tooltip' => 'Crea un nuovo job',
         ],
         'edit' => [
-            'label' => 'Modifica Job',
+            'label' => 'Modifica job',
             'icon' => 'heroicon-o-pencil',
             'tooltip' => 'Modifica il job',
         ],
         'delete' => [
-            'label' => 'Elimina Job',
+            'label' => 'Elimina job',
             'icon' => 'heroicon-o-trash',
             'tooltip' => 'Elimina il job',
         ],
         'view' => [
-            'label' => 'Visualizza Job',
+            'label' => 'Visualizza job',
             'icon' => 'heroicon-o-eye',
             'tooltip' => 'Visualizza i dettagli del job',
         ],
@@ -509,8 +509,8 @@ return [
         ],
         'date_range' => [
             'label' => 'Intervallo Date',
-            'start_date' => 'Data Inizio',
-            'end_date' => 'Data Fine',
+            'start_date' => 'Data inizio',
+            'end_date' => 'Data fine',
             'tooltip' => 'Filtra per intervallo di date',
         ],
         'failed_only' => [
@@ -524,11 +524,11 @@ return [
             'icon' => 'heroicon-o-arrow-path',
         ],
         'cancel_selected' => [
-            'label' => 'Annulla Selezionati',
+            'label' => 'Annulla selezionati',
             'icon' => 'heroicon-o-x-circle',
         ],
         'delete_selected' => [
-            'label' => 'Elimina Selezionati',
+            'label' => 'Elimina selezionati',
             'icon' => 'heroicon-o-trash',
         ],
         'pause_selected' => [
@@ -571,12 +571,12 @@ return [
     ],
     'model' => [
         'label' => 'Job',
-        'plural' => 'Jobs',
+        'plural' => 'Job',
         'description' => 'Gestione dei processi in background',
     ],
     'search_placeholder' => 'Cerca per nome, tipo o stato...',
     'label' => 'Job',
-    'plural_label' => 'Job (Plurale)',
+    'plural_label' => 'Job in coda',
     'stream_widget' => [
         'start_stop' => 'Avvia/Ferma',
         'time' => 'Ora',

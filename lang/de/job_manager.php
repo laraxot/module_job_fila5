@@ -7,11 +7,11 @@ return [
         'name' => 'Gestione Jobs',
         'plural' => 'Gestione Jobs',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Warteschlange',
             'description' => 'Gestione centralizzata di tutti i jobs',
         ],
-        'label' => 'Job Manager',
-        'sort' => '1',
+        'label' => 'Ausgeführte Jobs',
+        'sort' => 40,
         'icon' => 'job-manager-animated',
     ],
     'fields' => [
@@ -269,6 +269,6 @@ return [
         'high' => 'Alta',
         'urgent' => 'Urgente',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Ausgeführter Job',
+    'plural_label' => 'Ausgeführte Jobs',
 ];

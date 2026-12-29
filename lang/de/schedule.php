@@ -7,20 +7,29 @@ return [
         'name' => 'Schedulatore',
         'plural' => 'Schedulatori',
         'group' => [
-            'name' => 'Jobs',
+            'name' => 'Zeitplanung',
             'description' => 'Gestione dei job schedulati',
         ],
-        'label' => 'Schedulatore',
-        'sort' => '55',
+        'label' => 'Geplante Aufgaben',
+        'sort' => 81,
         'icon' => 'job-schedule-animated',
     ],
     'resource' => [
         'single' => 'Schedule',
         'plural' => 'Schedules',
         'navigation' => 'Settings',
-        'history' => 'Show run history',
+        'history' => 'Ausführungsverlauf',
     ],
     'fields' => [
+        'history_started_at' => [
+            'label' => 'Gestartet am',
+        ],
+        'history_finished_at' => [
+            'label' => 'Beendet am',
+        ],
+        'history_output' => [
+            'label' => 'Ausgabe',
+        ],
         'name' => [
             'label' => 'Nome',
             'tooltip' => 'Inserisci il nome del job programmato',
@@ -151,6 +160,10 @@ return [
         ],
     ],
     'messages' => [
+        'history_empty' => [
+            'label' => 'Keine Ausführung erfasst',
+            'description' => 'Ausführungen erscheinen hier, wenn für den Zeitplan die Protokollierung von Erfolgen oder Fehlern eingeschaltet ist.',
+        ],
         'no-records-found' => 'No records found.',
         'save-success' => 'Data saved successfully.',
         'save-error' => 'Error saving data.',
@@ -264,8 +277,8 @@ return [
     'model' => [
         'label' => 'schedule.model',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Geplante Aufgabe',
+    'plural_label' => 'Geplante Aufgaben',
     'crud_widget' => [
         'heading' => 'Geplante Aufgaben',
         'new_task' => 'Neue Aufgabe',

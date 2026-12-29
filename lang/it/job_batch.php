@@ -7,11 +7,11 @@ return [
         'name' => 'Job Batch',
         'plural' => 'Job Batches',
         'group' => [
-            'name' => 'Jobs',
+            'name' => 'Coda',
             'description' => 'Gestione dei processi in background',
         ],
-        'label' => 'Job Batch',
-        'sort' => 10,
+        'label' => 'Batch di job',
+        'sort' => 50,
         'icon' => 'job-batch-animated',
     ],
     'fields' => [
@@ -30,30 +30,30 @@ return [
             'description' => '',
         ],
         'total_jobs' => [
-            'label' => 'Jobs Totali',
-            'tooltip' => 'Numero totale di jobs nel batch',
-            'placeholder' => 'Numero di jobs totali',
+            'label' => 'Job totali',
+            'tooltip' => 'Numero totale di job nel batch',
+            'placeholder' => 'Numero di job totali',
             'helper_text' => '',
             'description' => '',
         ],
         'pending_jobs' => [
-            'label' => 'Jobs in Attesa',
-            'tooltip' => 'Numero di jobs ancora in attesa di elaborazione',
-            'placeholder' => 'Jobs in attesa',
+            'label' => 'Job in attesa',
+            'tooltip' => 'Numero di job ancora in attesa di elaborazione',
+            'placeholder' => 'Job in attesa',
             'helper_text' => '',
             'description' => '',
         ],
         'failed_jobs' => [
-            'label' => 'Jobs Falliti',
-            'tooltip' => 'Numero di jobs che hanno fallito',
-            'placeholder' => 'Jobs falliti',
+            'label' => 'Job falliti',
+            'tooltip' => 'Numero di job che hanno fallito',
+            'placeholder' => 'Job falliti',
             'helper_text' => '',
             'description' => '',
         ],
         'failed_job_ids' => [
-            'label' => 'ID Jobs Falliti',
-            'tooltip' => 'Identificativo dei jobs che hanno fallito',
-            'placeholder' => 'ID dei jobs falliti',
+            'label' => 'ID Job falliti',
+            'tooltip' => 'Identificativo dei job che hanno fallito',
+            'placeholder' => 'ID dei job falliti',
             'helper_text' => '',
             'description' => '',
         ],
@@ -121,13 +121,13 @@ return [
             'description' => '',
         ],
         'toggleColumns' => [
-            'label' => 'toggleColumns',
+            'label' => 'Colonne',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'reorderRecords' => [
-            'label' => 'reorderRecords',
+            'label' => 'Riordina',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -137,7 +137,7 @@ return [
         'import' => [
             'label' => 'Importa',
             'modal' => [
-                'heading' => 'Importa Job Batch',
+                'heading' => 'Importa job batch',
                 'description' => 'Seleziona un file XLS o CSV da caricare per importare il job batch',
             ],
             'messages' => [
@@ -149,7 +149,7 @@ return [
         'export' => [
             'label' => 'Esporta',
             'modal' => [
-                'heading' => 'Esporta Job Batch',
+                'heading' => 'Esporta job batch',
                 'description' => 'Esporta i dati del job batch in un file',
             ],
             'messages' => [
@@ -161,11 +161,11 @@ return [
         'retry' => [
             'label' => 'Riprova',
             'modal' => [
-                'heading' => 'Riprova Jobs Falliti',
-                'description' => 'Vuoi riprovare a eseguire i jobs che sono falliti?',
+                'heading' => 'Riprova Job falliti',
+                'description' => 'Vuoi riprovare a eseguire i job che sono falliti?',
             ],
             'messages' => [
-                'success' => 'Jobs riavviati con successo',
+                'success' => 'Job riavviati con successo',
             ],
             'icon' => 'redo',
             'color' => 'warning',
@@ -173,7 +173,7 @@ return [
         'cancel' => [
             'label' => 'Cancella',
             'modal' => [
-                'heading' => 'Cancella Batch',
+                'heading' => 'Cancella batch',
                 'description' => 'Sei sicuro di voler cancellare questo job batch?',
             ],
             'messages' => [
@@ -183,19 +183,19 @@ return [
             'color' => 'danger',
         ],
         'prune_batches' => [
-            'label' => 'prune_batches',
+            'label' => 'Pulisci batch vecchi',
         ],
         'submit' => [
-            'label' => 'submit',
+            'label' => 'Conferma',
         ],
         'applyTableColumnManager' => [
-            'label' => 'applyTableColumnManager',
+            'label' => 'Applica colonne',
         ],
         'openColumnManager' => [
-            'label' => 'openColumnManager',
+            'label' => 'Colonne',
         ],
         'resetColumnManager' => [
-            'label' => 'resetColumnManager',
+            'label' => 'Reimposta',
         ],
     ],
     'messages' => [
@@ -220,6 +220,6 @@ return [
     'model' => [
         'label' => 'job batch.model',
     ],
-    'label' => 'Job Batch',
-    'plural_label' => 'Job Batch (Plurale)',
+    'label' => 'Batch di job',
+    'plural_label' => 'Batch di job',
 ];

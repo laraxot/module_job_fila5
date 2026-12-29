@@ -6,6 +6,7 @@ namespace Modules\Job\Actions\Schedule;
 
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
+use Modules\Job\Filament\Resources\ScheduleResource\Tables\SchedulesTable;
 use Modules\Job\Models\Schedule;
 use Spatie\QueueableAction\QueueableAction;
 use Webmozart\Assert\Assert;
@@ -26,17 +27,25 @@ class GetActiveSchedulesAction
             return $this->getFromCache();
         }
 
-        return $this->getModel()->active()->get();
+        return $this->loadActive();
+    }
+
+    /**
+     * Lo stato si decide in PHP: su MySQL `status` e' un tinyint e `status IN ('active', '1')` prende anche le righe a 0,
+     * perche' 'active' confrontato con un numero vale 0 (#1365).
+     *
+     * @return Collection<int, Schedule>
+     */
+    private function loadActive(): Collection
+    {
+        return $this->getModel()->newQuery()->get()
+            ->filter(static fn (Schedule $schedule): bool => SchedulesTable::state($schedule) === 'active')
+            ->values();
     }
 
     private function getModel(): Schedule
     {
-        Assert::string($modelClass = config('job::model'), '['.__LINE__.']['.class_basename($this).']');
-
-        $model = app($modelClass);
-        Assert::isInstanceOf($model, Schedule::class, '['.__LINE__.']['.class_basename($this).']');
-
-        return $model;
+        return app(Schedule::class);
     }
 
     /**
@@ -47,7 +56,7 @@ class GetActiveSchedulesAction
         Assert::string($store = config('job::cache.store'), '['.__LINE__.']['.class_basename($this).']');
         Assert::string($key = config('job::cache.key'), '['.__LINE__.']['.class_basename($this).']');
 
-        $result = Cache::store($store)->rememberForever($key, fn (): Collection => $this->getModel()->active()->get());
+        $result = Cache::store($store)->rememberForever($key, fn (): Collection => $this->loadActive());
         Assert::isInstanceOf($result, Collection::class);
 
         /** @var Collection<int, Schedule> $result */

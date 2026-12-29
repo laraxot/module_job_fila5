@@ -1,4 +1,6 @@
 ---
+created: 2026-12-03
+updated: 2026-12-28
 id: story-continuation-job-module
 title: "Job Module — Table Audit and $model Property"
 type: continuation

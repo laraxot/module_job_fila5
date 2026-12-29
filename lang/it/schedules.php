@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 return [
     'table' => [
-        'description' => 'Comandi pianificati salvati a database. Attenzione: oggi nessun codice passa queste righe allo scheduler di Laravel, quindi non vengono eseguite. I comandi che girano davvero sono nella pagina «Pianificazione».',
+        'description' => 'Le righe attive vengono eseguite all’orario indicato se il comando è fra quelli ammessi e se lo scheduler del server è acceso: controllalo in «Stato dello scheduler», dove trovi anche i comandi pianificati dai moduli.',
         'empty_heading' => 'Nessuna pianificazione a database',
-        'empty_description' => 'I comandi pianificati dai moduli sono nella pagina «Pianificazione».',
+        'empty_description' => 'I comandi pianificati dai moduli sono nella pagina «Stato dello scheduler».',
     ],
     'states' => [
         'active' => 'Attiva',
@@ -27,6 +27,7 @@ return [
             'label' => 'Quando (cron)',
             'next' => 'prossima corrispondenza: :date',
             'invalid' => 'espressione cron non valida',
+            'not_allowed' => 'non viene eseguita: comando non ammesso',
         ],
         'environments' => [
             'label' => 'Ambienti',
@@ -37,8 +38,8 @@ return [
         'updated_at' => ['label' => 'Modificata'],
     ],
     'actions' => [
-        'create' => ['label' => 'Nuova pianificazione'],
-        'scheduler' => ['label' => 'Pianificazione: comandi che girano davvero'],
+        'create' => ['label' => 'Crea attività pianificata'],
+        'scheduler' => ['label' => 'Apri lo stato dello scheduler'],
         'layout' => ['label' => 'Vista'],
         'edit' => ['label' => 'Modifica'],
         'restore' => ['label' => 'Ripristina'],

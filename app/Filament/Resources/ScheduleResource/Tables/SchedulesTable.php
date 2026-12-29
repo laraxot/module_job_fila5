@@ -18,6 +18,7 @@ use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Support\Carbon;
+use Modules\Job\Actions\Schedule\RegisterDatabaseSchedulesAction;
 use Modules\Job\Filament\Pages\Scheduler;
 use Modules\Job\Models\Schedule;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
@@ -30,9 +31,8 @@ use function Safe\json_decode;
 /**
  * Le pianificazioni salvate a database (`schedules`): che comando, con che argomenti, quando (cron), se attiva.
  *
- * Nessun codice registra queste righe nello Schedule di Laravel
- * (`Actions\Schedule\GetActiveSchedulesAction` non ha chiamanti; `schedule:list` mostra solo i comandi dei moduli): l'intestazione
- * della tabella lo dice e rimanda alla pagina Pianificazione, dove ci sono i comandi che girano davvero.
+ * Le righe attive con un comando ammesso le passa allo scheduler `Actions\Schedule\RegisterDatabaseSchedulesAction` (#1365);
+ * per le altre la colonna del cron dice che non girano. I comandi dei moduli sono nella pagina «Stato dello scheduler».
  *
  * `status` si legge grezzo: la colonna è `tinyint(1)` (default 1) mentre il cast `Status` non ha il caso `0`,
  * quindi leggerla castata farebbe esplodere la pagina sulle righe disattivate.
@@ -76,7 +76,7 @@ class SchedulesTable extends XotBaseResourceTable
                 ->searchable(['command', 'command_custom']),
             'expression' => TextColumn::make('expression')
                 ->fontFamily(FontFamily::Mono)
-                ->description(static fn (Schedule $record): string => self::nextMatch($record))
+                ->description(static fn (Schedule $record): string => self::whenItRuns($record))
                 ->searchable(),
             'environments' => TextColumn::make('environments')
                 ->state(static fn (Schedule $record): array => self::environments($record))
@@ -170,6 +170,14 @@ class SchedulesTable extends XotBaseResourceTable
         $line = trim(implode(' ', $parts));
 
         return $line === '' ? null : $line;
+    }
+
+    /** La prossima esecuzione, o il motivo per cui lo scheduler salta la riga (comando fuori dall'elenco chiuso, #1365). */
+    public static function whenItRuns(Schedule $record): string
+    {
+        return RegisterDatabaseSchedulesAction::isAllowed($record->command)
+            ? self::nextMatch($record)
+            : self::text('job::schedules.fields.expression.not_allowed');
     }
 
     /** Prossima data che soddisfa l'espressione cron, calcolata da `dragonmantank/cron-expression` (lo stesso dello Schedule di Laravel). */

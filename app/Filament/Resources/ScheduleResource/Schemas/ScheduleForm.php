@@ -15,6 +15,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Modules\Job\Actions\Command\GetCommandsAction;
+use Modules\Job\Actions\Schedule\RegisterDatabaseSchedulesAction;
 use Modules\Job\Datas\CommandData;
 use Modules\Job\Rules\Corn;
 use Modules\Xot\Filament\Resources\Schemas\XotBaseResourceForm;
@@ -40,7 +41,10 @@ class ScheduleForm extends XotBaseResourceForm
             static::$commands = app(GetCommandsAction::class)->execute();
         }
 
-        $commands_opts = static::$commands->toCollection()->pluck('full_name', 'name')->toArray();
+        // Solo i comandi che lo scheduler eseguira' davvero (elenco chiuso, #1365).
+        $commands_opts = static::$commands->toCollection()
+            ->filter(static fn (CommandData $command): bool => RegisterDatabaseSchedulesAction::isAllowed($command->name))
+            ->pluck('full_name', 'name')->toArray();
 
         return [
             'main_section' => Section::make([
@@ -49,15 +53,25 @@ class ScheduleForm extends XotBaseResourceForm
                     ->live()
                     ->searchable()
                     ->required()
+                    ->columnSpanFull()
                     ->afterStateUpdated(function (Set $set, ?string $state): void {
-                        Assert::string($state);
+                        if ($state === null || $state === '') {
+                            $set('params', []);
+                            $set('options_with_value', []);
+
+                            return;
+                        }
                         if (static::$commands === null) {
                             static::$commands = app(GetCommandsAction::class)->execute();
                         }
-                        Assert::isInstanceOf(
-                            $command = static::$commands->toCollection()->firstWhere('name', $state),
-                            CommandData::class,
-                        );
+                        $command = static::$commands->toCollection()->firstWhere('name', $state);
+                        if (! $command instanceof CommandData) {
+                            $set('command', null);
+                            $set('params', []);
+                            $set('options_with_value', []);
+
+                            return;
+                        }
                         $params = $command->arguments;
                         $options_with_value = $command->options['withValue'] ?? [];
                         Assert::isArray($options_with_value);
@@ -68,43 +82,23 @@ class ScheduleForm extends XotBaseResourceForm
                     ->defaultItems(0)
                     ->schema([
                         Hidden::make('name'),
-                        TextInput::make('value')
-                            ->label(static function (Get $get): string {
-                                $name = $get('name');
-
-                                // Un elemento ancora vuoto (prima di scegliere il comando) non ha nome: etichetta vuota, non un errore 500.
-                                return is_string($name) ? $name : '';
-                            })
-                            ->required(function (Get $get): bool {
-                                $required = $get('required');
-
-                                return (bool) $required;
-                            }),
+                        $this->parameterValueField(),
                     ])
                     ->addable(false)
                     ->deletable(false)
-                    ->reorderable(false),
+                    ->reorderable(false)
+                    ->columnSpanFull(),
                 Repeater::make('options_with_value')
                     ->defaultItems(0)
                     ->schema([
                         Hidden::make('name'),
                         Hidden::make('type')->default('string'),
-                        TextInput::make('value')
-                            ->label(static function (Get $get): string {
-                                $name = $get('name');
-
-                                // Un elemento ancora vuoto (prima di scegliere il comando) non ha nome: etichetta vuota, non un errore 500.
-                                return is_string($name) ? $name : '';
-                            })
-                            ->required(function (Get $get): bool {
-                                $required = $get('required');
-
-                                return (bool) $required;
-                            }),
+                        $this->parameterValueField(),
                     ])
                     ->addable(false)
                     ->deletable(false)
-                    ->reorderable(false),
+                    ->reorderable(false)
+                    ->columnSpanFull(),
                 TextInput::make('expression')
                     ->placeholder('* * * * *')
                     ->rules([new Corn])
@@ -122,7 +116,18 @@ class ScheduleForm extends XotBaseResourceForm
                 Toggle::make('without_overlapping'),
                 Toggle::make('on_one_server'),
                 Toggle::make('run_in_background'),
-            ])->inlineLabel(false),
+            ])->columns(2)->columnSpanFull()->inlineLabel(false),
         ];
+    }
+
+    private function parameterValueField(): TextInput
+    {
+        return TextInput::make('value')
+            ->label(static function (Get $get): string {
+                $name = $get('name');
+
+                return is_string($name) ? $name : '';
+            })
+            ->required(static fn (Get $get): bool => (bool) $get('required'));
     }
 }

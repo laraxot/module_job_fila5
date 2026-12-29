@@ -238,19 +238,19 @@ Le cartelle di import grezzo (`raw/`, `root-*-files/`), immagini e log sono escl
 
 | Cartella | File .md |
 |---|---|
-| [`analysis/`](analysis/) | 2 |
+| [`wiki/analysis/`](qualita/analysis/) | 2 |
 | [`bmad/`](bmad/index.md) | 33 |
 | [`components/`](components/) | 1 |
 | [`concepts/`](concepts/) | 1 |
-| [`ecc/`](ecc/) | 2 |
+| [`bmad/ecc/`](bmad/ecc/) | 2 |
 | [`epics/`](epics/) | 1 |
 | [`investigation/`](investigation/) | 1 |
 | [`legacy/`](legacy/) | 10 |
-| [`llm-wiki/`](llm-wiki/index.md) | 4 |
+| [`llm-wiki/`](wiki/index.md) | 4 |
 | [`packages/`](packages/) | 4 |
 | [`performance/`](performance/) | 1 |
 | [`providers/`](providers/) | 1 |
-| [`roadmap/`](roadmap/index.md) | 27 |
+| [`bmad/roadmap/`](bmad/roadmap/README.md#index) | 27 |
 | [`stories/`](stories/) | 29 |
 | [`tasks/`](tasks/) | 4 |
 | [`wiki/`](wiki/index.md) | 54 |
@@ -262,10 +262,10 @@ Elenco aggiornato al cleanup docs (issue #65): ogni cartella di `docs/` con il n
 | [`adr/`](adr/) | 6 |
 | [`bmad/`](bmad/) | 2 (+3 in `stories/`) |
 | [`contracts/`](contracts/) | 20 |
-| [`digests/`](digests/) | 6 |
-| [`ecc/`](ecc/) | 2 |
-| [`graphify/`](graphify/), [`headroom/`](headroom/) | 1 + 1 |
+| [`wiki/digests/`](wiki/digests/) | 6 |
+| [`bmad/ecc/`](bmad/ecc/) | 2 |
+| [`graphify/`](graphify/) | 1 |
 | [`manuals/`](manuals/) | 1 |
-| [`roadmap/`](roadmap/) | 2 |
+| [`bmad/roadmap/`](bmad/roadmap/) | 2 |
 | [`stories/`](stories/) | 13 |
 | [`wiki/`](wiki/) | 12 (+28 nelle sotto-cartelle) |

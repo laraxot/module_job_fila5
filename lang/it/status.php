@@ -34,7 +34,7 @@ return [
             'label' => 'Eliminato',
             'color' => 'danger',
             'icon' => 'heroicon-o-trash',
-            'description' => 'Lo schedule e stato eliminato',
+            'description' => 'Lo schedule è stato eliminato',
         ],
         // Valore storico '1' della colonna booleana creata da
         // create_schedule_table: `Status::activeCases()` lo considera attivo,
@@ -47,6 +47,7 @@ return [
             'icon' => 'heroicon-o-play-circle',
             'description' => "Valore storico '1' della colonna booleana: equivale ad attivo",
         ],
+        '0' => ['label' => 'Inattivo', 'color' => 'gray', 'icon' => 'heroicon-o-pause-circle', 'description' => 'Valore storico \'0\' della colonna booleana: equivale a inattivo'],
     ],
 
     'fields' => [
@@ -65,8 +66,8 @@ return [
         'trashed' => [
             'label' => 'Eliminato',
             'placeholder' => 'Eliminato',
-            'helper_text' => 'Lo schedule e stato eliminato',
-            'description' => 'Lo schedule e stato eliminato',
+            'helper_text' => 'Lo schedule è stato eliminato',
+            'description' => 'Lo schedule è stato eliminato',
         ],
         1 => [
             'label' => 'Attivo',

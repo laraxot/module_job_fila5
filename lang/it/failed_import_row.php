@@ -6,20 +6,20 @@ return [
     'pages' => 'Pagine',
     'widgets' => 'Widgets',
     'navigation' => [
-        'name' => 'Jobs Import Falliti',
-        'plural' => 'Jobs Import Falliti',
+        'name' => 'Job Import Falliti',
+        'plural' => 'Job Import Falliti',
         'group' => [
-            'name' => 'Sistema',
-            'description' => 'Gestione e recupero dei jobs falliti',
+            'name' => 'Importazioni ed esportazioni',
+            'description' => 'Gestione e recupero dei job falliti',
         ],
-        'label' => 'Jobs Import Falliti',
-        'sort' => 93,
+        'label' => 'Righe scartate',
+        'sort' => 91,
         'icon' => 'job-failed-job',
     ],
     'model' => [
         'label' => 'Job Fallito',
         'plural' => [
-            'label' => 'Jobs Falliti',
+            'label' => 'Job falliti',
         ],
     ],
     'fields' => [
@@ -96,13 +96,13 @@ return [
             'description' => '',
         ],
         'toggleColumns' => [
-            'label' => 'toggleColumns',
+            'label' => 'Colonne',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'reorderRecords' => [
-            'label' => 'reorderRecords',
+            'label' => 'Riordina',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -123,18 +123,18 @@ return [
         'retry_all' => [
             'label' => 'Riprova Tutti',
             'modal' => [
-                'heading' => 'Riprova Tutti i Jobs',
-                'description' => 'Vuoi riprovare tutti i jobs falliti?',
+                'heading' => 'Riprova Tutti i Job',
+                'description' => 'Vuoi riprovare tutti i job falliti?',
             ],
             'messages' => [
-                'success' => 'Jobs riavviati con successo',
-                'error' => 'Errore durante il riavvio dei jobs',
+                'success' => 'Job riavviati con successo',
+                'error' => 'Errore durante il riavvio dei job',
             ],
         ],
         'delete' => [
             'label' => 'Elimina',
             'modal' => [
-                'heading' => 'Elimina Job',
+                'heading' => 'Elimina job',
                 'description' => 'Sei sicuro di voler eliminare questo job fallito?',
             ],
             'messages' => [
@@ -143,25 +143,25 @@ return [
             ],
         ],
         'delete_all' => [
-            'label' => 'Elimina Tutti',
+            'label' => 'Elimina tutti',
             'modal' => [
-                'heading' => 'Elimina Tutti i Jobs',
-                'description' => 'Sei sicuro di voler eliminare tutti i jobs falliti?',
+                'heading' => 'Elimina tutti i job',
+                'description' => 'Sei sicuro di voler eliminare tutti i job falliti?',
             ],
             'messages' => [
-                'success' => 'Jobs eliminati con successo',
-                'error' => 'Errore durante l\'eliminazione dei jobs',
+                'success' => 'Job eliminati con successo',
+                'error' => 'Errore durante l\'eliminazione dei job',
             ],
         ],
         'clear' => [
             'label' => 'Pulisci Tutto',
             'modal' => [
-                'heading' => 'Pulisci Jobs Falliti',
-                'description' => 'Sei sicuro di voler eliminare tutti i jobs falliti?',
+                'heading' => 'Pulisci Job falliti',
+                'description' => 'Sei sicuro di voler eliminare tutti i job falliti?',
             ],
             'messages' => [
-                'success' => 'Jobs puliti con successo',
-                'error' => 'Errore durante la pulizia dei jobs',
+                'success' => 'Job puliti con successo',
+                'error' => 'Errore durante la pulizia dei job',
             ],
         ],
         'create' => [
@@ -202,10 +202,10 @@ return [
         'model' => [
             'label' => 'failed job.plural.model',
         ],
-        'label' => 'Jobs Falliti',
+        'label' => 'Job falliti',
         'sort' => 93,
         'icon' => 'job-failed-job',
     ],
-    'label' => 'Failed Import Row',
-    'plural_label' => 'Failed Import Row (Plurale)',
+    'label' => 'Riga scartata',
+    'plural_label' => 'Righe scartate',
 ];

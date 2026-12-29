@@ -44,6 +44,7 @@ return [
             'icon' => 'heroicon-o-play-circle',
             'description' => "Legacy '1' value of the boolean column: same as active",
         ],
+        '0' => ['label' => 'Inactive', 'color' => 'gray', 'icon' => 'heroicon-o-pause-circle', 'description' => 'Legacy value \'0\' of the boolean column: same as inactive'],
     ],
 
     'fields' => [

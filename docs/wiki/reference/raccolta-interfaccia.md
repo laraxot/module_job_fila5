@@ -12,24 +12,24 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 
 - [bottlenecks detailed 1](#bottlenecks-detailed-documentation-themes-d76813da40) · `bottlenecks-detailed-documentation-themes.md`
 - [business logic overview](#business-logic-overview-08162978a7) · `business-logic-overview.md`
-- [Job: mai Filament*, sempre XotBase*](#xotbase-never-extend-filament-3208a4e383) · `concepts/xotbase-never-extend-filament.md`
+- [Job: mai Filament*, sempre XotBase*](../../../../Cms/docs/wiki/reference/raccolta-interfaccia.md#xotbase-never-extend-filament-3208a4e383) · `concepts/xotbase-never-extend-filament.md`
 - [conflict resolution 1](#conflict-resolution-documentation-themes-d3efb5b59f) · `conflict-resolution-documentation-themes.md`
-- [filament 4x compatibility](#filament-4x-compatibility-535cd21325) · `filament-4x-compatibility.md`
-- [filament 5x compatibility](#filament-5x-compatibility-cacb8a85f4) · `filament-5x-compatibility.md`
+- [filament 4x compatibility](../../../../Cms/docs/wiki/reference/raccolta-interfaccia.md#filament-4x-compatibility-535cd21325) · `filament-4x-compatibility.md`
+- [filament 5x compatibility](../../../../Cms/docs/wiki/reference/raccolta-interfaccia.md#filament-5x-compatibility-cacb8a85f4) · `filament-5x-compatibility.md`
 - [filament best practices 1](#filament-best-practices-documentation-themes-f1918a4fcc) · `filament-best-practices-documentation-themes.md`
 - [filament best practices](#filament-best-practices-390db8a19d) · `filament-best-practices.md`
 - [Dove si configura la tabella di una Resource Filament](#filament-table-architecture-6fd8db3506) · `filament-table-architecture.md`
 - [filament version](#filament-version-da0eaa2acc) · `filament-version.md`
 - [filament widget implementation](#filament-widget-implementation-3962cf7733) · `filament-widget-implementation.md`
-- [filament](#filament-d8de7d19cd) · `filament.md`
-- [filament 4x compatibility](#filament-4x-compatibility-38a0b13578) · `filament_4x_compatibility.md`
+- [filament](../../../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-a.md#filament-d8de7d19cd) · `filament.md`
+- [filament 4x compatibility](../../../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-a.md#filament-4x-compatibility-38a0b13578) · `filament_4x_compatibility.md`
 - [lang link 1](#lang-link-documentation-themes-7c2a95d7b3) · `lang-link-documentation-themes.md`
 - [migration filament](#migration-filament-c0862b262b) · `migration-filament.md`
 - [migrazione filament](#migrazione-filament-73d39e7ad7) · `migrazione-filament.md`
 - [module job 1](#module-job-documentation-themes-c49784e019) · `module-job-documentation-themes.md`
-- [performance](#performance-4bbada0061) · `packages/performance.md`
+- [performance](../../../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-a.md#performance-4bbada0061) · `packages/performance.md`
 - [bottlenecks](#bottlenecks-47e430327f) · `performance/bottlenecks.md`
-- [Performance Optimization: Module Job](#performance-optimization-8c37e64ed5) · `performance-optimization.md`
+- [Performance Optimization: Module Job](../../../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-a.md#performance-optimization-8c37e64ed5) · `performance-optimization.md`
 - [Filament dup: risorse esterne](#filament-dup-8c2658686e) · `raw/notes/filament-dup.md`
 - [schedule 1](#schedule-documentation-themes-shared-2c93588b49) · `schedule-documentation-themes-shared.md`
 - [schedule 1 1](#schedule-documentation-themes-4c9b6677fd) · `schedule-documentation-themes.md`
@@ -40,26 +40,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 
 ## bottlenecks detailed 1
 
-Fonte `bottlenecks-detailed-documentation-themes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "bottlenecks detailed 1"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "bottlenecks detailed 1"
-issues: []
-discussions: []
-module: theme
-topic: bottlenecks-detailed-1
-canonical: ../../../Themes/docs/shared-components/bottlenecks-detailed-1.md
-status: stub
-~~~
-
-</details>
+Fonte `bottlenecks-detailed-documentation-themes.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/bottlenecks-detailed-1.md
 
@@ -68,26 +49,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/bottlenecks-
 
 ## business logic overview
 
-Fonte `business-logic-overview.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "business logic overview"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "business logic overview"
-issues: []
-discussions: []
-module: theme
-topic: business-logic-overview
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `business-logic-overview.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -97,27 +59,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 ## Job: mai Filament*, sempre XotBase*
 
 Fonte `concepts/xotbase-never-extend-filament.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-issues: []
-discussions: []
-title: "Job: mai Filament*, sempre XotBase*"
-type: concept
-module: Job
-tags: [job, filament, xotbase, architecture]
-created: 2026-07-16
-updated: 2026-07-16
-qmd: "Job filament never extend Filament class XotBase mirror path"
-related:
-  - ../../../../../docs/wiki/rules/xotbase-critical-rules.md
-  - ../../../../../docs/wiki/rules/xot-base-filament-widgets.md
-  - ../../../../../docs/wiki/memories/xotbase-never-extend-filament.md
-status: draft
-~~~
-
-</details>
 
 # Mai `Filament\*`: sempre `Modules\Xot\Filament\...\XotBase*`
 
@@ -138,26 +79,7 @@ Non pre-caricare questo file: leggi la fonte canonica solo quando il task lo ric
 
 ## conflict resolution 1
 
-Fonte `conflict-resolution-documentation-themes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "conflict resolution 1"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "conflict resolution 1"
-issues: []
-discussions: []
-module: theme
-topic: conflict-resolution-1
-canonical: ../../../Themes/docs/shared-components/conflict-resolution-1.md
-status: stub
-~~~
-
-</details>
+Fonte `conflict-resolution-documentation-themes.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/conflict-resolution-1.md
 
@@ -166,26 +88,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/conflict-res
 
 ## filament 4x compatibility
 
-Fonte `filament-4x-compatibility.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filament 4x compatibility"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament 4x compatibility"
-issues: []
-discussions: []
-module: theme
-topic: filament-4x-compatibility
-canonical: ../../../Themes/docs/shared-components/algolia-docsearch-Modules.md
-status: stub
-~~~
-
-</details>
+Fonte `filament-4x-compatibility.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/algolia-docsearch-Modules.md
 
@@ -195,22 +98,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/algolia-docs
 ## filament 5x compatibility
 
 Fonte `filament-5x-compatibility.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filament 5x compatibility"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament 5x compatibility"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Filament 5.x compatibility - modulo Job
 
@@ -262,26 +149,7 @@ Questo evita errori di `ComponentNotFoundException` nelle architetture modulari.
 
 ## filament best practices 1
 
-Fonte `filament-best-practices-documentation-themes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filament best practices 1"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament best practices 1"
-issues: []
-discussions: []
-module: theme
-topic: filament-best-practices-1
-canonical: ../../../Themes/docs/shared-components/filament-best-practices-1.md
-status: stub
-~~~
-
-</details>
+Fonte `filament-best-practices-documentation-themes.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/filament-best-practices-1.md
 
@@ -290,26 +158,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/filament-bes
 
 ## filament best practices
 
-Fonte `filament-best-practices.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filament best practices"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament best practices"
-issues: []
-discussions: []
-module: theme
-topic: filament-best-practices
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `filament-best-practices.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -319,23 +168,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 ## Dove si configura la tabella di una Resource Filament
 
 Fonte `filament-table-architecture.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-tags: [documentation]
-created: 2026-09-26
-issues: []
-discussions: []
-title: "Dove si configura la tabella di una Resource Filament"
-type: guideline
-module: Job
-updated: 2026-09-01
-qmd: "tabella filament resource table class getTableFilters XotBaseResourceTable HasXotTable list page job"
-status: draft
-~~~
-
-</details>
 
 # La tabella si configura nella Table class, non nella pagina
 
@@ -474,22 +306,6 @@ sbagliato.
 
 Fonte `filament-version.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filament version"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament version"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 # Filament Version Declaration: Job
 
 **Current Version**: Filament v5 (Livewire v4 + Schemas)
@@ -513,26 +329,7 @@ All resources, forms, tables, infolists, widgets and actions must follow the v5 
 
 ## filament widget implementation
 
-Fonte `filament-widget-implementation.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filament widget implementation"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament widget implementation"
-issues: []
-discussions: []
-module: theme
-topic: filament-widget-implementation
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `filament-widget-implementation.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -542,22 +339,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 ## filament
 
 Fonte `filament.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filament"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 https://gitlab.com/amvisor/filament-failed-jobs/-/blob/master/src/FilamentFailedJobsServiceProvider.php
 
@@ -570,26 +351,7 @@ https://medium.com/@laravelprotips/laravel-filament-top-12-plugins-simplified-wi
 
 ## filament 4x compatibility
 
-Fonte `filament_4x_compatibility.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "filament 4x compatibility"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "filament 4x compatibility"
-issues: []
-discussions: []
-module: theme
-topic: filament_4x_compatibility
-canonical: ../../../Themes/docs/shared-components/.gitkeep-Modules
-status: stub
-~~~
-
-</details>
+Fonte `filament_4x_compatibility.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep-Modules
 
@@ -598,26 +360,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep-Mod
 
 ## lang link 1
 
-Fonte `lang-link-documentation-themes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "lang link 1"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "lang link 1"
-issues: []
-discussions: []
-module: theme
-topic: lang-link-1
-canonical: ../../../Themes/docs/shared-components/lang-link-1-Modules.md
-status: stub
-~~~
-
-</details>
+Fonte `lang-link-documentation-themes.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/lang-link-1-Modules.md
 
@@ -626,26 +369,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/lang-link-1-
 
 ## migration filament
 
-Fonte `migration-filament.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "migration filament"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "migration filament"
-issues: []
-discussions: []
-module: theme
-topic: migration-filament
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `migration-filament.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -654,26 +378,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
 ## migrazione filament
 
-Fonte `migrazione-filament.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "migrazione filament"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "migrazione filament"
-issues: []
-discussions: []
-module: theme
-topic: migrazione-filament
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `migrazione-filament.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -682,26 +387,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
 ## module job 1
 
-Fonte `module-job-documentation-themes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "module job 1"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "module job 1"
-issues: []
-discussions: []
-module: theme
-topic: module-job-1
-canonical: ../../../Themes/docs/shared-components/module-job-documentation-themes.md
-status: stub
-~~~
-
-</details>
+Fonte `module-job-documentation-themes.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/module-job-documentation-themes.md
 
@@ -711,22 +397,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/module-job-d
 ## performance
 
 Fonte `packages/performance.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "performance"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "performance"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 ### Versione HEAD
 
@@ -740,7 +410,7 @@ status: draft
 * [performance.md](../../../ui/docs/standards/performance.md)
 * [performance.md](../../../../Lang/docs/wiki/reference/raccolta-interfaccia.md#performance-4bbada0061)
 * [performance.md](../../../job/docs/packages/performance.md)
-* [performance.md](../../../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-b.md#performance-37a628175c)
+* [performance.md](../../../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-a.md#performance-37a628175c)
 
 ### Versione Incoming
 
@@ -755,22 +425,6 @@ status: draft
 ## bottlenecks
 
 Fonte `performance/bottlenecks.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "bottlenecks"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "bottlenecks"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Job Module Performance Bottlenecks
 
@@ -988,24 +642,6 @@ Implementare:
 
 Fonte `performance-optimization.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "performance optimization"
-issues: []
-discussions: []
-title: "Performance Optimization: Module Job"
-type: documentation
-created: 2026-05-11
-updated: 2026-05-11
-tags: [performance, optimization, tokens, context]
-related:
-  - ../../../../docs/wiki/concepts/llm-wiki-operational-discipline.md
-status: draft
-~~~
-
-</details>
-
 # Performance Optimization: Module **Job**
 
 ## Ottimizzazioni Applicate
@@ -1125,25 +761,6 @@ context-mode ctx-stats
 
 Fonte `raw/notes/filament-dup.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "filament dup"
-issues: []
-discussions: []
-title: 'Filament dup: risorse esterne'
-module: Job
-type: reference
-slug: filament-dup
-description: 'Elenco di 3 riferimenti esterni raccolti per filament dup, deduplicati e convertiti da un dump di link.'
-tags: [migrato-da-txt, job]
-converted_from: filament-dup.txt
-created: 2026-08-24
-updated: 2026-08-24
-~~~
-
-</details>
-
 # Filament dup: risorse esterne
 
 > Fonti raccolte durante lo studio dell'argomento. Una fonte vale quando la si
@@ -1160,26 +777,7 @@ updated: 2026-08-24
 
 ## schedule 1
 
-Fonte `schedule-documentation-themes-shared.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "schedule 1"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "schedule 1"
-issues: []
-discussions: []
-module: theme
-topic: schedule-1
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `schedule-documentation-themes-shared.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -1188,26 +786,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
 ## schedule 1 1
 
-Fonte `schedule-documentation-themes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "schedule 1 1"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "schedule 1 1"
-issues: []
-discussions: []
-module: theme
-topic: schedule-1-1
-canonical: ../../../Themes/docs/shared-components/schedule-documentation-themes.md
-status: stub
-~~~
-
-</details>
+Fonte `schedule-documentation-themes.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/schedule-documentation-themes.md
 
@@ -1216,26 +795,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/schedule-doc
 
 ## storage server 1
 
-Fonte `storage-server-documentation-themes.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "storage server 1"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "storage server 1"
-issues: []
-discussions: []
-module: theme
-topic: storage-server-1
-canonical: ../../../Themes/docs/shared-components/storage-server-1.md
-status: stub
-~~~
-
-</details>
+Fonte `storage-server-documentation-themes.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/storage-server-1.md
 

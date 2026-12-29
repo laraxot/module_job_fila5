@@ -9,11 +9,11 @@ return [
         'name' => 'Jobs Falliti',
         'plural' => 'Jobs Falliti',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Warteschlange',
             'description' => 'Gestione e recupero dei jobs falliti',
         ],
-        'label' => 'Jobs Falliti',
-        'sort' => '93',
+        'label' => 'Fehlgeschlagene Jobs',
+        'sort' => 30,
         'icon' => 'job-failed-job',
     ],
     'model' => [
@@ -194,6 +194,6 @@ return [
         'sort' => '93',
         'icon' => 'job-failed-job',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Fehlgeschlagener Job',
+    'plural_label' => 'Fehlgeschlagene Jobs',
 ];

@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 return [
     'fields' => [
-        'job_id' => ['label' => 'job_id'],
-        'name' => ['label' => 'name'],
-        'queue' => ['label' => 'queue'],
-        'started_at' => ['label' => 'started_at'],
-        'finished_at' => ['label' => 'finished_at'],
-        'failed' => ['label' => 'failed'],
-        'attempt' => ['label' => 'attempt'],
-        'progress' => ['label' => 'progress'],
-        'exception_message' => ['label' => 'exception_message'],
+        'job_id' => ['label' => 'ID del job'],
+        'name' => ['label' => 'Nome'],
+        'queue' => ['label' => 'Coda'],
+        'started_at' => ['label' => 'Iniziato il'],
+        'finished_at' => ['label' => 'Terminato il'],
+        'failed' => ['label' => 'Falliti'],
+        'attempt' => ['label' => 'Tentativo'],
+        'progress' => ['label' => 'Avanzamento'],
+        'exception_message' => ['label' => 'Messaggio dell\'eccezione'],
     ],
 ];

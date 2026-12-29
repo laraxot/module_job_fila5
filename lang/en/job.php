@@ -9,11 +9,11 @@ return [
         'name' => 'Job',
         'plural' => 'Jobs',
         'group' => [
-            'name' => 'Jobs',
+            'name' => 'Queue',
             'description' => 'Background process management',
         ],
-        'label' => 'jobs',
-        'sort' => 30,
+        'label' => 'Queued jobs',
+        'sort' => 10,
         'icon' => 'heroicon-o-cog',
     ],
     'fields' => [
@@ -245,8 +245,8 @@ return [
         'notification' => 'Notification',
         'cleanup' => 'Cleanup',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Job',
+    'plural_label' => 'Queued jobs',
     'stream_widget' => [
         'start_stop' => 'Start/Stop',
         'time' => 'Time',

@@ -1,4 +1,5 @@
 ---
+created: 2026-12-14
 title: "Failed jobs e job batches leggibili: che job, per chi, che errore, dove, cosa fare"
 type: story
 module: Job

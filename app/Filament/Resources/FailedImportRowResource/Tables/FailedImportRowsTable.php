@@ -4,14 +4,20 @@ declare(strict_types=1);
 
 namespace Modules\Job\Filament\Resources\FailedImportRowResource\Tables;
 
+use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\BaseFilter;
+use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Modules\Job\Filament\Resources\ImportResource\Tables\ImportsTable;
 use Modules\Job\Models\FailedImportRow;
 use Modules\Job\Models\Import;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Override;
 
 use function Safe\json_encode;
 
@@ -51,6 +57,44 @@ class FailedImportRowsTable extends XotBaseResourceTable
             'updated_at' => TextColumn::make('updated_at')->dateTime()->toggleable(isToggledHiddenByDefault: true),
             'id' => IDColumn::make('id')->searchable()->sortable()->toggleable(isToggledHiddenByDefault: true),
         ];
+    }
+
+    /**
+     * @return array<string, BaseFilter>
+     */
+    public function getTableFilters(): array
+    {
+        return [
+            'validation_error' => TernaryFilter::make('validation_error')
+                ->label(__('job::failed_import_rows.filters.validation_error.label'))
+                ->queries(
+                    true: static fn (Builder $query): Builder => $query->whereNotNull('validation_error'),
+                    false: static fn (Builder $query): Builder => $query->whereNull('validation_error'),
+                ),
+        ];
+    }
+
+    /**
+     * Senza «Modifica»: il registro lo scrive l'applicazione, correggerlo a mano non ha senso (come ImportsTable).
+     *
+     * @return array<int|string, Action|ActionGroup>
+     */
+    #[Override]
+    public function getTableActions(): array
+    {
+        $actions = parent::getTableActions();
+        unset($actions['edit']);
+
+        return $actions;
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('job::failed_import_rows.table.empty_heading'))
+            ->emptyStateDescription(__('job::failed_import_rows.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
     }
 
     /**

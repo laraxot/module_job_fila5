@@ -60,7 +60,7 @@ it('turns the unix integers of the jobs table into dates', function (): void {
         ->and(JobsTable::timestamp($job, 'reserved_at'))->toBeNull();
 });
 
-it('reads the schedule status raw, including the 0 the enum cannot cast', function (mixed $status, ?string $deletedAt, string $expected): void {
+it('reads the schedule status raw, including the legacy 0', function (mixed $status, ?string $deletedAt, string $expected): void {
     $schedule = new Schedule;
     $schedule->setRawAttributes(['id' => 1, 'status' => $status, 'deleted_at' => $deletedAt]);
 
@@ -72,6 +72,15 @@ it('reads the schedule status raw, including the 0 the enum cannot cast', functi
     'enum inactive' => ['inactive', null, 'inactive'],
     'soft deleted' => [1, '2026-12-01 10:00:00', 'trashed'],
 ]);
+
+// Con lo `0` fuori dall'enum, aprire in modifica una pianificazione disattivata dava errore 500.
+it('casts the legacy status 0 to a disabled schedule', function (): void {
+    $schedule = new Schedule;
+    $schedule->setRawAttributes(['id' => 1, 'status' => 0]);
+
+    expect($schedule->attributesToArray()['status'])->toBe('0')
+        ->and($schedule->status->isActive())->toBeFalse();
+});
 
 it('shows the custom command, its arguments and the next cron match', function (): void {
     $schedule = new Schedule;

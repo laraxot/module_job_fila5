@@ -4,7 +4,7 @@ type: index
 module: Job
 tags: [job, wiki, index, queue]
 created: 2026-04-15
-updated: 2026-06-05
+updated: '2026-12-24'
 qmd: "job module wiki index queue second brain"
 issues:
   - "https://github.com/laraxot/base_fixcity_fila5/issues/272"
@@ -54,4 +54,4 @@ qmd search "Job <topic>" --limit 5
 ## Guardrail policy
 
 - [model-policy-laravel-contract](./concepts/model-policy-laravel-contract.md)
-- [policy-restoration-incident](./concepts/policy-restoration-incident.md)
+- [policy-restoration-incident](concepts/model-policy-laravel-contract.md#policy-restoration-incident)

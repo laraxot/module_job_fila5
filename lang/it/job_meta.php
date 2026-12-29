@@ -8,48 +8,48 @@ declare(strict_types=1);
 return [
     'pages' => [
         'index' => [
-            'title' => 'Elenco Jobs',
+            'title' => 'Elenco job',
             'subtitle' => 'Gestione dei processi in background',
             'description' => 'Visualizza e gestisci tutti i job del sistema',
         ],
         'create' => [
-            'title' => 'Nuovo Job',
+            'title' => 'Nuovo job',
             'subtitle' => 'Crea un nuovo job',
             'description' => 'Inserisci i dettagli per creare un nuovo job',
         ],
         'edit' => [
-            'title' => 'Modifica Job',
+            'title' => 'Modifica job',
             'subtitle' => 'Modifica i dettagli del job',
             'description' => 'Aggiorna le informazioni del job selezionato',
         ],
         'view' => [
-            'title' => 'Dettagli Job',
+            'title' => 'Dettagli job',
             'subtitle' => 'Visualizza i dettagli completi del job',
             'description' => 'Informazioni dettagliate sul job selezionato',
         ],
     ],
     'widgets' => [
         'job_overview' => [
-            'title' => 'Panoramica Jobs',
+            'title' => 'Panoramica Job',
             'description' => 'Statistiche sui job del sistema',
         ],
         'recent_jobs' => [
-            'title' => 'Jobs Recenti',
+            'title' => 'Job Recenti',
             'description' => 'Ultimi job eseguiti',
         ],
         'failed_jobs' => [
-            'title' => 'Jobs Falliti',
-            'description' => 'Jobs che hanno avuto errori',
+            'title' => 'Job falliti',
+            'description' => 'Job che hanno avuto errori',
         ],
     ],
     'navigation' => [
         'name' => 'Job',
-        'plural' => 'Jobs',
+        'plural' => 'Job',
         'group' => [
-            'name' => 'Jobs',
+            'name' => 'Job',
             'description' => 'Gestione dei processi in background',
         ],
-        'label' => 'Jobs',
+        'label' => 'Job',
         'sort' => 30,
         'icon' => 'heroicon-o-cpu-chip',
         'tooltip' => 'Gestisci i processi in background',

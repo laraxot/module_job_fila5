@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'label' => 'Jobs in attesa',
-        'group' => 'Job',
+        'label' => 'Job in attesa',
+        'group' => ['name' => 'Coda'],
         'icon' => 'heroicon-o-cog',
-        'sort' => 50,
+        'sort' => 20,
     ],
     'fields' => [
         'id' => [
@@ -59,7 +59,7 @@ return [
             'label' => 'Aggiornato il',
         ],
         'value' => [
-            'label' => 'value',
+            'label' => 'Valore',
         ],
     ],
     'actions' => [
@@ -99,7 +99,7 @@ return [
             'icon' => 'delete-icon',
             'color' => 'red',
             'modal' => [
-                'heading' => 'Cancella Job',
+                'heading' => 'Cancella job',
                 'description' => 'Vuoi cancellare questo job in attesa?',
             ],
             'messages' => [
@@ -123,19 +123,19 @@ return [
             'label' => 'create',
         ],
         'applyFilters' => [
-            'label' => 'applyFilters',
+            'label' => 'Applica filtri',
         ],
         'resetFilters' => [
-            'label' => 'resetFilters',
+            'label' => 'Azzera filtri',
         ],
         'applyTableColumnManager' => [
-            'label' => 'applyTableColumnManager',
+            'label' => 'Applica colonne',
         ],
         'openColumnManager' => [
-            'label' => 'openColumnManager',
+            'label' => 'Colonne',
         ],
         'resetColumnManager' => [
-            'label' => 'resetColumnManager',
+            'label' => 'Ripristina colonne',
         ],
     ],
     'messages' => [
@@ -163,5 +163,5 @@ return [
         'batch' => 'Batch',
     ],
     'label' => 'Job in attesa',
-    'plural_label' => 'Jobs in attesa',
+    'plural_label' => 'Job in attesa',
 ];

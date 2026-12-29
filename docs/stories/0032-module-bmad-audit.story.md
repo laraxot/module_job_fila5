@@ -1,8 +1,9 @@
 ---
+created: 2026-12-16
 title: "Module BMAD audit — Job"
 type: story
 status: review
-updated: 2026-11-16
+updated: '2026-12-24'
 module: Job
 bmad: true
 qmd: "story BMAD audit modulo Job inventario gate"
@@ -31,15 +32,15 @@ Scelta: **implementare**, perché i driver sopra.
 
 - [x] Inventario source-first (2026-11-16).
 - [x] Audit + piano in `docs/bmad/`.
-- [x] Pack ECC in `docs/ecc/`.
+- [x] Pack ECC in `docs/bmad/ecc/`.
 - [ ] Pest modulo eseguito in ambiente testing stabile.
 - [ ] Finding P0/P1 chiusi con regressione.
 
 ## Riferimenti
 
-- [audit](../audit.md)
-- [piano](../piano-miglioramento.md)
-- [ECC](../ecc/job-ecc-audit.md)
+- [audit](../../audit.md)
+- [piano](../../piano-miglioramento.md)
+- [ECC](../bmad/ecc/job-ecc-audit.md)
 
 ## Esito
 
@@ -55,13 +56,13 @@ related:
 
 ## Contesto
 
-Audit source-first del modulo che deve rendere governabile il lavoro asincrono e i suoi fallimenti ([purpose](../purpose.md)).
+Audit source-first del modulo che deve rendere governabile il lavoro asincrono e i suoi fallimenti ([purpose](../../purpose.md)).
 
 ## Acceptance
 
-- [x] Inventario misurato e finding con `path:line` ([audit profondo](../audits/job-audit.md)).
-- [x] Sintesi + gate ([audit](../audit.md)), checklist ([ECC](../ecc/job-ecc-audit.md)).
-- [x] Gap-fill: [purpose](../purpose.md), [architecture](../architecture.md), [decision-log](../wiki/reference/raccolta-conoscenza.md#decision-log-bb8b5a454e), [epics](../epics.md), [brainstorming](../brainstorming.md).
+- [x] Inventario misurato e finding con `path:line` ([audit profondo](../../audits/job-audit.md)).
+- [x] Sintesi + gate ([audit](../../audit.md)), checklist ([ECC](../bmad/ecc/job-ecc-audit.md)).
+- [x] Gap-fill: [purpose](../../purpose.md), [architecture](../../architecture.md), [decision-log](../wiki/reference/raccolta-conoscenza.md#decision-log-bb8b5a454e), [epics](../../epics.md), [brainstorming](../../brainstorming.md).
 - [x] Story 12.1 riaperta nel decision-log (D-4): il codice smentisce `done`.
 - [x] PHPStan `Modules/Job`: 0 errori (exit 0).
 - [ ] Pest modulo: parziale — 17 pass (`JobStatusAuthorizationTest`); suite completa non eseguita (carico macchina, load ≈ 50).
@@ -75,14 +76,14 @@ Audit source-first del modulo che deve rendere governabile il lavoro asincrono e
 
 ## Riferimenti
 
-- [audit](../audit.md)
-- [piano](../piano-miglioramento.md)
-- [ECC](../ecc/job-ecc-audit.md)
+- [audit](../../audit.md)
+- [piano](../../piano-miglioramento.md)
+- [ECC](../bmad/ecc/job-ecc-audit.md)
 
 ## Esito
 
-E1 (P0-1) chiuso in follow-up: [e1-job-policy-create-deny](0005-e1-job-policy-create-deny.story.md). Baseline originale: 2 P0, 4 P1, P2 elencati. Chiusura demandata alle story figlie di [epics.md](../epics.md); i P0 sono da chiudere per primi (E1, E2).
-E1 (P0-1) chiuso in follow-up: [e1-job-policy-create-deny](0005-e1-job-policy-create-deny.story.md). Baseline originale: 2 P0, 4 P1, P2 elencati. Chiusura demandata alle story figlie di [epics.md](../epics.md); i P0 sono da chiudere per primi (E1, E2).
+E1 (P0-1) chiuso in follow-up: [e1-job-policy-create-deny](0005-e1-job-policy-create-deny.story.md). Baseline originale: 2 P0, 4 P1, P2 elencati. Chiusura demandata alle story figlie di [epics.md](../../epics.md); i P0 sono da chiudere per primi (E1, E2).
+E1 (P0-1) chiuso in follow-up: [e1-job-policy-create-deny](0005-e1-job-policy-create-deny.story.md). Baseline originale: 2 P0, 4 P1, P2 elencati. Chiusura demandata alle story figlie di [epics.md](../../epics.md); i P0 sono da chiudere per primi (E1, E2).
 
 
 ### Consequences
@@ -93,3 +94,11 @@ E1 (P0-1) chiuso in follow-up: [e1-job-policy-create-deny](0005-e1-job-policy-cr
 ### Confirmation
 
 Aggiungere prova ripetibile (Pest exit code + conteggio, PHPStan, o skip host documentato).
+
+## Copie accorpate
+
+Questa pagina riunisce anche `stories/0006-module-bmad-audit.story.md`, `stories/0031-module-bmad-audit.story.md`, copie dello stesso testo.
+
+Righe presenti solo nelle copie:
+
+> E1 (P0-1) chiuso in follow-up: [e1-job-policy-create-deny](e1-job-policy-create-deny.story.md). Baseline originale: 2 P0, 4 P1, P2 elencati. Chiusura demandata alle story figlie di [epics.md](../../epics.md); i P0 sono da chiudere per primi (E1, E2). PHPStan sul tree `Modules` a 0. Pest e chiusura P0/P1 aperti.

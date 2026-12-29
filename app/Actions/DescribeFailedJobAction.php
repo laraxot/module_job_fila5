@@ -14,6 +14,8 @@ use function Safe\preg_match_all;
 /**
  * Traduce un failed job in parole: che job, per chi, su cosa, che errore, dove e un suggerimento (story Job 0030).
  *
+ * Nome e motivo in parole li danno anche gli altri moduli ({@see DescribeJobTypeAction}).
+ *
  * Non deserializza il payload (le classi potrebbero non esistere più): legge il testo serializzato con regex.
  */
 class DescribeFailedJobAction
@@ -26,13 +28,14 @@ class DescribeFailedJobAction
         '/\b1062\b|Duplicate entry/i' => 'duplicate_entry',
         '/\b1054\b|Unknown column/i' => 'unknown_column',
         '/\b1146\b|Base table or view not found/i' => 'missing_table',
-        '/\b2002\b|Connection refused/i' => 'connection_refused',
+        '/\b2002\b|Connection refused|Unable to connect to|Could not resolve host|cURL error (?:6|7|28)\b/i' => 'connection_refused',
         '/ModelNotFoundException|No query results for model/' => 'model_not_found',
+        '/TransportException/' => 'mail_server_refused',
         '/MaxAttemptsExceededException|has been attempted too many times|timed out/i' => 'timeout',
     ];
 
     /**
-     * @return array{job: string, target: string|null, subject: string|null, exception: string, message: string, location: string|null, frames: list<string>, hint: string|null}
+     * @return array{job: string, label: string, target: string|null, subject: string|null, exception: string, message: string, location: string|null, frames: list<string>, hint: string|null, reason: string|null}
      */
     public function execute(FailedJob $failedJob): array
     {
@@ -45,10 +48,12 @@ class DescribeFailedJobAction
         $firstLine = trim(strtok($trace, "\n") ?: '');
 
         $exception = '';
+        $exceptionClass = '';
         $message = $firstLine;
         $location = null;
         if (preg_match('/^([\w\\\\]+(?:Exception|Error|Exceeded)\w*): (.*?)(?: in (\/\S+):(\d+))?$/s', $firstLine, $m) === 1) {
-            $exception = class_basename($m[1] ?? '');
+            $exceptionClass = $m[1] ?? '';
+            $exception = class_basename($exceptionClass);
             $message = $m[2] ?? '';
             $location = ($m[3] ?? '') !== '' ? $this->shortPath($m[3] ?? '').':'.($m[4] ?? '') : null;
         }
@@ -77,8 +82,11 @@ class DescribeFailedJobAction
             }
         }
 
+        $types = app(DescribeJobTypeAction::class);
+
         return [
             'job' => is_string($displayName) && $displayName !== '' ? class_basename($displayName) : 'Job',
+            'label' => is_string($displayName) && $displayName !== '' ? $types->label($displayName) : 'Job',
             'target' => $target,
             'subject' => $subject,
             'exception' => $exception,
@@ -86,6 +94,7 @@ class DescribeFailedJobAction
             'location' => $location,
             'frames' => $frames,
             'hint' => $hint,
+            'reason' => $types->reason($exceptionClass),
         ];
     }
 

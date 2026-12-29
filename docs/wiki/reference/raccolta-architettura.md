@@ -1,4 +1,5 @@
 ---
+created: 2026-12-23
 title: "Job · Architettura"
 type: reference
 qmd: "Job Architettura indice delle fonti consolidate"
@@ -32,7 +33,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 
 ## ARCHITECTURE
 
-Fonte `ARCHITECTURE.md`
+Fonte `ARCHITECTURE.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -51,33 +52,7 @@ superseded_by: bmad/architecture.md
 
 </details>
 
-# Job Module Architecture
-
-## Overview
-The Job module handles background jobs, task scheduling, and queue management.
-
-## Key Components
-- **BaseModel:** Foundation for all Job entities
-- **Task:** Core job/task entity
-- **Frequency:** Schedule patterns (cron-like)
-- **Result:** Execution results and logs
-
-## Design Patterns
-- **Event-driven:** Tasks trigger on schedule
-- **Queue-based:** Support for async execution
-- **Monitoring:** Result tracking and notifications
-
-## Dependencies
-- Laravel Queue
-- Filament Admin
-- Spatie Activity Log
-
-See also:
-- Filament integration: `docs/wiki/concepts/Job-filament-integration.md`
-- Schedule/Cron: `docs/wiki/how-to/Job-schedule-cron.md`
-- WebSocket support: `docs/wiki/how-to/Job-websocket-soketi.md`
-- Storage servers: `docs/wiki/how-to/Job-storage-server.md`
-- Optimization: `docs/wiki/tips/Job-optimization-tips.md`
+Testo uguale o quasi a [Job module architecture](raccolta-storie-e-requisiti.md#architecture-93fb08bfac). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-architettura.md`.
 
 
 <a id="actions-b8f50ab98d"></a>
@@ -85,22 +60,6 @@ See also:
 ## Job Module: QueueableActions Architecture (Consolidated)
 
 Fonte `actions.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "actions"
-issues: []
-discussions: []
-title: "Job Module: QueueableActions Architecture (Consolidated)"
-type: guide
-tags: [actions, architecture, queueable]
-created: 2026-07-21
-updated: 2026-07-21
-status: draft
-~~~
-
-</details>
 
 # Job Module: QueueableActions Architecture
 
@@ -273,26 +232,7 @@ php artisan schedule:clear-cache
 
 ## architecture rules
 
-Fonte `architecture-rules.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "architecture rules"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "architecture rules"
-issues: []
-discussions: []
-module: theme
-topic: architecture-rules
-canonical: ../../../Themes/docs/shared-components/architecture-rules-Modules.md
-status: stub
-~~~
-
-</details>
+Fonte `architecture-rules.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/architecture-rules-Modules.md
 
@@ -302,24 +242,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/architecture
 ## Contracts Naming & Placement
 
 Fonte `contracts-naming.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "contracts naming"
-issues: []
-discussions: []
-title: "Contracts Naming & Placement"
-type: concept
-created: 2026-07-12
-updated: 2026-07-12
-tags: [contract, naming, architecture, laraxot, job]
-related:
-  - ../../../../docs/wiki/rules/module-contracts-naming-placement.md
-status: draft
-~~~
-
-</details>
 
 # Contracts Naming & Placement in Job
 
@@ -350,26 +272,7 @@ See the project rule for full rationale: `docs/wiki/rules/module-contracts-namin
 
 ## data models
 
-Fonte `data-models.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "data models"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "data models"
-issues: []
-discussions: []
-module: theme
-topic: data-models
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `data-models.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -378,26 +281,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
 ## migration patterns
 
-Fonte `migration-patterns.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "migration patterns"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "migration patterns"
-issues: []
-discussions: []
-module: theme
-topic: migration-patterns
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `migration-patterns.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -407,22 +291,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 ## migrations
 
 Fonte `migrations.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "migrations"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "migrations"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Job Module: Migrations Documentation
 
@@ -778,26 +646,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep-Mod
 
 ## models factory seeder analysis
 
-Fonte `models-factory-seeder-analysis.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "models factory seeder analysis"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "models factory seeder analysis"
-issues: []
-discussions: []
-module: theme
-topic: models-factory-seeder-analysis
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `models-factory-seeder-analysis.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -807,22 +656,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 ## nestedset migration best practices
 
 Fonte `nestedset-migration-best-practices.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "nestedset migration best practices"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "nestedset migration best practices"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # NestedSet Migration Best Practices - Job Module
 
@@ -1324,25 +1157,6 @@ class MyTreeModel extends BaseTreeModel
 ## On-Demand Pattern: Module Job
 
 Fonte `on-demand-pattern.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "on demand pattern"
-issues: []
-discussions: []
-title: "On-Demand Pattern: Module Job"
-type: documentation
-created: 2026-05-11
-updated: 2026-05-11
-tags: [on-demand, pattern, wiki, qmd]
-related:
-  - ../../../../docs/wiki/rules/on-demand-pattern.md
-  - ../../../../docs/wiki/concepts/llm-wiki-operational-discipline.md
-status: draft
-~~~
-
-</details>
 
 # On-Demand Pattern: Module **Job**
 
@@ -1902,22 +1716,6 @@ public function handle(Invoice $invoice): void
 
 Fonte `queueable-action.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "queueable action"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "queueable action"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 # Standard <nome progetto>: spatie/laravel-queueable-action
 
 In tutto il progetto <nome progetto>, **NON si utilizzano Service class custom**. La business logic asincrona e le azioni riutilizzabili sono gestite SEMPRE tramite [spatie/laravel-queueable-action](https://github.com/spatie/laravel-queueable-action).
@@ -1959,25 +1757,6 @@ class SendWelcomeEmailAction
 ## Queueable Actions: Job Module
 
 Fonte `queueable-actions.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "queueable actions"
-issues: []
-discussions: []
-title: "Queueable Actions: Job Module"
-type: concept
-created: 2026-07-12
-updated: 2026-07-12
-confidence: high
-tags: [queueable-action, spatie, architecture, laraxot, job]
-related:
-  - Modules/Xot/docs/queueable-actions.md
-status: draft
-~~~
-
-</details>
 
 # Queueable Actions: Job Module Doctrine
 

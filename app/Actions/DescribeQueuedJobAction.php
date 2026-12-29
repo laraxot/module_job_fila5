@@ -25,7 +25,7 @@ class DescribeQueuedJobAction
     use QueueableAction;
 
     /**
-     * @return array{job: string, target: string|null, state: QueuedJobStateEnum, max_tries: int|null, timeout: int|null, retry_after: int}
+     * @return array{job: string, label: string, target: string|null, state: QueuedJobStateEnum, max_tries: int|null, timeout: int|null, retry_after: int}
      */
     public function execute(Job $job, ?Carbon $now = null): array
     {
@@ -46,6 +46,7 @@ class DescribeQueuedJobAction
 
         return [
             'job' => is_string($displayName) && $displayName !== '' ? class_basename($displayName) : 'Job',
+            'label' => is_string($displayName) && $displayName !== '' ? app(DescribeJobTypeAction::class)->label($displayName) : 'Job',
             'target' => $target,
             'state' => $this->state($attributes['reserved_at'] ?? null, $attributes['available_at'] ?? null, $now, $retryAfter),
             'max_tries' => is_int($payload['maxTries'] ?? null) ? $payload['maxTries'] : null,

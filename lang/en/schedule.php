@@ -7,20 +7,29 @@ return [
         'name' => 'Scheduler',
         'plural' => 'Schedulers',
         'group' => [
-            'name' => 'Jobs',
+            'name' => 'Scheduling',
             'description' => 'Scheduled jobs management',
         ],
-        'label' => 'Scheduler',
-        'sort' => '55',
+        'label' => 'Scheduled tasks',
+        'sort' => 81,
         'icon' => 'job-schedule-animated',
     ],
     'resource' => [
         'single' => 'Schedule',
         'plural' => 'Schedules',
         'navigation' => 'Settings',
-        'history' => 'Show run history',
+        'history' => 'Run history',
     ],
     'fields' => [
+        'history_started_at' => [
+            'label' => 'Started at',
+        ],
+        'history_finished_at' => [
+            'label' => 'Finished at',
+        ],
+        'history_output' => [
+            'label' => 'Output',
+        ],
         'name' => [
             'label' => 'Name',
             'tooltip' => 'Enter the scheduled job name',
@@ -151,6 +160,10 @@ return [
         ],
     ],
     'messages' => [
+        'history_empty' => [
+            'label' => 'No runs recorded',
+            'description' => 'Runs appear here when the schedule has success or error logging switched on.',
+        ],
         'no-records-found' => 'No records found.',
         'save-success' => 'Data saved successfully.',
         'save-error' => 'Error saving data.',
@@ -282,7 +295,7 @@ return [
     'status_widget' => [
         'heading' => 'Schedule status',
     ],
-    'title' => 'New scheduled task',
+    'title' => 'Create scheduled task',
     'heading' => 'New scheduled task',
     'sub_heading' => 'Command run on a fixed schedule',
 ];

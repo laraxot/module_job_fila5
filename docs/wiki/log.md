@@ -3,7 +3,7 @@ title: "log"
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-09-26
+updated: '2026-12-24'
 qmd: "log"
 issues: []
 discussions: []
@@ -11,7 +11,7 @@ discussions: []
 
 ## [2026-06-30] docs | Second brain — policy incident consolidato
 
-- Memoria datata rimossa; canon in [policy-restoration-incident.md](./concepts/policy-restoration-incident.md)
+- Memoria datata rimossa; canon in [policy-restoration-incident.md](concepts/model-policy-laravel-contract.md#policy-restoration-incident)
 - Hub progetto: [modules-structure-rules.md#sacred-artifacts-never-delete](../../../../../bashscripts/ai/wiki/concepts/modules-structure-rules.md#sacred-artifacts-never-delete)
 - Inventario repo-wide: [modules-structure-rules.md#policy-module-inventory](../../../../../bashscripts/ai/wiki/concepts/modules-structure-rules.md#policy-module-inventory) + `bashscripts/tools/audit-policy-inventory.sh`
 - Job 15/15 policy — gold standard (`ExportPolicy extends JobBasePolicy {}`)
@@ -49,3 +49,38 @@ module: "Job"
 ## [2026-09-25] phpstan | TaskBusinessLogicTest staticMethod.alreadyNarrowedType fix
 - `tests/Feature/TaskBusinessLogicTest.php`: replaced `Assert::assertSame(1, $task->is_active)` after `update(['is_active' => 1])` with `$reactivatedTask = $task->fresh()` + `Assert::assertNotNull()` + `Assert::assertSame(1, $reactivatedTask->is_active)` to avoid the "already narrowed type" false positive.
 - Cleared `staticMethod.alreadyNarrowedType` error.
+
+<a id="log"></a>
+
+## Job Activity Log
+
+Fonte `llm-wiki/log.md`, tipo note, creata 2026-09-26, aggiornata 2026-09-26.
+
+> **Module**: Job
+> **Purpose**: Append-only chronological record of wiki activity
+> **Created**: 2026-04-15
+
+---
+
+title: "log"
+type: note
+tags: [documentation]
+created: 2026-09-26
+updated: 2026-09-26
+qmd: "log"
+issues: []
+discussions: []
+### [2026-04-15] maintenance | Initial wiki setup
+- Created: llm-wiki/ directory structure
+- Created: agents.md (agent instructions)
+- Created: index.md (content catalog)
+- Created: log.md (this file)
+- Directories initialized:
+  - raw/{decisions,patterns,troubleshooting,articles}
+  - concepts/, entities/, sources/, comparisons/
+  - decisions/, troubleshooting/, _archive/, _templates/
+- Commit: docs: initialize Job module wiki
+
+---
+
+_Log entries appended chronologically below_

@@ -28,5 +28,6 @@ return [
             'icon' => 'heroicon-o-play-circle',
             'description' => 'Valor histórico de la columna booleana: equivale a activo',
         ],
+        '0' => ['label' => 'Inactivo', 'color' => 'gray', 'icon' => 'heroicon-o-pause-circle', 'description' => 'Valor histórico \'0\' de la columna booleana: equivale a inactivo'],
     ],
 ];

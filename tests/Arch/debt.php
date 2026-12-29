@@ -15,4 +15,8 @@ return [
     // Vuota dal 2026-12-23 (#1286): ScheduleService era una copia morta delle
     // Actions in app/Actions/Schedule/, rimossa con i duplicati flat deprecati.
     'services' => [],
+    'security' => [
+        // `exec()` avvia il worker in sottofondo e ne legge il PID: percorsi passati da `escapeshellarg()`, il resto sono numeri.
+        'Modules\Job\Console\Commands\WorkerCheck',
+    ],
 ];

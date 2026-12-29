@@ -1,4 +1,5 @@
 ---
+created: 2026-12-23
 title: "Job · Storie e requisiti"
 type: reference
 qmd: "Job Storie e requisiti indice delle fonti consolidate"
@@ -22,26 +23,26 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [BMAD completion pack: Job](#completion-dc474e88b9) · `bmad/completion.md`
 - [Job: indice BMAD](#index-8ccf085743) · `bmad/index.md`
 - [Inventario Http/Livewire → Filament widget: Job](#livewire-inventory-2296922195) · `bmad/livewire-inventory.md`
-- [Architecture: Job](#livewire-widget-architecture-e6c9bc4da1) · `bmad/livewire-widget-architecture.md`
-- [Brainstorming: Job Artisan in widget](#livewire-widget-brainstorming-c8b308bfea) · `bmad/livewire-widget-brainstorming.md`
-- [Conversione Livewire → widget: Job](#livewire-widget-conversion-0245a07aa2) · `bmad/livewire-widget-conversion.md`
-- [Decision log: Job](#livewire-widget-decision-log-ffde0d1b90) · `bmad/livewire-widget-decision-log.md`
-- [Epics: Job Livewire](#livewire-widget-epics-84ca95e082) · `bmad/livewire-widget-epics.md`
-- [PRD: Job Livewire](#livewire-widget-prd-33d155a459) · `bmad/livewire-widget-prd.md`
-- [Product brief: Job HTTP fuori](#livewire-widget-product-brief-c720f95d37) · `bmad/livewire-widget-product-brief.md`
-- [Project context: Job Livewire](#livewire-widget-project-context-17f32edc3e) · `bmad/livewire-widget-project-context.md`
-- [Tech spec: Job ritiro](#livewire-widget-tech-spec-ad798516f2) · `bmad/livewire-widget-tech-spec.md`
-- [UX: Job](#livewire-widget-ux-66994ff207) · `bmad/livewire-widget-ux.md`
-- [Piano di completamento — Job](#completion-plan-9f2d1a600b) · `bmad/plans/completion-plan.md`
-- [Project context: Job](#project-context-ea3f0ed968) · `bmad/project-context.md`
-- [Riorganizzazione docs core Job](#docs-reorg-core-story-1bd6e99e38) · `bmad/stories/docs-reorg-core.story.md`
-- [SettingPage di Job: le opzioni del worker avviato da worker:check](#setting-page-campi-reali-story-47a083e70a) · `bmad/stories/setting-page-campi-reali.story.md`
-- [SettingPage di Job, pagina impostazioni senza campi](#setting-page-story-cf24d2eade) · `bmad/stories/setting-page.story.md`
-- [BMAD Brainstorming: Job](#bmad-brainstorming-e796c49dcf) · `bmad-brainstorming.md`
-- [Job Module: BMAD Stories & Remaining Work](#bmad-remaining-work-1595bb0913) · `bmad-remaining-work.md`
-- [Job: completion backlog](#completion-backlog-ccc3d56ca6) · `completion-backlog.md`
-- [Overflow history (ceiling 100)](#overflow-history-551bb2d4b6) · `digests/overflow-history.md`
-- [Story condensate](#stories-log-3b3f08630c) · `digests/stories-log.md`
+- [Architecture: Job](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-architecture-e6c9bc4da1) · `bmad/livewire-widget-architecture.md`
+- [Brainstorming: Job Artisan in widget](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-brainstorming-c8b308bfea) · `bmad/livewire-widget-brainstorming.md`
+- [Conversione Livewire → widget: Job](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-conversion-0245a07aa2) · `bmad/livewire-widget-conversion.md`
+- [Decision log: Job](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-decision-log-ffde0d1b90) · `bmad/livewire-widget-decision-log.md`
+- [Epics: Job Livewire](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-epics-84ca95e082) · `bmad/livewire-widget-epics.md`
+- [PRD: Job Livewire](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-prd-33d155a459) · `bmad/livewire-widget-prd.md`
+- [Product brief: Job HTTP fuori](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-product-brief-c720f95d37) · `bmad/livewire-widget-product-brief.md`
+- [Project context: Job Livewire](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-project-context-17f32edc3e) · `bmad/livewire-widget-project-context.md`
+- [Tech spec: Job ritiro](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-tech-spec-ad798516f2) · `bmad/livewire-widget-tech-spec.md`
+- [UX: Job](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#livewire-widget-ux-66994ff207) · `bmad/livewire-widget-ux.md`
+- [Piano di completamento — Job](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#completion-plan-9f2d1a600b) · `bmad/plans/completion-plan.md`
+- [Project context: Job](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#project-context-ea3f0ed968) · `bmad/project-context.md`
+- [Riorganizzazione docs core Job](../../../../Media/docs/wiki/reference/raccolta-storie-e-requisiti.md#docs-reorg-core-story-1bd6e99e38) · `bmad/stories/docs-reorg-core.story.md`
+- [SettingPage di Job: le opzioni del worker avviato da worker:check](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#setting-page-campi-reali-story-47a083e70a) · `bmad/stories/setting-page-campi-reali.story.md`
+- [SettingPage di Job, pagina impostazioni senza campi](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#setting-page-story-cf24d2eade) · `bmad/stories/setting-page.story.md`
+- [BMAD Brainstorming: Job](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#bmad-brainstorming-e796c49dcf) · `bmad-brainstorming.md`
+- [Job Module: BMAD Stories & Remaining Work](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#bmad-remaining-work-1595bb0913) · `bmad-remaining-work.md`
+- [Job: completion backlog](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#completion-backlog-ccc3d56ca6) · `completion-backlog.md`
+- [Overflow history (ceiling 100)](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#overflow-history-551bb2d4b6) · `digests/overflow-history.md`
+- [Story condensate](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#stories-log-3b3f08630c) · `digests/stories-log.md`
 - [enterprise job system roadmap](#enterprise-job-system-roadmap-f3848e6ff7) · `enterprise-job-system-roadmap.md`
 
 <a id="product-roadmap-fbc086303a"></a>
@@ -50,124 +51,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 
 Fonte `PRODUCT_ROADMAP.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "PRODUCT ROADMAP"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "PRODUCT ROADMAP"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-# Job Module - Product Roadmap
-
-**Module:** Job
-**Version:** 1.0.0
-**Last Updated:** March 12, 2026
-**Owner:** Product Team
-**Status:** In Development
-
----
-## Vision Statement
-
-To build a **comprehensive job queue and background processing system** that ensures reliable, scalable, and observable asynchronous task execution across the platform.
-
-### Vision Pillars
-
-1. **Reliability:** Guaranteed job execution
-2. **Scalability:** Handle millions of jobs daily
-3. **Observability:** Complete visibility into job status
-4. **Flexibility:** Support diverse job types
-5. **Efficiency:** Optimal resource utilization
-
----
-
-## Quarterly Timeline (2026)
-
-### Q1 2026 - Core Queue System
-- Job queue infrastructure
-- Basic job types
-- Failure handling
-
-### Q2 2026 - Advanced Features
-- Job prioritization
-- Scheduling
-- Batch processing
-
-### Q3 2026 - Observability
-- Job monitoring dashboard
-- Analytics
-- Alerting
-
-### Q4 2026 - Optimization
-- Performance tuning
-- Resource optimization
-- Advanced patterns
-
----
-
-## Now / Next / Later
-
-### NOW
-- [ ] Queue infrastructure setup
-- [ ] Basic job processing
-- [ ] Failure retry logic
-- [ ] Job logging
-
-### NEXT
-- [ ] Job prioritization
-- [ ] Scheduled jobs
-- [ ] Batch operations
-- [ ] Rate limiting
-
-### LATER
-- [ ] Advanced monitoring
-- [ ] Predictive scaling
-- [ ] Job dependencies
-- [ ] Workflow orchestration
-
----
-
-## Milestones
-
-| Milestone | Target | Success Criteria |
-|-----------|--------|------------------|
-| **M1: Queue Live** | March 31, 2026 | Jobs processing reliably |
-| **M2: Scheduling** | June 30, 2026 | Cron jobs working |
-| **M3: Monitoring** | September 30, 2026 | Dashboard deployed |
-| **M4: Scale** | December 31, 2026 | 1M+ jobs/day |
-
----
-
-## Dependencies
-
-| Module | Type |
-|--------|------|
-| **Activity** | Required |
-| **Notify** | Optional |
-| **Tenant** | Required |
-
----
-
-## Success Metrics
-
-| Metric | Q1 | Q2 | Q3 | Q4 |
-|--------|-----|-----|-----|-----|
-| **Jobs/Day** | 10K | 100K | 500K | 1M |
-| **Success Rate** | 95% | 97% | 99% | 99.9% |
-| **Processing Time** | 5s | 3s | 2s | 1s |
-| **Failure Recovery** | 80% | 90% | 95% | 99% |
-
----
-
-*Last Updated: March 12, 2026*
+Testo uguale o quasi a [Job Module - Product Roadmap](raccolta-storie-e-requisiti-parte-a.md#job-module-product-roadmap-525b023862). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
 
 <a id="sprint-planning-cdbcc9006c"></a>
@@ -176,88 +60,7 @@ To build a **comprehensive job queue and background processing system** that ens
 
 Fonte `SPRINT_PLANNING.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "SPRINT PLANNING"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "SPRINT PLANNING"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-# Job Module - Sprint Planning
-
-**Module:** Job
-**Sprint:** Sprint 1 (March 12-25, 2026)
-**Version:** 1.0.0
-
----
-## Sprint Goal
-
-Implement core job queue infrastructure with basic processing and retry capabilities.
-
-**Success Criteria:**
-- ✅ Queue infrastructure deployed
-- ✅ Jobs process successfully
-- ✅ Retry logic working
-- ✅ Basic logging in place
-- ✅ Test coverage >80%
-
----
-
-## Sprint Backlog
-
-### User Stories
-
-| ID | Story | Points |
-|----|-------|--------|
-| JOB-101 | Queue infrastructure | 8 |
-| JOB-102 | Job processing | 5 |
-| JOB-103 | Retry logic | 5 |
-| JOB-104 | Job logging | 3 |
-| JOB-105 | Basic monitoring | 5 |
-| JOB-106 | Job tests | 5 |
-
----
-
-## Capacity Planning
-
-| Role | Availability |
-|------|--------------|
-| Backend | 100% |
-| DevOps | 50% |
-| QA | 50% |
-
-**Capacity:** 28 story points
-
----
-
-## Definition of Done
-
-- Acceptance criteria met
-- Code reviewed
-- Tests passing
-- Documentation updated
-
----
-
-## Risks
-
-| Risk | Mitigation |
-|------|------------|
-| **Queue failures** | Persistence, monitoring |
-| **Performance** | Load testing, optimization |
-
----
-
-*Last Updated: March 12, 2026*
+Testo uguale o quasi a [Job Module - Sprint Planning](raccolta-storie-e-requisiti-parte-a.md#job-module-sprint-planning-ffc0d2495e). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
 
 <a id="00-index-0e6117235f"></a>
@@ -289,9 +92,9 @@ qmd: "indice BMAD Job audit purpose piano stories"
 - [Epics](./epics.md)
 - [Brainstorming](./brainstorming.md)
 - [Piano di miglioramento](./piano-miglioramento.md)
-- [ECC audit](../../ecc/job-ecc-audit.md)
+- [ECC audit](../../bmad/ecc/job-ecc-audit.md)
 - [Story audit modulo](./stories/0031-module-bmad-audit.story.md)
-- [ECC](../../ecc/00-index.md)
+- [ECC](../../bmad/ecc/job-ecc-audit.md#00-index)
 - [Purpose root](../purpose.md)
 
 
@@ -656,7 +459,7 @@ updated: 2026-10-09
 - [Architettura](../../bmad/architecture)
 - [Brainstorming](./brainstorming/)
 - [Epiche](./epics/)
-- [Stories](../../bmad/stories)
+- [Stories](../../stories)
 - [Wiki del modulo](..)
 
 ## Legacy da consultare, non da estendere
@@ -664,7 +467,7 @@ updated: 2026-10-09
 - [Integration storiche](../../_integration)
 - [Chat](../chat/)
 - [Raw/import](../../raw)
-- [Roadmap storiche](../../roadmap)
+- [Roadmap storiche](../../bmad/roadmap)
 - [Epiche duplicate](../epics/)
 
 La documentazione nuova va in `docs/bmad/`; i documenti legacy restano referenziati finché una story dedicata non ne decide la migrazione.
@@ -1001,7 +804,7 @@ Nessuna story di conversione: zero candidati Cluster A (vedi [livewire-inventory
 |----|--------|--------|
 | 12.1 | Ritiro Broad + gate orfani Status/Crud | **done (ri-verificato 2026-09-22):** `Broad.php` assente, `_components.json` senza `broad`, `dd(` zero in Livewire |
 | 12.2 (proposta, docs only) | Ritiro Cluster B: `Job\Status` + `JobMonitor`/`job-monitor.blade.php` → pagina nativa `JobStatus` (decidere gap `saveEnv`/`dummyAction`) | candidate |
-| 12.3 | Marker conflitto README + igiene root | **done**: [story](../../bmad/stories/12.3.root-hygiene-conflict-markers.story.md) |
+| 12.3 | Marker conflitto README + igiene root | **done**: [story](../../stories/6208-root-hygiene-conflict-markers.story.md) |
 
 
 <a id="livewire-widget-prd-33d155a459"></a>
@@ -1254,9 +1057,9 @@ updated: 2026-10-09
 
 ## Inventario
 
-Canoniche: [`docs/bmad/architecture`](../../bmad/architecture), [`brainstorming`](../brainstorming/), [`epics`](../epics/), [`stories`](../../bmad/stories), [`docs/wiki`](..).
+Canoniche: [`docs/bmad/architecture`](../../bmad/architecture), [`brainstorming`](../brainstorming/), [`epics`](../epics/), [`stories`](../../stories), [`docs/wiki`](..).
 
-Legacy: [`docs/_integration`](../../_integration), [`docs/chat`](../../chat/), [`docs/raw`](../../raw), [`docs/roadmap`](../../roadmap). `docs/bmad/epics` è canonica ma contiene anche materiale storico da riesaminare.
+Legacy: [`docs/_integration`](../../_integration), [`docs/chat`](../../chat/), [`docs/raw`](../../raw), [`docs/bmad/roadmap`](../../bmad/roadmap). `docs/bmad/epics` è canonica ma contiene anche materiale storico da riesaminare.
 
 ## Esito
 
@@ -1568,251 +1371,48 @@ Work is ready for implementation only when the relevant story has explicit Accep
 
 ## Overflow history (ceiling 100)
 
-Fonte `digests/overflow-history.md`
+Fonte `digests/overflow-history.md` · stato active
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [lang files pipe corruption job.story](raccolta-storie-e-requisiti-parte-a.md#0021-lang-files-pipe-corruption-job-story-a48b2834f9), [Story condensate](#stories-log-3b3f08630c), [STORY-504 — PHPInsights crash su charset iso-8859-1 in lang it](raccolta-storie-e-requisiti-parte-a.md#0026-story-504-phpinsights-charset-fix-story-57bdf96cfc). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-storie-e-requisiti.md`.
 
-~~~yaml
-title: "Overflow history (ceiling 100)"
-type: digest
-status: active
-qmd: "digest ceiling 100 overflow-history"
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Overflow history (ceiling 100)
+**Overflow history (ceiling 100)**
 
 Overflow force-cap: 10 file oltre target 100.
 
-### `stories/0017-continuation.story.md` — Job Module — Continuation Task
+**`stories/0017-continuation.story.md` — Job Module — Continuation Task**
 
-# Job Module — Continuation Task
 
-## Context and Problem Statement
+**`stories/0018-docs-index-audit.story.md` — Docs index audit — modulo Job**
 
-Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica a MADR).
 
-## Decision Drivers
+**`stories/0019-job-module-bmad-setup.story.md` — Job Module BMAD Setup**
 
-- Richiesta utente / acceptance criteria della story
-- Vincoli BMAD, second brain, Pest gate e dati sacri
 
-## Considered Options
+**`stories/0020-job-services-to-actions.story.md` — JOB — Services → Actions**
 
-- Status quo (non fare)
-- Implementare come descritto nel Decision Outcome
 
-## Decision Outcome
+**`stories/0021-lang-files-pipe-corruption-job.story.md` — Story: file di lingua Job corrotti da una pipe prima di ogni carattere**
 
-Scelta: **implementare**, perché i driver sopra.
 
+**`stories/0022-phpstan-cleanup-job.story.md` — [STORY] PHPStan cleanup — Job**
 
-### `stories/0018-docs-index-audit.story.md` — Docs index audit — modulo Job
 
-# Docs index audit — modulo Job
+**`stories/0023-phpstan-merge-bootstrap.story.md` — PHPStan merge bootstrap — Job**
 
-## Context and Problem Statement
 
-Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica a MADR).
+**`stories/0024-placeholder-translations-cleanup.story.md` — Via le traduzioni segnaposto dai file di lingua**
 
-## Decision Drivers
 
-- Richiesta utente / acceptance criteria della story
-- Vincoli BMAD, second brain, Pest gate e dati sacri
+**`stories/0025-services-to-actions-job.story.md` — Services -> Actions nel modulo Job**
 
-## Considered Options
 
-- Status quo (non fare)
-- Implementare come descritto nel Decision Outcome
+**Services -> Actions nel modulo Job**
 
-## Decision Outcome
 
-Scelta: **implementare**, perché i driver sopra.
-
-
-### `stories/0019-job-module-bmad-setup.story.md` — Job Module BMAD Setup
-
-# Job Module BMAD Setup
-
-## Context and Problem Statement
-
-Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica a MADR).
-
-## Decision Drivers
-
-- Richiesta utente / acceptance criteria della story
-- Vincoli BMAD, second brain, Pest gate e dati sacri
-
-## Considered Options
-
-- Status quo (non fare)
-- Implementare come descritto nel Decision Outcome
-
-## Decision Outcome
-
-Scelta: **implementare**, perché i driver sopra.
-
-
-### `stories/0020-job-services-to-actions.story.md` — JOB — Services → Actions
-
-# JOB — Services → Actions
-
-## Context and Problem Statement
-
-Il modulo Job ha altre classi sotto `app/Actions/**` che sono Strategy/Handler (es.
-`app/Actions/Console/GetScheduleStatusCommandsAction.php`, che ha gia' `execute()` — non
-sotto scrutinio qui) ma **nessuna** di queste viveva sotto `app/Services/`: il censimento
-iniziale ha trovato un solo file, gia' classificato sopra. Non c'era quindi nessun caso
-Kind B da valutare in questa story.
-
-## Decision Drivers
-
-- Richiesta utente / acceptance criteria della story
-- Vincoli BMAD, second brain, Pest gate e dati sacri
-
-## Considered Options
-
-- Status quo (non fare)
-- Implementare come descritto nel Decision Outcome
-
-
-### `stories/0021-lang-files-pipe-corruption-job.story.md` — Story: file di lingua Job corrotti da una pipe prima di ogni carattere
-
-# Story: file di lingua Job corrotti da una pipe prima di ogni carattere
-
-## Context and Problem Statement
-
-Stesso motivo di Activity: senza `<?php` contiguo, PHP tratta il file come testo
-inline, non come codice — `php -l` dice "No syntax errors" a vuoto, non perche' il file
-sia un array valido.
-
-### File e conteggio chiavi verificato
-
-| file | chiavi top-level |
-|---|---:|
-| `jobs_waiting.php` | 1 |
-| `job_manager.php` | 2 |
-| `edit_failed_import_row.php` | 1 |
-| `import.php` | 2 |
-| `failed_job.php` | 1 |
-| `job_batch.php` | 2 |
-| `job.php` | 10 |
-| `failed_import_row.php` | 1 |
-
-### `stories/0022-phpstan-cleanup-job.story.md` — [STORY] PHPStan cleanup — Job
-
-# [STORY] PHPStan cleanup — Job
-
-## Context and Problem Statement
-
-Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica a MADR).
-
-## Decision Drivers
-
-- Richiesta utente / acceptance criteria della story
-- Vincoli BMAD, second brain, Pest gate e dati sacri
-
-## Considered Options
-
-- Status quo (non fare)
-- Implementare come descritto nel Decision Outcome
-
-## Decision Outcome
-
-Scelta: **implementare**, perché i driver sopra.
-
-
-### `stories/0023-phpstan-merge-bootstrap.story.md` — PHPStan merge bootstrap — Job
-
-# PHPStan merge bootstrap — Job
-
-## Context and Problem Statement
-
-Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica a MADR).
-
-## Decision Drivers
-
-- Richiesta utente / acceptance criteria della story
-- Vincoli BMAD, second brain, Pest gate e dati sacri
-
-## Considered Options
-
-- Status quo (non fare)
-- Implementare come descritto nel Decision Outcome
-
-## Decision Outcome
-
-Scelta: **implementare**, perché i driver sopra.
-
-
-### `stories/0024-placeholder-translations-cleanup.story.md` — Via le traduzioni segnaposto dai file di lingua
-
-# Via le traduzioni segnaposto dai file di lingua
-
-## Context and Problem Statement
-
-Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica a MADR).
-
-## Decision Drivers
-
-- Richiesta utente / acceptance criteria della story
-- Vincoli BMAD, second brain, Pest gate e dati sacri
-
-## Considered Options
-
-- Status quo (non fare)
-- Implementare come descritto nel Decision Outcome
-
-## Decision Outcome
-
-Scelta: **implementare**, perché i driver sopra.
-
-
-### `stories/0025-services-to-actions-job.story.md` — Services -> Actions nel modulo Job
-
-# Services -> Actions nel modulo Job
-
-## Context and Problem Statement
-
-Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica a MADR).
-
-## Decision Drivers
-
-- Richiesta utente / acceptance criteria della story
-- Vincoli BMAD, second brain, Pest gate e dati sacri
-
-## Considered Options
-
-- Status quo (non fare)
-- Implementare come descritto nel Decision Outcome
-
-## Decision Outcome
-
-Scelta: **implementare**, perché i driver sopra.
-
-
-### `stories/0026-story-504-phpinsights-charset-fix.story.md` — STORY-504 — PHPInsights crash su charset iso-8859-1 in lang it
-
-# STORY-504 — PHPInsights crash su charset iso-8859-1 in lang it
-
-## Context and Problem Statement
-
-Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica a MADR).
-
-## Decision Drivers
-
-- Richiesta utente / acceptance criteria della story
-- Vincoli BMAD, second brain, Pest gate e dati sacri
-
-## Considered Options
-
-- Status quo (non fare)
-- Implementare come descritto nel Decision Outcome
-
-## Decision Outcome
-
-Scelta: **implementare**, perché i driver sopra.
+**`stories/0026-story-504-phpinsights-charset-fix.story.md` — STORY-504 — PHPInsights crash su charset iso-8859-1 in lang it**
 
 
 <a id="stories-log-3b3f08630c"></a>

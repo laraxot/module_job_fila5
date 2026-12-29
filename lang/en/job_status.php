@@ -7,11 +7,11 @@ return [
         'name' => 'Job Status',
         'plural' => 'Job Statuses',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Queue',
             'description' => 'Monitor job status',
         ],
-        'label' => 'Job Status',
-        'sort' => '73',
+        'label' => 'Queue commands',
+        'sort' => 70,
         'icon' => 'job-status-animated',
     ],
     'fields' => [
@@ -131,7 +131,7 @@ return [
         'job_stopped' => 'Job monitoring stopped',
         'job_exported' => 'Data exported successfully',
     ],
-    'title' => 'Job status',
+    'title' => 'Queue commands',
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'widget' => [
@@ -139,4 +139,9 @@ return [
         'queue_connection' => 'Queue connection',
         'dummy_action' => '1000 Dummy Action',
     ],
+    'commands' => ['queue_clear' => 'Clear the queue: deletes every waiting job', 'queue_failed' => 'List failed jobs', 'queue_flush' => 'Delete all failed jobs', 'queue_prune-batches' => 'Delete batches older than 24 hours', 'queue_prune-failed' => 'Delete failed jobs older than 24 hours', 'queue_restart' => 'Restart the workers after the current job', 'queue_retry_all' => 'Put all failed jobs back in the queue', 'route_list' => 'List the application routes'],
+    'confirm' => 'This command deletes data and cannot be undone. Continue?',
+    'output' => 'Result of the last command',
+    'commands_heading' => 'Queue commands',
+    'run' => 'Run',
 ];

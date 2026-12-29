@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'name' => 'Gestione Jobs',
-        'plural' => 'Gestione Jobs',
+        'name' => 'Gestione job',
+        'plural' => 'Gestione job',
         'group' => [
-            'name' => 'Sistema',
-            'description' => 'Gestione centralizzata di tutti i jobs',
+            'name' => 'Coda',
+            'description' => 'Gestione centralizzata di tutti i job',
         ],
-        'label' => 'Job Manager',
-        'sort' => 1,
+        'label' => 'Job eseguiti',
+        'sort' => 40,
         'icon' => 'job-manager-animated',
     ],
     'fields' => [
@@ -45,7 +45,7 @@ return [
         ],
         'type' => [
             'label' => 'Tipo',
-            'tooltip' => 'Tipo di Job Manager',
+            'tooltip' => 'Tipo di job manager',
             'placeholder' => 'Seleziona tipo',
             'helper_text' => '',
             'description' => '',
@@ -86,7 +86,7 @@ return [
             'description' => '',
         ],
         'last_run' => [
-            'label' => 'Ultima Esecuzione',
+            'label' => 'Ultima esecuzione',
             'tooltip' => 'Data e ora dell\'ultima esecuzione',
             'placeholder' => 'Ultima esecuzione',
             'helper_text' => '',
@@ -123,7 +123,7 @@ return [
         'guard_name' => [
             'label' => 'Guard',
             'tooltip' => 'Guard a cui è associato il Job Manager',
-            'placeholder' => 'Seleziona Guard',
+            'placeholder' => 'Seleziona guard',
             'helper_text' => '',
             'description' => '',
         ],
@@ -149,31 +149,31 @@ return [
             'description' => '',
         ],
         'toggleColumns' => [
-            'label' => 'toggleColumns',
+            'label' => 'Colonne',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'reorderRecords' => [
-            'label' => 'reorderRecords',
+            'label' => 'Riordina',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'resetFilters' => [
-            'label' => 'resetFilters',
+            'label' => 'Azzera filtri',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'applyFilters' => [
-            'label' => 'applyFilters',
+            'label' => 'Applica filtri',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'openFilters' => [
-            'label' => 'openFilters',
+            'label' => 'Filtri',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -183,7 +183,7 @@ return [
         'import' => [
             'label' => 'Importa',
             'modal' => [
-                'heading' => 'Importa Job Manager',
+                'heading' => 'Importa job manager',
                 'description' => 'Seleziona un file XLS o CSV da caricare per importare il Job Manager',
             ],
             'messages' => [
@@ -195,7 +195,7 @@ return [
         'export' => [
             'label' => 'Esporta',
             'modal' => [
-                'heading' => 'Esporta Job Manager',
+                'heading' => 'Esporta job manager',
                 'description' => 'Esporta i dati del Job Manager in un file',
             ],
             'messages' => [
@@ -243,7 +243,7 @@ return [
         'delete' => [
             'label' => 'Elimina',
             'modal' => [
-                'heading' => 'Elimina Job Manager',
+                'heading' => 'Elimina job manager',
                 'description' => 'Sei sicuro di voler eliminare questo Job Manager?',
             ],
             'messages' => [
@@ -253,16 +253,16 @@ return [
             'color' => 'danger',
         ],
         'create' => [
-            'label' => 'create',
+            'label' => 'Nuovo',
         ],
         'applyTableColumnManager' => [
-            'label' => 'applyTableColumnManager',
+            'label' => 'Applica colonne',
         ],
         'openColumnManager' => [
-            'label' => 'openColumnManager',
+            'label' => 'Colonne',
         ],
         'resetColumnManager' => [
-            'label' => 'resetColumnManager',
+            'label' => 'Reimposta',
         ],
     ],
     'messages' => [
@@ -291,6 +291,6 @@ return [
         'high' => 'Alta',
         'urgent' => 'Urgente',
     ],
-    'label' => 'Job Manager',
-    'plural_label' => 'Job Manager (Plurale)',
+    'label' => 'Job eseguito',
+    'plural_label' => 'Job eseguiti',
 ];

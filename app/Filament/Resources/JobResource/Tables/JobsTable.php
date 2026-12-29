@@ -56,7 +56,7 @@ class JobsTable extends XotBaseResourceTable
                     : null)
                 ->badge(),
             'job' => TextColumn::make('job')
-                ->state(static fn (Job $record): string => self::describe($record)['job'])
+                ->state(static fn (Job $record): string => self::describe($record)['label'])
                 ->description(static fn (Job $record): ?string => self::describe($record)['target'])
                 ->weight('medium')
                 ->wrap()
@@ -118,11 +118,11 @@ class JobsTable extends XotBaseResourceTable
     }
 
     /**
-     * @return array{job: string, target: string|null, state: QueuedJobStateEnum, max_tries: int|null, timeout: int|null, retry_after: int}
+     * @return array{job: string, label: string, target: string|null, state: QueuedJobStateEnum, max_tries: int|null, timeout: int|null, retry_after: int}
      */
     public static function describe(Job $record): array
     {
-        /** @var array<string, array{job: string, target: string|null, state: QueuedJobStateEnum, max_tries: int|null, timeout: int|null, retry_after: int}> $cache */
+        /** @var array<string, array{job: string, label: string, target: string|null, state: QueuedJobStateEnum, max_tries: int|null, timeout: int|null, retry_after: int}> $cache */
         static $cache = [];
         $key = $record::class.':'.(is_scalar($record->getKey()) ? (string) $record->getKey() : spl_object_hash($record));
 

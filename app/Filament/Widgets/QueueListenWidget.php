@@ -1,55 +1,29 @@
 <?php
 
 declare(strict_types=1);
-/**
- * @see https://www.freshleafmedia.co.uk/blog/streaming-laravel-command-output-to-the-browser
- */
 
 namespace Modules\Job\Filament\Widgets;
 
-use Illuminate\Support\Facades\Process;
+use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
 use Modules\Xot\Filament\Widgets\XotBaseWidget;
 
+/**
+ * Stato dei worker della coda, in sola lettura (quaeris-tv/base_quaeris_fila5#1332).
+ *
+ * Prima il pulsante «Avvia/ferma» lanciava `php artisan queue:listen` dentro la richiesta Livewire e restava in un
+ * ciclo finche' il processo viveva: la richiesta non finiva mai, ogni clic aggiungeva un ascoltatore della coda con
+ * l'utente del server web, e chiudere la pagina non lo fermava. I worker si avviano e si fermano sul server
+ * (supervisor o systemd), mai dal browser: qui si dice solo questo.
+ */
 class QueueListenWidget extends XotBaseWidget
 {
-    public string $time = '---';
-
-    public bool $run = false;
+    use SuperAdminOnlyTrait;
 
     protected int|string|array $columnSpan = 'full';
 
-    public function begin(): void
+    /** Nascosto ai non super-admin anche quando un pannello scopre il widget da solo. */
+    public static function canView(): bool
     {
-        $this->beginProcess();
-    }
-
-    public function beginProcess(): void
-    {
-        $this->time = '';
-        $process = Process::path(base_path())->start('php artisan queue:listen');
-        while ($process->running()) {
-            // ...
-            $this->stream(
-                to: 'count',
-                content: $this->time,
-                replace: true,
-            );
-            // Pause for 1 second between numbers...
-            sleep(3);
-            // se no troppe richieste
-
-            $this->time .= $process->latestOutput();
-        }
-
-        $process->wait();
-    }
-
-    /**
-     * Esperimento di streaming (blog freshleafmedia) mai completato: lo streaming reale e' beginProcess().
-     * Nessun chiamante: la vista usa begin().
-     */
-    public function beginStream(): void
-    {
-        throw new \LogicException('QueueListenWidget::beginStream() non implementato');
+        return static::canAccess();
     }
 }

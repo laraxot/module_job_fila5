@@ -1,4 +1,5 @@
 ---
+created: 2026-12-23
 title: "Job · Storie e requisiti parte d"
 type: reference
 qmd: "Job Storie e requisiti parte d indice delle fonti consolidate"
@@ -183,7 +184,7 @@ Censimento iniziale (`find Modules/Job/app/Services -name "*.php"`): **un solo f
 ## Collisione trovata prima di iniziare (importante per chi legge dopo)
 
 `git status --short` mostrava gia' ~177 file modificati non committati da altre sessioni
-(vedi `docs/chat/module-job-sync.md`, `docs/stories/4.29.mixed-type-reduction.story.md`).
+(vedi `docs/rendicontazione/chat/module-job-sync.md`, `docs/stories/4.29.mixed-type-reduction.story.md`).
 **Durante l'esecuzione di questo stesso task**, un'altra sessione concorrente stava
 lavorando esattamente sullo stesso file (`ScheduleService.php`) in tempo reale:
 
@@ -378,101 +379,18 @@ discussions: []
 
 </details>
 
-# Story: file di lingua Job corrotti da una pipe prima di ogni carattere
+Testo uguale o quasi a [lang files pipe corruption job.story](raccolta-storie-e-requisiti-parte-a.md#0021-lang-files-pipe-corruption-job-story-a48b2834f9). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-storie-e-requisiti-parte-d.md`.
 
-Status: done
+Righe presenti solo qui:
 
-## GitHub (tracciamento)
 
-| Artefatto | URL |
-|---|---|
-| Issue (module_job_fila5) | https://github.com/laraxot/module_job_fila5/issues/58 |
+**GitHub (tracciamento)**
 
 Pattern gemello di [`Modules/Activity/docs/stories/lang-files-pipe-corruption.story.md`](../../Activity/docs/stories/lang-files-pipe-corruption.story.md)
-(issue https://github.com/laraxot/module_job_fila5/issues/58 rimanda a
-`laraxot/module_activity_fila5` per il precedente). Story separata perche' `Modules/Job`
-e' un submodule con ownership/repo propri, non lo stesso repo di Activity.
 
-## Story
-
-Come agente che esegue root-cause di un crash live (`/user/admin`,
-`array_replace_recursive(): Argument #2 must be of type array, int given`), voglio che
-gli 8 file di lingua di Job tornino a restituire un array vero, cosi' il loader di
-traduzioni Laravel smette di ricevere `int(1)` da uno di essi.
-
-## Acceptance Criteria
-
-1. Gli 8 file in `Modules/Job/lang/lang/it/` aprono con `<?php` e restituiscono un array
-   (non `1`), verificato con `include()` + `gettype()`, non solo `php -l`.
-2. Zero caratteri `|` di corruzione nei file.
-3. Provenienza dichiarata: contenuto ripreso da un commit reale del submodule, non
-   ricostruito a mano.
-
-## Tasks / Subtasks
-
-- [x] Individuare gli 8 file corrotti durante lo scan del crash live (AC: 1, 2)
-- [x] Confermare il pattern: byte `0x7C` prima di ogni carattere, `<?php` mai contiguo,
-      `include()` restituisce `int(1)` (identico a Activity)
-- [x] Recuperare da `git -C Modules/Job show a081589c:lang/lang/it/<nome>.php`, scrivere
-      nel working tree (AC: 3)
-- [x] Verificare via `include()` che ognuno restituisca `array` (AC: 1)
-- [x] Lock protocol (check/lock/unlock) sugli 8 path durante l'edit
-
-## Dev Notes
-
-### Perche' `php -l` non basta
-
-Stesso motivo di Activity: senza `<?php` contiguo, PHP tratta il file come testo
-inline, non come codice: `php -l` dice "No syntax errors" a vuoto, non perche' il file
-sia un array valido.
-
-### File e conteggio chiavi verificato
-
-| file | chiavi top-level |
-|---|---:|
-| `jobs_waiting.php` | 1 |
-| `job_manager.php` | 2 |
-| `edit_failed_import_row.php` | 1 |
-| `import.php` | 2 |
-| `failed_job.php` | 1 |
-| `job_batch.php` | 2 |
-| `job.php` | 10 |
-| `failed_import_row.php` | 1 |
-
-### Origine non determinata
-
-Come per Activity, non e' noto quale strumento abbia inserito le pipe. Non
-approfondito in questa sessione (era root-cause del crash live, non un audit dedicato).
-Se serve, vale la stessa domanda aperta nella Discussion #21 di Activity.
-
-### Testing standards
-
-Nessun test nuovo, stesso ragionamento di Activity: e' una proprieta' del file
-sorgente, non un comportamento di dominio esprimibile in Pest.
-
-### References
+**References**
 
 - [Source: laravel/Modules/Activity/docs/stories/lang-files-pipe-corruption.story.md]: pattern gemello, stesso meccanismo di corruzione
-- [Source: laravel/Modules/User/docs/stories/lang-files-empty-stub-corruption.story.md]: trovato nella stessa sessione, meccanismo diverso, stesso crash live
-
-## Dev Agent Record
-
-### Completion Notes List
-
-- 8/8 file parsano e restituiscono un array con i conteggi sopra.
-- Nessun altro file corrotto trovato in `Modules/Job/lang/` durante questa sessione
-  (scan non esaustivo, mirato al crash live).
-
-### File List
-
-- `laravel/Modules/Job/lang/lang/it/jobs_waiting.php`: riparato
-- `laravel/Modules/Job/lang/lang/it/job_manager.php`: riparato
-- `laravel/Modules/Job/lang/lang/it/edit_failed_import_row.php`: riparato
-- `laravel/Modules/Job/lang/lang/it/import.php`: riparato
-- `laravel/Modules/Job/lang/lang/it/failed_job.php`: riparato
-- `laravel/Modules/Job/lang/lang/it/job_batch.php`: riparato
-- `laravel/Modules/Job/lang/lang/it/job.php`: riparato
-- `laravel/Modules/Job/lang/lang/it/failed_import_row.php`: riparato
 
 
 <a id="phpstan-cleanup-job-dev-3a9b359817"></a>
@@ -700,7 +618,7 @@ Baseline: **165 errori** in 10 file (120 in `app/`). Una sola causa maggiore: il
 
 ## Regressione: Modules/Job/Config (maiuscolo) ricomparso nella root del modulo
 
-Fonte `stories/uppercase-root-dir-config-regression.story.md`
+Fonte `stories/uppercase-root-dir-config-regression.story.md` · stato investigated
 
 <details><summary>Metadati della fonte</summary>
 
@@ -725,55 +643,15 @@ module: Job
 
 </details>
 
-# Regressione naming: Modules/Job/Config
+Testo uguale o quasi a [Regressione — Modules/Job/Config (maiuscolo) ricomparso nella root del modulo](raccolta-storie-e-requisiti-parte-a.md#0027-uppercase-root-dir-config-regression-story-81193e3444). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-storie-e-requisiti-parte-d.md`.
 
-## Contesto
+Righe presenti solo qui:
 
-Audit trasversale (2026-09-22, swarm parallelo su tutti i Moduli/Temi) per la
-regola "nessuna cartella con maiuscole nella root di un modulo": SSoT:
-`Modules/Xot/docs/case-sensitivity-rules.md`. Trovata `Modules/Job/Config/`
-(maiuscolo) nella root, accanto alla `Modules/Job/config/` (minuscolo) già
-corretta.
 
-## Storia pregressa (git log -S / --follow)
+**Follow-up non in scope (annotato, non eseguito)**
 
-- `d2d396cd73` (2026-07-07, "Fix module directory naming convention: remove
-  capitals from root") aveva già risolto il caso, spostando
-  `Job/Config/{.gitkeep,config.php}` dentro `Job/config/Config/...`.
-- `a54cefa9e0` (2026-08-18, "fix: remove case-insensitive duplicate paths
-  with identical content") ha ulteriormente ripulito 318 coppie
-  case-duplicate a livello repo.
-- `4d7c57c209` (2026-09-15, "feat(ptv): fix getTableColumns final +
-  quality-gates update + random-parallel-correction (swarm/bmad/second-brain)")
-  ha **ri-creato** `Modules/Job/Config/.gitkeep` e
-  `Modules/Job/Config/config.php` (contenuto `return [];`) come side-effect
-  non intenzionale di un lavoro non correlato (verosimilmente uno swarm/agent
-  che ha girato `php artisan module:make-config` o simile, che per default
-  nwidart-modules genera lo stub in `Config/` PascalCase).
-
-## Stato attuale
-
-- `Modules/Job/config/config.php`: **canonico**, contenuto reale
-  (`'name' => 'Job', 'icon' => 'job-icon'`), nessun riferimento rotto.
-- `Modules/Job/Config/config.php`: **stub vuoto** (`return [];`), nessun
-  riferimento nel codice (grep su `Modules/Job` e su `composer.json` /
-  `module.json`: zero hit), quasi certamente scaffolding morto rigenerato per
-  errore.
-
-## Raccomandazione
-
-Eliminare `Modules/Job/Config/` (intera directory, stub vuoto e non
-referenziato). Nessun merge necessario: `config/config.php` è già completo e
-canonico. Rischio: basso (nessuna referenza trovata), ma verificare con
-`grep -r` post-fix + un `php artisan config:clear` / avvio smoke test del
-modulo prima di committare, per escludere autoload cache stantio.
-
-## Follow-up non in scope (annotato, non eseguito)
-
-`Modules/Job/docs/` ha ~5 varianti quasi duplicate di indice
 (`00-INDEX.md`, `00-index.md`, `INDEX.md`, `INDEX_GENERATED.md`,
 `index-generated.md`, `index.md`, `index_generated.md`, `rules-index.md`):
-candidato per una story di consolidamento dedicata (pattern già visto in
 `docs-index-audit.story.md`, 2026-09-03).
 
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Job\Filament\Widgets;
 
 use Filament\Widgets\StatsOverviewWidget\Stat;
+use Illuminate\Support\Facades\Gate;
 use Modules\Job\Filament\Resources\FailedJobResource;
 use Modules\Job\Filament\Resources\ImportResource;
 use Modules\Job\Filament\Resources\JobsWaitingResource;
@@ -19,6 +20,12 @@ use Modules\Xot\Filament\Widgets\XotBaseStatsOverviewWidget;
  */
 class QueueOverviewWidget extends XotBaseStatsOverviewWidget
 {
+    /** Policy Job (super-admin/job::admin via before): conteggi coda e import non per ogni utente pannello (#1315). */
+    public static function canView(): bool
+    {
+        return Gate::allows('viewAny', Job::class);
+    }
+
     protected ?string $pollingInterval = '30s';
 
     /**

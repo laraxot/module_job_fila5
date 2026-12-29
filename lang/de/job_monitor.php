@@ -7,11 +7,11 @@ return [
         'name' => 'Monitor Jobs',
         'plural' => 'Monitor Jobs',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Warteschlange',
             'description' => 'Gestione e monitoraggio dei jobs di sistema',
         ],
-        'label' => 'Monitor Jobs',
-        'sort' => '72',
+        'label' => 'Warteschlangen-Monitor',
+        'sort' => 60,
         'icon' => 'job-monitor-animated',
     ],
     'fields' => [
@@ -108,7 +108,7 @@ return [
         'job_resumed' => 'Monitoraggio del job ripreso',
         'job_stopped' => 'Monitoraggio del job fermato',
     ],
-    'title' => 'Job-Monitor',
+    'title' => 'Warteschlangen-Monitor',
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
 ];

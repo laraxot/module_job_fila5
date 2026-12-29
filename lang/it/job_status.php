@@ -11,21 +11,20 @@ return [
         'queue_prune-failed' => 'Elimina i job falliti più vecchi di 24 ore',
         'queue_restart' => 'Riavvia i worker dopo il job in corso',
         'queue_retry_all' => 'Rimetti in coda tutti i job falliti',
-        'worker_check' => 'Controlla il worker: se non risulta attivo lo avvia',
         'route_list' => 'Elenca le rotte dell\'applicazione',
     ],
     'confirm' => 'Questo comando cancella dati e non si può annullare. Procedere?',
     'output' => 'Risultato dell\'ultimo comando',
     'commands_heading' => 'Comandi della coda',
     'navigation' => [
-        'name' => 'Stato Jobs',
-        'plural' => 'Stati Jobs',
+        'name' => 'Stato job',
+        'plural' => 'Stati Job',
         'group' => [
-            'name' => 'Sistema',
-            'description' => 'Monitoraggio dello stato dei jobs',
+            'name' => 'Coda',
+            'description' => 'Monitoraggio dello stato dei job',
         ],
-        'label' => 'Stato Jobs',
-        'sort' => 73,
+        'label' => 'Comandi della coda',
+        'sort' => 70,
         'icon' => 'job-status-animated',
     ],
     'fields' => [
@@ -124,7 +123,7 @@ return [
         'export' => [
             'label' => 'Esporta',
             'modal' => [
-                'heading' => 'Esporta Dati Job Status',
+                'heading' => 'Esporta dati job status',
                 'description' => 'Seleziona il formato per esportare i dati del job',
             ],
             'messages' => [
@@ -133,7 +132,7 @@ return [
             'icon' => 'download',
             'color' => 'info',
         ],
-        'label' => 'Stato Jobs',
+        'label' => 'Stato job',
         'sort' => 73,
         'icon' => 'job-status-animated',
     ],
@@ -145,7 +144,7 @@ return [
         'job_stopped' => 'Monitoraggio del job fermato',
         'job_exported' => 'Dati esportati correttamente',
     ],
-    'title' => 'Stato del job',
+    'title' => 'Comandi della coda',
     'label' => 'Job Status',
     'plural_label' => 'Job Status (Plurale)',
     'widget' => [
@@ -153,4 +152,5 @@ return [
         'queue_connection' => 'Connessione queue',
         'dummy_action' => '1000 azioni di prova',
     ],
+    'run' => 'Esegui',
 ];

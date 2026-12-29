@@ -7,11 +7,11 @@ return [
         'name' => 'Job Management',
         'plural' => 'Job Management',
         'group' => [
-            'name' => 'System',
+            'name' => 'Queue',
             'description' => 'Centralized management of all jobs',
         ],
-        'label' => 'Job Manager',
-        'sort' => '1',
+        'label' => 'Executed jobs',
+        'sort' => 40,
         'icon' => 'job-manager-animated',
     ],
     'fields' => [
@@ -269,6 +269,6 @@ return [
         'high' => 'Alta',
         'urgent' => 'Urgente',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Executed job',
+    'plural_label' => 'Executed jobs',
 ];

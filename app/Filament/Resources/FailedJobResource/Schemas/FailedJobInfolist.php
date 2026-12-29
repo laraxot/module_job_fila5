@@ -31,7 +31,9 @@ class FailedJobInfolist extends XotBaseResourceInfolist
                 ->heading(__('job::failed_job_infolist.sections.diagnosis'))
                 ->columns(2)
                 ->schema([
-                    'job' => TextEntry::make('job')->state(static fn (FailedJob $record): string => $info($record)['job'])->weight('medium'),
+                    'job' => TextEntry::make('job')->state(static fn (FailedJob $record): string => $info($record)['label'])
+                        ->helperText(static fn (FailedJob $record): ?string => $info($record)['label'] === $info($record)['job'] ? null : $info($record)['job'])
+                        ->weight('medium'),
                     'failed_at' => TextEntry::make('failed_at')->dateTime('d/m/Y H:i:s')->since(),
                     'subject' => TextEntry::make('subject')->state(static fn (FailedJob $record): ?string => $info($record)['subject'])->placeholder('—'),
                     'target' => TextEntry::make('target')->state(static fn (FailedJob $record): ?string => $info($record)['target'])->placeholder('—')->copyable(),

@@ -1,4 +1,5 @@
 ---
+created: 2026-12-23
 title: "Job · Storie e requisiti parte c"
 type: reference
 qmd: "Job Storie e requisiti parte c indice delle fonti consolidate"
@@ -13,10 +14,10 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [JOB-4.32: PHPStan zero: SchedulesTable::trans() + ScheduleForm::getFormSchema() static/instance](#4-32-phpstan-scheduleform-getformschema-instance-fix-story-64c1805566) · `stories/4.32.phpstan-scheduleform-getformschema-instance-fix.story.md`
 - [JOB-4.33: PHPStan 20 -  0: regressione Pest uses()- group() chain (method.nonObject, function.void)](#4-33-phpstan-pest-chain-ignore-regression-story-2d392d0eb3) · `stories/4.33.phpstan-pest-chain-ignore-regression.story.md`
 - [STORY-504: PHPInsights crash su charset iso-8859-1 in lang it](#story-504-phpinsights-charset-fix-story-1676274d51) · `stories/STORY-504-phpinsights-charset-fix.story.md`
-- [Niente testi fissi nelle Blade del modulo Job (multilingua it/en/de/es)](#blade-i18n-no-hardcoded-text-story-b5a327b667) · `stories/blade-i18n-no-hardcoded-text.story.md`
-- [Job Module: Table Audit and $model Property](#continuation-story-40fba35a1b) · `stories/continuation.story.md`
+- [Niente testi fissi nelle Blade del modulo Job (multilingua it/en/de/es)](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md#blade-i18n-no-hardcoded-text-story-b5a327b667) · `stories/blade-i18n-no-hardcoded-text.story.md`
+- [Job Module: Table Audit and $model Property](../../../../Cms/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md#continuation-story-40fba35a1b) · `stories/continuation.story.md`
 - [STORY  Rimozione delle chiamate di debug dal codice di produzione (Job)](#debug-calls-removal-job-story-40e2c2b41a) · `stories/debug-calls-removal-job.story.md`
-- [Audit indice documentazione modulo Job](#docs-index-audit-story-c3fe3fa749) · `stories/docs-index-audit.story.md`
+- [Audit indice documentazione modulo Job](../../../../Cms/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md#docs-index-audit-story-c3fe3fa749) · `stories/docs-index-audit.story.md`
 - [FailedJobs e JobsWaiting, tabelle nelle Table class](#failed-jobs-table-class-story-eb4aaa9c74) · `stories/failed-jobs-table-class.story.md`
 - [Job: config cache assente, azioni distruttive senza guardia, SQL su date](#job-config-cache-assente-e-azioni-distruttive-story-546761690b) · `stories/job-config-cache-assente-e-azioni-distruttive.story.md`
 
@@ -358,42 +359,7 @@ related:
 
 </details>
 
-# STORY-504: PHPInsights crash su charset iso-8859-1 in lang it
-
-## User story
-
-Come maintainer voglio che PHPInsights specchi il codebase senza crash
-su file di traduzione, così il quality gate PHPInsights è eseguibile
-e bloccante come indicato in `bashscripts/docs/prompts/11-phpinsights.md`.
-
-## Problema verificato
-
-`laravel/Modules/Job/lang/lang/it/job.php` dichiara `charset=iso-8859-1`
-nella sua intestazione PHP (riga `@charset` o `Content-Type`), ma contiene
-byte UTF-8. PHPInsights (PHP-CS-Finder + `iconv_strlen`) va in errore su
-`iconv_strlen(): Detected an illegal character in input string` e termina
-con exit-code ≠ 0, bloccando il gate.
-
-PHPStan non è interessato (analizza AST, non encoding), quindi la issue
-si vede solo con PHPInsights: costringe a `SKIP_ENV` (regola qualità gate).
-
-## Acceptance criteria
-
-- [ ] Il file `laravel/Modules/Job/lang/lang/it/job.php` usa `charset=utf-8`.
-- [ ] Nessun byte iso-8859-1 rimane nel file (verifica con `iconv -f UTF-8`).
-- [ ] PHPInsights (`vendor/bin/phpinsights` se disponibile) completa
-      l'analisi del modulo Job senza crash su questo file,
-      oppure il gate registra `SKIP_ENV` con giustificazione.
-- [ ] PHPStan resta verde (0 errori) sul modulo Job.
-- [ ] La traduzione italiana carica comunque (stringhe non rotte a runtime).
-
-## Piano tecnico
-
-- Converte l'intestazione `@charset`/`Content-Type` a `utf-8`.
-- Normalizza il file con `iconv -f UTF-8 -t UTF-8//IGNORE` o `recode`.
-- Verifica: `php -r "var_dump(iconv_strlen(file_get_contents('...')));"`
-  restituisce la lunghezza corretta senza avvisi.
-- Aggiunge `SKIP_ENV` nel report se PHPInsights non è installato.
+Testo uguale o quasi a [STORY-504 — PHPInsights crash su charset iso-8859-1 in lang it](raccolta-storie-e-requisiti-parte-a.md#0026-story-504-phpinsights-charset-fix-story-57bdf96cfc). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-storie-e-requisiti-parte-c.md`.
 
 
 <a id="blade-i18n-no-hardcoded-text-story-b5a327b667"></a>

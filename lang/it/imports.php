@@ -56,4 +56,19 @@ return [
             'label' => 'Modifica',
         ],
     ],
+    'table' => [
+        'empty_heading' => 'Nessuna importazione',
+        'empty_description' => 'Non ci sono importazioni da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'completed_at' => [
+            'label' => 'Conclusa',
+        ],
+        'with_failures' => [
+            'label' => 'Con righe scartate',
+        ],
+    ],
+    'navigation' => [
+        'icon' => 'heroicon-o-arrow-down-tray',
+    ],
 ];

@@ -1,4 +1,5 @@
 ---
+created: 2026-12-23
 title: "Job · Storie e requisiti parte b"
 type: reference
 qmd: "Job Storie e requisiti parte b indice delle fonti consolidate"
@@ -63,7 +64,7 @@ related:
 Il commit `e7e667b11` ha portato nel repo un merge `HEAD` contro `laraxot/dev` con
 marker `<<<<<<<` / `=======` / `>>>>>>>` non risolti, anche in file del modulo Job. Un
 modulo con marker in HEAD e' un falso verde (stesso caso di
-[12.3](../../bmad/stories/12.3.root-hygiene-conflict-markers.story.md), tornato dopo il merge).
+[12.3](../../stories/6208-root-hygiene-conflict-markers.story.md), tornato dopo il merge).
 
 Il lavoro e' stato diviso in 4 batch da 41 file ciascuno (164 file PHP del modulo, report
 `results/batch_01.json` ... `batch_04.json`) piu' i docs (due `README.md`, vedi sotto).
@@ -751,7 +752,7 @@ Modules/Job --include="*.php"`).
 
 `git status --short` su `Modules/Job` mostrava **177 file gia' modificati e non committati**
 da un'altra sessione (import reordering, `.gitattributes` ridotto, migrazione
-`ScheduleService` → `Actions/Schedule`; coerente con `docs/chat/module-job-sync.md`, che
+`ScheduleService` → `Actions/Schedule`; coerente con `docs/rendicontazione/chat/module-job-sync.md`, che
 descrive lo stesso lavoro gia' committato una volta come `6cf329e`: quindi questo e' un
 **secondo giro** di modifiche non ancora committate sopra quel commit). Per non
 sovrascrivere/perdere lavoro altrui (regola `var-override-before-git-log-check` /

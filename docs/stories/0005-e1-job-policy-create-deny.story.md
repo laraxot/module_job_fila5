@@ -1,4 +1,5 @@
 ---
+created: 2026-11-16
 title: "E1 — Job policy create deny + JobResource senza create"
 type: story
 status: review
@@ -34,7 +35,7 @@ Scelta: **implementare**, perché i driver sopra.
 
 ## Contesto
 
-L'audit BMAD ([job-audit](../audits/job-audit.md)) ha trovato `create() = true` su `Job`/`FailedJob`/`JobBatch` e `CreateJob` con campo `payload` sulla tabella consumata dal worker.
+L'audit BMAD ([job-audit](../../audits/job-audit.md)) ha trovato `create() = true` su `Job`/`FailedJob`/`JobBatch` e `CreateJob` con campo `payload` sulla tabella consumata dal worker.
 
 ## Acceptance
 

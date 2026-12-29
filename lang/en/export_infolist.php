@@ -3,31 +3,31 @@
 return [
     'fields' => [
         'id' => [
-            'label' => 'id',
+            'label' => 'ID',
         ],
         'completed_at' => [
-            'label' => 'completed_at',
+            'label' => 'Completed at',
         ],
         'file_disk' => [
-            'label' => 'file_disk',
+            'label' => 'File disk',
         ],
         'file_name' => [
-            'label' => 'file_name',
+            'label' => 'File name',
         ],
         'exporter' => [
             'label' => 'exporter',
         ],
         'processed_rows' => [
-            'label' => 'processed_rows',
+            'label' => 'Processed rows',
         ],
         'total_rows' => [
-            'label' => 'total_rows',
+            'label' => 'Total rows',
         ],
         'successful_rows' => [
-            'label' => 'successful_rows',
+            'label' => 'Successful rows',
         ],
         'user_id' => [
-            'label' => 'user_id',
+            'label' => 'User',
         ],
     ],
 ];

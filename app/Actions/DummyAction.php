@@ -13,6 +13,11 @@ class DummyAction
 {
     use QueueableAction;
 
+    /** Azione di prova: un tentativo basta a vedere se il worker la esegue. */
+    public int $tries = 1;
+
+    public int $timeout = 60;
+
     /**
      * Undocumented function.
      */

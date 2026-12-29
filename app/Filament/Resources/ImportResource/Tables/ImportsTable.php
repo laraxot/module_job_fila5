@@ -10,12 +10,17 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Facades\Filament;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\BaseFilter;
+use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\URL;
 use Modules\Job\Actions\DescribeImportExportRunAction;
 use Modules\Job\Models\Import;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Override;
 
 /**
  * Importazioni Filament leggibili: cosa (file e dati di destinazione), chi, com'è andata, righe scartate.
@@ -180,5 +185,36 @@ class ImportsTable extends XotBaseResourceTable
         $text = __('job::'.$key, $replace);
 
         return is_string($text) ? $text : $key;
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('job::imports.table.empty_heading'))
+            ->emptyStateDescription(__('job::imports.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
+    }
+
+    /**
+     * @return array<string, BaseFilter>
+     */
+    #[Override]
+    public function getTableFilters(): array
+    {
+        return [
+            'completed_at' => TernaryFilter::make('completed_at')
+                ->label(__('job::imports.filters.completed_at.label'))
+                ->queries(
+                    true: static fn (Builder $query): Builder => $query->whereNotNull('completed_at'),
+                    false: static fn (Builder $query): Builder => $query->whereNull('completed_at'),
+                ),
+            'with_failures' => TernaryFilter::make('with_failures')
+                ->label(__('job::imports.filters.with_failures.label'))
+                ->queries(
+                    true: static fn (Builder $query): Builder => $query->whereColumn('total_rows', '>', 'successful_rows'),
+                    false: static fn (Builder $query): Builder => $query->whereColumn('total_rows', '<=', 'successful_rows'),
+                ),
+        ];
     }
 }

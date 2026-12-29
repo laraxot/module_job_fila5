@@ -2,7 +2,7 @@
 type: note
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-12-23
+updated: '2026-12-24'
 qmd: "no services no support queueable actions"
 issues: []
 discussions: []
@@ -32,3 +32,55 @@ solo le classi in `Actions/Schedule/` sono agganciate a Observer e Command.
 ## Perché
 
 Un Service con due responsabilità indipendenti (lettura cache vs invalidazione cache) diventa due Action mono-responsabilità: più facile testare, più facile capire chi chiama cosa, nessuno stato condiviso tra le due operazioni.
+
+<a id="no-app-support-queueable-actions"></a>
+
+## Job — `app/Support/` eliminato
+
+Fonte `wiki/concepts/no-app-support-queueable-actions.md`, tipo concept, creata 2026-07-12, aggiornata 2026-07-12. Riferimenti: <https://github.com/laraxot/base_fixcity_fila5/issues/372>, <https://github.com/laraxot/base_fixcity_fila5/discussions/273>.
+
+| Legacy | Action |
+|--------|--------|
+| `AllowedArtisanCommands::assertAllowed` | `Actions/Console/AssertAllowedArtisanCommandAction` |
+| `AllowedArtisanCommands::queueSubcommands` | `Actions/Console/GetQueueSubcommandsAction` |
+| `AllowedArtisanCommands::jobStatusCommands` | `Actions/Console/GetJobStatusCommandsAction` |
+| `AllowedArtisanCommands::scheduleStatusCommands` | `Actions/Console/GetScheduleStatusCommandsAction` |
+
+### Perché
+
+Livewire/Filament Job status espone bottoni che chiamano Artisan: la **whitelist** è policy di sicurezza, non helper statico. Actions permettono test unitari e audit uniforme.
+
+Consumer: `Job/Status`, `Schedule/Status`, `Filament/Pages/JobStatus`.
+
+### Collegamenti
+
+- [no-app-support-monorepo-migration](../../../../../../bashscripts/ai/wiki/concepts/modules-structure-rules.md#no-app-support-monorepo-migration)
+
+<a id="schedule-service-to-actions"></a>
+
+## Job — `ScheduleService` → Actions
+
+Fonte `wiki/concepts/schedule-service-to-actions.md`, tipo concept, creata 2026-07-13, aggiornata 2026-12-23.
+
+### Mapping
+
+| Legacy `app/Services/ScheduleService.php` | Action | Pattern |
+|---|---|---|
+| `getActives()` (+ private `getFromCache()`) | `Modules\Job\Actions\Schedule\GetActiveSchedulesAction::execute()` | `QueueableAction`, cache read via `Cache::store()->rememberForever()` |
+| `clearCache()` | `Modules\Job\Actions\Schedule\ClearScheduleCacheAction::execute()` | `QueueableAction`, `Cache::store()->forget()` |
+
+Both actions use `Spatie\QueueableAction\QueueableAction` and expose a single public `execute()`.
+
+### Callers updated
+
+- `Modules\Job\Observers\ScheduleObserver::clearCache()` → `app(ClearScheduleCacheAction::class)->execute()`
+- Il comando `schedule:clear-cache` del modulo e' stato tolto: copriva quello di Laravel e falliva sempre.
+
+No caller of `getActives()` existed outside the service itself; `GetActiveSchedulesAction` is available for future use (e.g. schedule listing/dashboard widgets).
+
+### Tests
+
+- `Modules/Job/tests/Unit/Actions/ClearScheduleCacheActionTest.php`
+- `Modules/Job/tests/Unit/Actions/GetActiveSchedulesActionTest.php`
+
+Legacy `app/Services/ScheduleService.php`, its reflection test and the flat duplicate Actions in `app/Actions/` were removed on 2026-12-23 (#1286) once verified zero callers; canonical Actions live in `app/Actions/Schedule/`.

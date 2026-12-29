@@ -11,7 +11,7 @@ updated: 2026-12-23
 # Contratti del modulo Job
 
 Cosa promettono le Action che costruiscono la riga shell del worker o dichiarano uno stub
-di esecuzione task. Regola: `Modules/Xot/docs/rules/action-behavioral-contract.md`.
+di esecuzione task. Regola: `Modules/Xot/docs/adr/rules/action-behavioral-contract.md`.
 
 ## Contratti
 

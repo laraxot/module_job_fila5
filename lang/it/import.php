@@ -9,11 +9,11 @@ return [
         'name' => 'Importazione',
         'plural' => 'Importazioni',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Importazioni ed esportazioni',
             'description' => 'Gestione delle importazioni di dati',
         ],
-        'label' => 'Importazione Dati',
-        'sort' => 10,
+        'label' => 'Importazioni',
+        'sort' => 90,
         'icon' => 'job-import',
     ],
     'fields' => [
@@ -88,25 +88,25 @@ return [
             'description' => '',
         ],
         'toggleColumns' => [
-            'label' => 'toggleColumns',
+            'label' => 'Colonne',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'reorderRecords' => [
-            'label' => 'reorderRecords',
+            'label' => 'Riordina',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'resetFilters' => [
-            'label' => 'resetFilters',
+            'label' => 'Azzera filtri',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'applyFilters' => [
-            'label' => 'applyFilters',
+            'label' => 'Applica filtri',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -127,7 +127,7 @@ return [
     ],
     'actions' => [
         'upload' => [
-            'label' => 'Carica File',
+            'label' => 'Carica file',
             'modal' => [
                 'heading' => 'Carica un file da importare',
                 'description' => 'Seleziona un file dal tuo computer',
@@ -151,9 +151,9 @@ return [
             'color' => 'success',
         ],
         'download_template' => [
-            'label' => 'Scarica Template',
+            'label' => 'Scarica template',
             'modal' => [
-                'heading' => 'Scarica Template',
+                'heading' => 'Scarica template',
                 'description' => 'Scarica il template per caricare i dati',
             ],
             'messages' => [
@@ -163,9 +163,9 @@ return [
             'color' => 'info',
         ],
         'download_failed' => [
-            'label' => 'Scarica Righe Fallite',
+            'label' => 'Scarica righe fallite',
             'modal' => [
-                'heading' => 'Scarica Righe Fallite',
+                'heading' => 'Scarica righe fallite',
                 'description' => 'Scarica un file con tutte le righe che hanno causato errori',
             ],
             'messages' => [
@@ -177,7 +177,7 @@ return [
         'import' => [
             'label' => 'Importa',
             'modal' => [
-                'heading' => 'Importa Dati',
+                'heading' => 'Importa dati',
                 'description' => 'Seleziona un file da importare',
             ],
             'messages' => [
@@ -208,7 +208,7 @@ return [
         'delete' => [
             'label' => 'Elimina',
             'modal' => [
-                'heading' => 'Elimina Import',
+                'heading' => 'Elimina import',
                 'description' => 'Sei sicuro di voler eliminare questa importazione?',
             ],
             'messages' => [
@@ -218,9 +218,9 @@ return [
             'color' => 'danger',
         ],
         'download_errors' => [
-            'label' => 'Scarica Errori',
+            'label' => 'Scarica errori',
             'modal' => [
-                'heading' => 'Scarica Log Errori',
+                'heading' => 'Scarica log errori',
                 'description' => 'Vuoi scaricare il log degli errori di importazione?',
             ],
             'messages' => [
@@ -287,6 +287,6 @@ return [
         'json' => 'JSON',
         'xml' => 'XML',
     ],
-    'label' => 'Import',
-    'plural_label' => 'Import (Plurale)',
+    'label' => 'Importazione',
+    'plural_label' => 'Importazioni',
 ];

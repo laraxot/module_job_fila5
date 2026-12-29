@@ -7,11 +7,11 @@ return [
         'name' => 'Jobs in Attesa',
         'plural' => 'Jobs in Attesa',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Warteschlange',
             'description' => 'Monitoraggio dei jobs in coda',
         ],
-        'label' => 'Jobs in Attesa',
-        'sort' => '15',
+        'label' => 'Wartende Jobs',
+        'sort' => 20,
         'icon' => 'heroicon-o-cog',
     ],
     'fields' => [
@@ -247,6 +247,6 @@ return [
         'recurring' => 'Ricorrente',
         'batch' => 'Batch',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Wartender Job',
+    'plural_label' => 'Wartende Jobs',
 ];

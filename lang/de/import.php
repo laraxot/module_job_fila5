@@ -9,11 +9,11 @@ return [
         'name' => 'Importazione',
         'plural' => 'Importazioni',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Importe und Exporte',
             'description' => 'Gestione delle importazioni di dati',
         ],
-        'label' => 'Importazione Dati',
-        'sort' => '10',
+        'label' => 'Importe',
+        'sort' => 90,
         'icon' => 'job-import',
     ],
     'fields' => [
@@ -246,6 +246,6 @@ return [
         'json' => 'JSON',
         'xml' => 'XML',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Import',
+    'plural_label' => 'Importe',
 ];

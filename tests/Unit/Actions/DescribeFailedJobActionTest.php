@@ -56,3 +56,10 @@ test('it never breaks on an odd record', function (): void {
         ->and($info['frames'])->toBe([])
         ->and($info['hint'])->toBeNull();
 });
+
+test('un servizio esterno irraggiungibile ha un suggerimento, non solo il messaggio tecnico', function (string $exception): void {
+    expect(app(DescribeFailedJobAction::class)->execute(failedJobLike($exception, []))['hint'])->toBe('connection_refused');
+})->with([
+    'Exception: Unable to connect to http://servizio.example.test in /srv/laravel/x.php:1',
+    'Illuminate\Http\Client\ConnectionException: cURL error 28: Operation timed out in /srv/laravel/x.php:1',
+]);

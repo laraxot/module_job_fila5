@@ -1,4 +1,5 @@
 ---
+created: 2026-12-23
 updated: 2026-12-23
 title: "Job: gli stati della coda sono un enum"
 type: story

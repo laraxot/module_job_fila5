@@ -10,57 +10,35 @@ updated: 2026-12-23
 
 Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vanno confrontate con le decisioni e i contratti correnti.
 
-- [Code Quality Improvement Report: Job](#code-quality-improvement-report-60ee276c3c) · `code-quality-improvement-report.md`
-- [code quality report](#code-quality-report-8a6fa1e0a7) · `code-quality-report.md`
-- [Code redundancy audit: Job](#code-redundancy-audit-a490640bbe) · `code-redundancy-audit.md`
-- [copilot redundancy audit](#copilot-redundancy-audit-62abfb03e3) · `copilot-redundancy-audit.md`
-- [coverage](#coverage-24dc28a0db) · `coverage.md`
-- [model factory seeder audit](#model-factory-seeder-audit-4aea3aa282) · `model-factory-seeder-audit.md`
-- [no phpstan probe policy](#no-phpstan-probe-policy-27ab24eef6) · `no-phpstan-probe-policy.md`
-- [phpstan](#phpstan-5f25bad4ca) · `phpstan.md`
-- [ponytail audit over engineering](#ponytail-audit-over-engineering-3b0962b141) · `ponytail-audit-over-engineering.md`
-- [Audit di qualita: modulo Job](#quality-audit-4f847766f7) · `quality-audit.md`
-- [Quality Report: Job](#quality-report-3893cbc165) · `quality-report.md`
+- [Code Quality Improvement Report: Job](../../../../Cms/docs/wiki/reference/raccolta-verifiche-parte-a.md#code-quality-improvement-report-60ee276c3c) · `code-quality-improvement-report.md`
+- [code quality report](../../../../Cms/docs/wiki/reference/raccolta-verifiche-parte-a.md#code-quality-report-8a6fa1e0a7) · `code-quality-report.md`
+- [Code redundancy audit: Job](../../../../Activity/docs/wiki/reference/raccolta-verifiche-parte-b.md#code-redundancy-audit-a490640bbe) · `code-redundancy-audit.md`
+- [copilot redundancy audit](../../../../Cms/docs/wiki/reference/raccolta-verifiche-parte-a.md#copilot-redundancy-audit-62abfb03e3) · `copilot-redundancy-audit.md`
+- [coverage](../../../../Cms/docs/wiki/reference/raccolta-verifiche-parte-a.md#coverage-24dc28a0db) · `coverage.md`
+- [model factory seeder audit](../../../../Cms/docs/wiki/reference/raccolta-verifiche-parte-a.md#model-factory-seeder-audit-4aea3aa282) · `model-factory-seeder-audit.md`
+- [no phpstan probe policy](../../../../Geo/docs/wiki/reference/raccolta-verifiche-parte-b.md#no-phpstan-probe-policy-27ab24eef6) · `no-phpstan-probe-policy.md`
+- [phpstan](../../../../Cms/docs/wiki/reference/raccolta-verifiche-parte-a.md#phpstan-5f25bad4ca) · `phpstan.md`
+- [ponytail audit over engineering](../../../../Cms/docs/wiki/reference/raccolta-verifiche-parte-a.md#ponytail-audit-over-engineering-3b0962b141) · `ponytail-audit-over-engineering.md`
+- [Audit di qualita: modulo Job](../../../../Activity/docs/wiki/reference/raccolta-verifiche-parte-b.md#quality-audit-4f847766f7) · `quality-audit.md`
+- [Quality Report: Job](../../../../Activity/docs/wiki/reference/raccolta-verifiche-parte-b.md#quality-report-3893cbc165) · `quality-report.md`
 - [Quality Report: Job](#quality-report-e625377a2f) · `quality_report.md`
 - [Job redundancy audit 2026-05-21](#redundancy-audit-job-e2df09a752) · `redundancy-audit-job.md`
-- [Job redundancy audit 2026-05-21](#redundancy-audit-f3b78cc8fc) · `redundancy-audit.md`
-- [rules testing no migrate fresh](#rules-testing-no-migrate-fresh-3afe183566) · `rules-testing-no-migrate-fresh.md`
+- [Job redundancy audit 2026-05-21](../../../../Activity/docs/wiki/reference/raccolta-verifiche-parte-b.md#redundancy-audit-f3b78cc8fc) · `redundancy-audit.md`
+- [rules testing no migrate fresh](../../../../Activity/docs/wiki/reference/raccolta-verifiche-parte-b.md#rules-testing-no-migrate-fresh-3afe183566) · `rules-testing-no-migrate-fresh.md`
 - [schedule test conversion](#schedule-test-conversion-ce1e5b695d) · `schedule-test-conversion.md`
 - [schedule test wrong schema](#schedule-test-wrong-schema-56e6a0e307) · `schedule-test-wrong-schema.md`
 - [testing philosophy refactor](#testing-philosophy-refactor-47ea8f3b84) · `testing-philosophy-refactor.md`
-- [testing](#testing-c7f6993de0) · `testing.md`
+- [testing](../../../../Activity/docs/wiki/reference/raccolta-verifiche-parte-b.md#testing-c7f6993de0) · `testing.md`
 - [⚙️ Job Module - Code Quality Analysis Report](#code-quality-analysis-1a3cf30eb6) · `wiki/analysis/archive/code-quality-analysis-.md`
 - [⚙️ Job Module - Code Quality Analysis Report](#code-quality-analysis-d2206dd610) · `wiki/analysis/archive/code-quality-analysis.md`
 - [code quality analysis](#code-quality-analysis-ae6b4a2551) · `wiki/analysis/legacy/code-quality-analysis.md`
-- [ponytail audit](#ponytail-audit-d481ec70c6) · `wiki/concepts/ponytail-audit.md`
+- [ponytail audit](../../../../Activity/docs/wiki/reference/raccolta-verifiche-parte-b.md#ponytail-audit-d481ec70c6) · `wiki/concepts/ponytail-audit.md`
 
 <a id="code-quality-improvement-report-60ee276c3c"></a>
 
 ## Code Quality Improvement Report: Job
 
 Fonte `code-quality-improvement-report.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Code Quality Improvement Report: Job"
-type: report
-tags: [code-quality, phpstan, pest, maintainability]
-module: "Job"
-created: 2026-07-17
-updated: 2026-07-17
-qmd: "code quality baseline PHPStan Pest strict types Laraxot Job"
-story: STORY-001
-issues:
-  - "https://github.com/laraxot/base_techplanner_fila5/issues/46"
-discussions:
-  - "https://github.com/laraxot/base_techplanner_fila5/discussions/47"
-related:
-  - "../../../../docs/stories/STORY-001-code-quality-moduli-temi.md"
-status: draft
-~~~
-
-</details>
 
 # Code Quality Improvement Report: Job
 
@@ -145,22 +123,6 @@ Limite deliberato: niente coverage, mutation score o metriche di complessità fi
 ## code quality report
 
 Fonte `code-quality-report.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "code quality report"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "code quality report"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Code quality: modulo Job
 
@@ -316,24 +278,6 @@ Ogni `resolveX()` estratto scende sotto soglia 10 e diventa testabile in isolame
 
 Fonte `code-redundancy-audit.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "code redundancy audit"
-issues: []
-discussions: []
-title: "Code redundancy audit: Job"
-type: source
-status: draft
-tags: [code-audit, redundancy, dry, second-brain, module]
-created: "2026-05-26"
-updated: "2026-05-26"
-owner: "Job"
-issue: "https://github.com/provtv/base_ptv_fila5_mono/issues/150"
-~~~
-
-</details>
-
 # Code redundancy audit: Job
 
 ## Scopo
@@ -422,22 +366,6 @@ Aprire issue mirata per i primi 3 file grandi o per il duplicato cross-owner piu
 
 Fonte `copilot-redundancy-audit.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "copilot redundancy audit"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "copilot redundancy audit"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 Copilot Redundancy Audit: 2026-05-25
 
 Sintesi
@@ -455,22 +383,6 @@ Autore: Copilot CLI
 ## coverage
 
 Fonte `coverage.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "coverage"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "coverage"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Code Coverage: Job
 
@@ -560,26 +472,7 @@ status: draft
 
 ## model factory seeder audit
 
-Fonte `model-factory-seeder-audit.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "model factory seeder audit"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "model factory seeder audit"
-issues: []
-discussions: []
-module: theme
-topic: model-factory-seeder-audit
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `model-factory-seeder-audit.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -589,23 +482,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 ## no phpstan probe policy
 
 Fonte `no-phpstan-probe-policy.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "no phpstan probe policy"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "no phpstan probe policy"
-issues: []
-discussions: []
-description: Divieto di creare cartelle o file probe per PHPStan in questo modulo.
-status: draft
-~~~
-
-</details>
 
 # No PHPStan probe files in Job
 
@@ -634,22 +510,6 @@ Vedi anche:
 ## phpstan
 
 Fonte `phpstan.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "phpstan"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "phpstan"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # PHPStan Level 10 Roadmap - Job Module
 
@@ -685,28 +545,12 @@ status: draft
 
 Fonte `ponytail-audit-over-engineering.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "ponytail audit over engineering"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "ponytail audit over engineering"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 # Ponytail audit: Job (over-engineering)
 
 **Ultimo run:** 2026-06-30 (re-run #2)
 **Modulo:** code, schedule, import/export job.
-**Hub:** [../../../../docs/audit/ponytail-audit.md](../../../../../../docs/audit/ponytail-audit.md)
-**Remediation:** [../../../../docs/project/ponytail-audit-remediation.md](../../../../../../docs/project/ponytail-audit-remediation.md)
+**Hub:** [../../../../docs/audit/ponytail-audit.md](../../../../../../docs/qualita/audit/ponytail-audit.md)
+**Remediation:** [../../../../docs/project/ponytail-audit-remediation.md](../../../../../../docs/progetto/project/ponytail-audit-remediation.md)
 **GitHub monorepo:** [Issue #221](https://github.com/laraxot/base_predict_fila5/issues/221) · [Discussion #222](https://github.com/laraxot/base_predict_fila5/discussions/222) · [Discussion #228](https://github.com/laraxot/base_predict_fila5/discussions/228)
 
 ## Findings
@@ -728,7 +572,7 @@ Vedi [wiki/concepts/model-policy-laravel-contract.md](../concepts/model-policy-l
 - [00-INDEX.md](./00-INDEX.md)
 - [Xot audit](../../Xot/docs/ponytail-audit-over-engineering.md)
 - [model-policy-laravel-contract.md](../concepts/model-policy-laravel-contract.md)
-- [policy-restoration-incident.md](../concepts/policy-restoration-incident.md)
+- [policy-restoration-incident.md](../concepts/model-policy-laravel-contract.md#policy-restoration-incident)
 
 
 <a id="quality-audit-4f847766f7"></a>
@@ -736,23 +580,6 @@ Vedi [wiki/concepts/model-policy-laravel-contract.md](../concepts/model-policy-l
 ## Audit di qualita: modulo Job
 
 Fonte `quality-audit.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-tags: [documentation]
-created: 2026-09-26
-issues: []
-discussions: []
-title: "Audit di qualita: modulo Job"
-type: report
-module: Job
-updated: 2026-09-01
-qmd: "audit qualita job phpstan phpmd phpinsights pest coverage soppressioni collisioni case"
-status: draft
-~~~
-
-</details>
 
 # Audit di qualita: modulo Job
 
@@ -858,23 +685,6 @@ Audit complessivo e confronto fra tutte le unita: [`docs/quality-audit.md`](../.
 
 Fonte `quality-report.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-issues: []
-discussions: []
-title: "Quality Report: Job"
-type: report
-tags: [quality, phpstan, pest, coverage]
-module: Job
-created: 2026-08-24
-updated: 2026-08-24
-qmd: "Job quality report phpstan pest coverage test ratio"
-status: draft
-~~~
-
-</details>
-
 # Quality Report: Job
 
 Aggiornato: 2026-08-24. Rigenera con: `bashscripts/tools/quality-report.sh Job`
@@ -906,7 +716,7 @@ XDEBUG_MODE=coverage php -d memory_limit=2G ./vendor/bin/pest Modules/Job/tests 
 
 ## Quality Report: Job
 
-Fonte `quality_report.md`
+Fonte `quality_report.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -926,38 +736,14 @@ superseded_by: quality-report.md
 
 </details>
 
-# Quality Report: Job
-
-Aggiornato: 2026-08-24. Rigenera con: `bashscripts/tools/quality-report.sh Job`
-
-| Metrica | Valore |
-|---|---|
-| File PHP (app/) | 160 |
-| LOC app/ | 8518 |
-| File test | 45 |
-| LOC test | 5023 |
-| Test/App LOC ratio | 59.0% |
-| PHPStan (level max) |  |
-
-## Come misurare la coverage Pest
-
-```bash
-cd laravel
-XDEBUG_MODE=coverage php -d memory_limit=2G ./vendor/bin/pest Modules/Job/tests \
-  --coverage-text --colors=never
-```
-
-## Note
-
-- PHPStan gira a level max su tutto `Modules/`: il valore sopra è quello del singolo modulo.
-- Il coverage completo per tutti i moduli è costoso (~2 min/modulo con Xdebug): da eseguire selettivamente o via CI.
+Testo uguale o quasi a [Quality Report: Job](#quality-report-3893cbc165). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="redundancy-audit-job-e2df09a752"></a>
 
 ## Job redundancy audit 2026-05-21
 
-Fonte `redundancy-audit-job.md`
+Fonte `redundancy-audit-job.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -979,28 +765,7 @@ superseded_by: redundancy-audit.md
 
 </details>
 
-# Job redundancy audit 2026-05-21
-
-Static metrics: 956 files scanned, 6 case-only groups, 49 duplicate hash groups, 0 duplicate FQCN.
-
-Findings:
-- `Config/` and `config/` contain case-only duplicate config files.
-- Docs include duplicate active/archive pages for Filament migration, schedules, optimization, PHPStan fixes, and integration notes.
-- `artisan.md` exists at module root and under `docs/`.
-- `.github` files have case-only duplicates.
-
-Risk:
-- Config case duplication can confuse package publishing and service provider loading.
-- Documentation duplication makes operational job/schedule instructions unreliable.
-
-Suggested cleanup order:
-1. Confirm provider loads lowercase `config/`, then remove uppercase mirror in a dedicated issue.
-2. Pick active schedule/optimization docs and collapse archive duplicates.
-3. Keep root docs only if they are bootstrap pointers; otherwise move into `docs/`.
-
-Evidence commands:
-- Per-owner static scan for case-only paths, byte-identical files, and duplicate FQCN.
-- GitHub tracker: issue #89.
+Testo uguale o quasi a [Job redundancy audit 2026-05-21](#redundancy-audit-f3b78cc8fc). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="redundancy-audit-f3b78cc8fc"></a>
@@ -1008,25 +773,6 @@ Evidence commands:
 ## Job redundancy audit 2026-05-21
 
 Fonte `redundancy-audit.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-updated: 2026-09-26
-qmd: "redundancy audit"
-issues: []
-discussions: []
-title: "Job redundancy audit 2026-05-21"
-type: audit
-module: Job
-tags: [redundancy, duplicate-code, docs]
-created: 2026-05-21
-related:
-  - https://github.com/laraxot/base_fixcity_fila5/issues/89
-status: draft
-~~~
-
-</details>
 
 # Job redundancy audit 2026-05-21
 
@@ -1056,26 +802,7 @@ Evidence commands:
 
 ## rules testing no migrate fresh
 
-Fonte `rules-testing-no-migrate-fresh.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "rules testing no migrate fresh"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "rules testing no migrate fresh"
-issues: []
-discussions: []
-module: theme
-topic: rules-testing-no-migrate-fresh
-canonical: ../../../Themes/docs/shared-components/rules-testing-no-migrate-fresh.md
-status: stub
-~~~
-
-</details>
+Fonte `rules-testing-no-migrate-fresh.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/rules-testing-no-migrate-fresh.md
 
@@ -1085,22 +812,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/rules-testin
 ## schedule test conversion
 
 Fonte `schedule-test-conversion.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "schedule test conversion"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "schedule test conversion"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # ScheduleBusinessLogicTest Conversion - PHPUnit to Pest
 
@@ -1188,22 +899,6 @@ Total: 12 tests, 10 converted from PHPUnit to Pest
 ## schedule test wrong schema
 
 Fonte `schedule-test-wrong-schema.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "schedule test wrong schema"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "schedule test wrong schema"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # ScheduleBusinessLogicTest - Wrong Database Schema
 
@@ -1320,22 +1015,6 @@ File `tests/Feature/ScheduleBusinessLogicTest.php` will be DELETED because:
 ## testing philosophy refactor
 
 Fonte `testing-philosophy-refactor.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "testing philosophy refactor"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "testing philosophy refactor"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Job Module Testing Refactor - The Journey to Zen
 
@@ -1599,22 +1278,6 @@ This is the way.
 ## testing
 
 Fonte `testing.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "testing"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "testing"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Testing Documentation
 
@@ -2027,23 +1690,6 @@ Remember: Good tests are the foundation of reliable software development.
 
 Fonte `wiki/analysis/archive/code-quality-analysis-.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "⚙️ Job Module - Code Quality Analysis Report"
-module: "Job"
-type: concept
-tags: [code, quality, analysis]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "code quality analysis "
-related:
-  - "./phpstan-fixes-archive-2.md"
-status: draft
-~~~
-
-</details>
-
 # ⚙️ Job Module - Code Quality Analysis Report
 
 **Date**: 2025-11-11
@@ -2137,114 +1783,14 @@ The current analysis is incomplete and only shows partial results from PHPMD bef
 
 Fonte `wiki/analysis/archive/code-quality-analysis.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "⚙️ Job Module - Code Quality Analysis Report"
-module: "Job"
-type: concept
-tags: [code, quality, analysis]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "code quality analysis"
-related:
-  - "./phpstan-fixes-archive-2.md"
-status: draft
-~~~
-
-</details>
-
-# ⚙️ Job Module - Code Quality Analysis Report
-
-**Date**: 2025-11-11
-**Tools Used**: PHPStan Level 10, PHPMD
-**Status**: **CRITICAL** - Syntax errors preventing analysis
-
-## Executive Summary
-
-The Job module has **severe syntax errors** in policy files that prevent both PHPStan and PHPMD from running. These errors must be fixed immediately before any meaningful code quality analysis can be performed.
-
-## Critical Issues Found
-
-### 1. **Syntax Errors Blocking Analysis**
-- **PHPStan**: 14 syntax errors in `FrequencyPolicy.php`
-- **PHPMD**: Syntax error in `TaskCommentPolicy.php`
-- Both tools unable to complete analysis due to parsing failures
-
-### 2. **Known Issues from Partial PHPMD Analysis**
-- **Static Access Violations**: Artisan facade, Webmozart assertions
-- **Naming Convention Issues**: Non-camelCase variables, short variable names
-- **Design Pattern Issues**: Boolean flags, if statement assignments
-
-## Root Cause Analysis
-
-### 1. **Policy File Corruption**
-- Multiple `public` keywords in unexpected positions
-- Malformed method declarations
-- Possible git merge conflicts or file corruption
-
-### 2. **Common Patterns in Partial Analysis**
-```php
-// ❌ Problematic patterns found
-Static access to \Illuminate\Support\Facades\Artisan
-Boolean flag arguments indicating SRP violations
-If statement assignments (variable assignment in condition)
-```
-
-## Immediate Actions Required
-
-### Critical Priority (Blocking)
-1. **Fix Syntax Errors** in policy files:
-   - `FrequencyPolicy.php`
-   - `TaskCommentPolicy.php`
-2. **Verify File Integrity** - Check for merge conflicts
-3. **Run Basic Syntax Check** on all policy files
-
-### High Priority (After Syntax Fixes)
-1. **Address Static Access Violations**
-2. **Fix Naming Convention Issues**
-3. **Refactor Boolean Flags**
-4. **Clean Up If Statement Assignments**
-
-## Technical Debt Assessment
-
-| Category | Severity | Effort Required | Priority |
-|----------|----------|-----------------|----------|
-| Syntax Errors | **CRITICAL** | Low | **Immediate** |
-| Static Access | High | Medium | High |
-| Naming Standards | Medium | Low | Medium |
-| Design Patterns | Medium | Medium | Medium |
-
-## Success Metrics
-
-- **PHPStan**: Eliminate all syntax errors
-- **PHPMD**: Complete analysis without parsing failures
-- **Code Quality**: Address all identified violations
-- **Maintainability**: Enable proper code analysis
-
-## Next Steps
-
-1. **Fix Critical Syntax Errors First** - Make policy files parseable
-2. **Re-run Analysis Tools** - Get complete code quality assessment
-3. **Address Identified Issues** - Based on complete analysis
-4. **Update Documentation** - Document the fixes and improvements
-
-## Warning
-
-**⚠️ This module cannot be properly analyzed until syntax errors are fixed.**
-The current analysis is incomplete and only shows partial results from PHPMD before it encountered parsing errors.
-
----
-
-**Report Generated**: 2025-11-11
-**Target Completion**: 2025-11-15
+Testo uguale o quasi a [⚙️ Job Module - Code Quality Analysis Report](#code-quality-analysis-1a3cf30eb6). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="code-quality-analysis-ae6b4a2551"></a>
 
 ## code quality analysis
 
-Fonte `wiki/analysis/legacy/code-quality-analysis.md`
+Fonte `wiki/analysis/legacy/code-quality-analysis.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -2263,89 +1809,7 @@ superseded_by: ../../../analysis/legacy/code-quality-analysis.md
 
 </details>
 
-# ⚙️ Job Module - Code Quality Analysis Report
-
-**Date**: 2025-11-11
-**Tools Used**: PHPStan Level 10, PHPMD
-**Status**: **CRITICAL** - Syntax errors preventing analysis
-
-## Executive Summary
-
-The Job module has **severe syntax errors** in policy files that prevent both PHPStan and PHPMD from running. These errors must be fixed immediately before any meaningful code quality analysis can be performed.
-
-## Critical Issues Found
-
-### 1. **Syntax Errors Blocking Analysis**
-- **PHPStan**: 14 syntax errors in `FrequencyPolicy.php`
-- **PHPMD**: Syntax error in `TaskCommentPolicy.php`
-- Both tools unable to complete analysis due to parsing failures
-
-### 2. **Known Issues from Partial PHPMD Analysis**
-- **Static Access Violations**: Artisan facade, Webmozart assertions
-- **Naming Convention Issues**: Non-camelCase variables, short variable names
-- **Design Pattern Issues**: Boolean flags, if statement assignments
-
-## Root Cause Analysis
-
-### 1. **Policy File Corruption**
-- Multiple `public` keywords in unexpected positions
-- Malformed method declarations
-- Possible git merge conflicts or file corruption
-
-### 2. **Common Patterns in Partial Analysis**
-```php
-// ❌ Problematic patterns found
-Static access to \Illuminate\Support\Facades\Artisan
-Boolean flag arguments indicating SRP violations
-If statement assignments (variable assignment in condition)
-```
-
-## Immediate Actions Required
-
-### Critical Priority (Blocking)
-1. **Fix Syntax Errors** in policy files:
-   - `FrequencyPolicy.php`
-   - `TaskCommentPolicy.php`
-2. **Verify File Integrity** - Check for merge conflicts
-3. **Run Basic Syntax Check** on all policy files
-
-### High Priority (After Syntax Fixes)
-1. **Address Static Access Violations**
-2. **Fix Naming Convention Issues**
-3. **Refactor Boolean Flags**
-4. **Clean Up If Statement Assignments**
-
-## Technical Debt Assessment
-
-| Category | Severity | Effort Required | Priority |
-|----------|----------|-----------------|----------|
-| Syntax Errors | **CRITICAL** | Low | **Immediate** |
-| Static Access | High | Medium | High |
-| Naming Standards | Medium | Low | Medium |
-| Design Patterns | Medium | Medium | Medium |
-
-## Success Metrics
-
-- **PHPStan**: Eliminate all syntax errors
-- **PHPMD**: Complete analysis without parsing failures
-- **Code Quality**: Address all identified violations
-- **Maintainability**: Enable proper code analysis
-
-## Next Steps
-
-1. **Fix Critical Syntax Errors First** - Make policy files parseable
-2. **Re-run Analysis Tools** - Get complete code quality assessment
-3. **Address Identified Issues** - Based on complete analysis
-4. **Update Documentation** - Document the fixes and improvements
-
-## Warning
-
-**⚠️ This module cannot be properly analyzed until syntax errors are fixed.**
-The current analysis is incomplete and only shows partial results from PHPMD before it encountered parsing errors.
-
----
-**Report Generated**: 2025-11-11
-**Target Completion**: 2025-11-15
+Testo uguale o quasi a [⚙️ Job Module - Code Quality Analysis Report](#code-quality-analysis-1a3cf30eb6). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-verifiche.md`.
 
 
 <a id="ponytail-audit-d481ec70c6"></a>
@@ -2354,28 +1818,12 @@ The current analysis is incomplete and only shows partial results from PHPMD bef
 
 Fonte `wiki/concepts/ponytail-audit.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "ponytail audit"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "ponytail audit"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 # Ponytail audit: Job
 
 **Delta modulo only here.** Ranked list, gate e remediation globale negli hub progetto.
 
-- [Hub audit](../../../../../../docs/audit/ponytail-audit.md)
-- [Remediation](../../../../../../docs/project/ponytail-audit-remediation.md)
+- [Hub audit](../../../../../../docs/qualita/audit/ponytail-audit.md)
+- [Remediation](../../../../../../docs/progetto/project/ponytail-audit-remediation.md)
 - [Findings Job](raccolta-verifiche.md#ponytail-audit-over-engineering-3b0962b141)
 
 Aggiornare solo finding e stato specifici di questo modulo.

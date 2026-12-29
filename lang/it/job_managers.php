@@ -6,7 +6,7 @@ return [
     'table' => [
         'description' => 'Registro delle esecuzioni dei job: che job, su che coda, quando è partito, quanto è durato e com\'è finito.',
         'empty_heading' => 'Registro vuoto',
-        'empty_description' => 'Nessun codice dell\'applicazione scrive oggi in questo registro, quindi resta vuoto. Cosa c\'è in coda lo mostra «Jobs», cosa è fallito «Jobs Falliti».',
+        'empty_description' => 'Nessun codice dell\'applicazione scrive oggi in questo registro, quindi resta vuoto. Cosa c\'è in coda lo mostra «Job in coda», cosa è fallito «Job falliti».',
     ],
     'states' => [
         'running' => 'Non finito',

@@ -4,14 +4,14 @@ declare(strict_types=1);
 
 return [
     'navigation' => [
-        'name' => 'Monitor Jobs',
-        'plural' => 'Monitor Jobs',
+        'name' => 'Monitor Job',
+        'plural' => 'Monitor Job',
         'group' => [
-            'name' => 'Sistema',
-            'description' => 'Gestione e monitoraggio dei jobs di sistema',
+            'name' => 'Coda',
+            'description' => 'Gestione e monitoraggio dei job di sistema',
         ],
-        'label' => 'Monitor Jobs',
-        'sort' => 72,
+        'label' => 'Monitoraggio della coda',
+        'sort' => 60,
         'icon' => 'job-monitor-animated',
     ],
     'fields' => [
@@ -108,7 +108,7 @@ return [
         'job_resumed' => 'Monitoraggio del job ripreso',
         'job_stopped' => 'Monitoraggio del job fermato',
     ],
-    'title' => 'Monitoraggio job',
+    'title' => 'Monitoraggio della coda',
     'label' => 'Job Monitor',
     'plural_label' => 'Job Monitor (Plurale)',
 ];

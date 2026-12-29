@@ -72,5 +72,5 @@ trasformare la pagina in una shell remota?
 
 - `cd laravel && vendor/bin/pest Modules/Job/tests/Unit/Filament/JobStatusAuthorizationTest.php`: fallisce se un non super-admin esegue un comando, se un comando distruttivo (`migrate:fresh --force`, `queue:flush --force`, `QUEUE:CLEAR`, ` queue:clear`) raggiunge `Kernel::call`, o se l'allowlist contiene `migrate`, `db:wipe`, `tinker`.
 - `cd laravel && vendor/bin/pest Modules/Job/tests/Unit/Filament/JobStatusWidgetEnvWriteTest.php`: fallisce se `saveEnv()` scrive per un non super-admin, accetta un nome con a capo o `=`, o tocca righe diverse da `QUEUE_CONNECTION`.
-- `cd laravel && vendor/bin/pest Modules/Job/tests --group=JOB-ARTISAN-INV-1` e `--group=JOB-ARTISAN-INV-2`: contratto di [AssertAllowedArtisanCommandAction](../contracts/assert-allowed-artisan-command-action.md).
+- `cd laravel && vendor/bin/pest Modules/Job/tests --group=JOB-ARTISAN-INV-1` e `--group=JOB-ARTISAN-INV-2`: contratto di [AssertAllowedArtisanCommandAction](contracts/assert-allowed-artisan-command-action.md).
 - Fuori dalla conferma automatica resta il debito di `ScheduleStatusWidget` (Conseguenze): finché non è allineato, chi lo tocca lo controlla a mano.

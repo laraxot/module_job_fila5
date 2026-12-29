@@ -3,25 +3,25 @@
 return [
     'fields' => [
         'id' => [
-            'label' => 'id',
+            'label' => 'ID',
         ],
         'uuid' => [
-            'label' => 'uuid',
+            'label' => 'UUID',
         ],
         'connection' => [
-            'label' => 'connection',
+            'label' => 'Connection',
         ],
         'queue' => [
-            'label' => 'queue',
+            'label' => 'Queue',
         ],
         'failed_at' => [
-            'label' => 'failed_at',
+            'label' => 'Failed at',
         ],
         'exception' => [
-            'label' => 'exception',
+            'label' => 'Exception',
         ],
         'payload' => [
-            'label' => 'payload',
+            'label' => 'Payload',
         ],
     ],
 ];

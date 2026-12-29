@@ -10,57 +10,38 @@ updated: 2026-12-23
 
 Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vanno confrontate con le decisioni e i contratti correnti.
 
-- [best practices](#best-practices-85c42c903f) · `best-practices.md`
-- [Massimizzare il livello di confidenza](#confidence-guidelines-610b14ddfd) · `confidence-guidelines.md`
-- [confidence guidelines](#confidence-guidelines-84640a1bd6) · `confidence_guidelines.md`
-- [Decision Log: Job](#decision-log-bb8b5a454e) · `decision-log.md`
-- [guida migrazione step by step](#guida-migrazione-step-by-step-43b16640f8) · `guida-migrazione-step-by-step.md`
+- [best practices](../../../../Activity/docs/wiki/reference/raccolta-conoscenza-parte-a.md#best-practices-85c42c903f) · `best-practices.md`
+- [Massimizzare il livello di confidenza](../../../../Activity/docs/wiki/reference/raccolta-conoscenza-parte-a.md#confidence-guidelines-610b14ddfd) · `confidence-guidelines.md`
+- [confidence guidelines](../../../../Activity/docs/wiki/reference/raccolta-conoscenza-parte-a.md#confidence-guidelines-84640a1bd6) · `confidence_guidelines.md`
+- [Decision Log: Job](../../../../Activity/docs/wiki/reference/raccolta-conoscenza-parte-a.md#decision-log-bb8b5a454e) · `decision-log.md`
+- [guida migrazione step by step](../../../../Activity/docs/wiki/reference/raccolta-conoscenza-parte-a.md#guida-migrazione-step-by-step-43b16640f8) · `guida-migrazione-step-by-step.md`
 - [Job Module Philosophy](#job-module-philosophy-d9a6523bf9) · `job-module-philosophy.md`
-- [index](#index-f8a87b09f0) · `llm-wiki/index.md`
-- [log](#log-83653df804) · `llm-wiki/log.md`
-- [philosophy](#philosophy-7b0270b522) · `philosophy.md`
+- [index](../../../../Activity/docs/wiki/reference/raccolta-conoscenza-parte-a.md#index-f8a87b09f0) · `llm-wiki/index.md`
+- [log](../../../../Activity/docs/wiki/reference/raccolta-conoscenza-parte-a.md#log-83653df804) · `llm-wiki/log.md`
+- [philosophy](../../../../Activity/docs/wiki/reference/raccolta-conoscenza-parte-a.md#philosophy-7b0270b522) · `philosophy.md`
 - [Schedule 1](#schedule-96040c2bc3) · `wiki/_integration/archive/schedule.md`
 - [Storage Server](#storage-server-539f93b89e) · `wiki/_integration/archive/storage-server.md`
 - [Storage Server](#storage-server-17264ac93e) · `wiki/_integration/archive/storage_server.md`
-- [concept](#concept-edb7cbf03a) · `wiki/_templates/concept.md`
-- [entity](#entity-922e32c903) · `wiki/_templates/entity.md`
-- [source](#source-5f481e8442) · `wiki/_templates/source.md`
-- [ai methodologies](#ai-methodologies-12cad6adbb) · `wiki/ai-methodologies.md`
+- [concept](../../../../Activity/docs/wiki/reference/raccolta-conoscenza-parte-a.md#concept-edb7cbf03a) · `wiki/_templates/concept.md`
+- [entity](../../../../Activity/docs/wiki/reference/raccolta-conoscenza-parte-a.md#entity-922e32c903) · `wiki/_templates/entity.md`
+- [source](../../../../Activity/docs/wiki/reference/raccolta-conoscenza-parte-a.md#source-5f481e8442) · `wiki/_templates/source.md`
+- [ai methodologies](../../../../Activity/docs/wiki/reference/raccolta-conoscenza-parte-a.md#ai-methodologies-12cad6adbb) · `wiki/ai-methodologies.md`
 - [Artisan](#artisan-10a6a4f35d) · `wiki/artisan.md`
 - [Asset binari](#binary-assets-5d5abc8340) · `wiki/binary-assets.md`
 - [boost skill fix summary](#boost-skill-fix-summary-5b92659efe) · `wiki/boost_skill_fix_summary.md`
 - [Case-Insensitive File Conflicts](#case-conflicts-d2a49b2b7f) · `wiki/case-conflicts.md`
 - [Job Module - commands Index](#index-a9e785de64) · `wiki/commands/index.md`
 - [api integration](#api-integration-f2162809f5) · `wiki/integrations/api-integration.md`
-- [Job Module - memories Index](#index-ea9abe25cb) · `wiki/memories/index.md`
-- [job: product](#index-2e6579d7e6) · `wiki/product/_da-riconciliare/index.md`
-- [Job Module - rules Index](#index-fb08723a83) · `wiki/rules/index.md`
+- [Job Module - memories Index](../../../../Lang/docs/wiki/reference/raccolta-conoscenza-parte-b-sezione-2.md#index-ea9abe25cb) · `wiki/memories/index.md`
+- [job: product](../../../../Lang/docs/wiki/reference/raccolta-conoscenza-parte-b-sezione-2.md#index-2e6579d7e6) · `wiki/product/_da-riconciliare/index.md`
+- [Job Module - rules Index](../../../../Lang/docs/wiki/reference/raccolta-conoscenza-parte-b-sezione-2.md#index-fb08723a83) · `wiki/rules/index.md`
 - [Job Module - skills Index](#index-2816e1273d) · `wiki/skills/index.md`
 
 <a id="best-practices-85c42c903f"></a>
 
 ## best practices
 
-Fonte `best-practices.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "best practices"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "best practices"
-issues: []
-discussions: []
-module: theme
-topic: best-practices
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `best-practices.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -70,25 +51,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 ## Massimizzare il livello di confidenza
 
 Fonte `confidence-guidelines.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-issues: []
-discussions: []
-title: "Massimizzare il livello di confidenza"
-module: "Job"
-type: how-to
-tags: [confidence, guidelines]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "confidence guidelines"
-related:
-  - "./phpstan-fixes-archive-2.md"
-status: draft
-~~~
-
-</details>
 
 # Massimizzare il livello di confidenza
 
@@ -105,7 +67,7 @@ status: draft
 
 ## confidence guidelines
 
-Fonte `confidence_guidelines.md`
+Fonte `confidence_guidelines.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -124,15 +86,7 @@ superseded_by: confidence-guidelines.md
 
 </details>
 
-# Massimizzare il livello di confidenza
-
-1. **Test automatizzati**: copertura >90%, includi test unitari, integrazione, e fine‑to‑end.
-2. **CI/CD**: esegui tutti i test su ogni commit, blocca merge se falliscono.
-3. **Analisi statica**: PHPStan, Psalm e Laravel Pint al livello massimo.
-4. **Revisione del codice**: code‑review obbligatoria con checklist di qualità.
-5. **Monitoraggio in produzione**: New Relic / Sentry per errori e performance.
-6. **Documentazione**: mantieni aggiornati doc e changelog.
-7. **Rollback rapido**: feature flags e versioni per tornare indietro.
+Testo uguale o quasi a [Massimizzare il livello di confidenza](#confidence-guidelines-610b14ddfd). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-conoscenza.md`.
 
 
 <a id="decision-log-bb8b5a454e"></a>
@@ -140,19 +94,6 @@ superseded_by: confidence-guidelines.md
 ## Decision Log: Job
 
 Fonte `decision-log.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Decision Log: Job"
-type: note
-status: draft
-updated: 2026-10-08
-tags: [docs, job]
-qmd: "decision log   job job"
-~~~
-
-</details>
 
 # Decision Log: Job
 
@@ -180,26 +121,7 @@ or delete past entries: supersede them with a new entry that references the old 
 
 ## guida migrazione step by step
 
-Fonte `guida-migrazione-step-by-step.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "guida migrazione step by step"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "guida migrazione step by step"
-issues: []
-discussions: []
-module: theme
-topic: guida-migrazione-step-by-step
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `guida-migrazione-step-by-step.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -1307,22 +1229,6 @@ Do not use it for: real-time messaging (use WebSocket), event streaming (use Kaf
 
 Fonte `llm-wiki/index.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "index"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "index"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 # Job Module Wiki Index
 
 > **Module**: Job
@@ -1383,21 +1289,6 @@ See project wiki for cross-module integration.
 
 Fonte `llm-wiki/log.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "log"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "log"
-issues: []
-discussions: []
-~~~
-
-</details>
-
 # Job Activity Log
 
 > **Module**: Job
@@ -1435,22 +1326,6 @@ _Log entries appended chronologically below_
 ## philosophy
 
 Fonte `philosophy.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "philosophy"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "philosophy"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Job Module: Philosophy, Purpose, and Design Principles
 
@@ -1517,50 +1392,12 @@ By leveraging these MCPs, the `Job` module can ensure its critical role in orche
 
 Fonte `wiki/_integration/archive/schedule.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Schedule 1"
-module: "Job"
-type: concept
-tags: [schedule, 1]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "schedule 1"
-related:
-  - "./phpstan-fixes-archive-2.md"
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="storage-server-539f93b89e"></a>
 
 ## Storage Server
 
 Fonte `wiki/_integration/archive/storage-server.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Storage Server"
-module: "Job"
-type: concept
-tags: [storage, server]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "storage server"
-related:
-  - "./phpstan-fixes-archive-2.md"
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="storage-server-17264ac93e"></a>
@@ -1808,7 +1645,7 @@ created: 2026-07-14
 updated: 2026-07-14
 qmd: "case conflicts"
 related:
-  - "./phpstan-fixes-archive-2.md"
+  - "./phpstan-fixes-archive-gennaio.md"
 status: superseded
 superseded_by: ../case-conflicts.md
 ~~~
@@ -1830,19 +1667,6 @@ Uniformare i nomi (preferibilmente tutto maiuscolo come nello standard GitHub) e
 ## Job Module - commands Index
 
 Fonte `wiki/commands/index.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Job Module - commands Index"
-type: index
-status: draft
-updated: 2026-10-15
-tags: [docs, job, wiki]
-qmd: "job module - commands index job"
-~~~
-
-</details>
 
 # Job Module - commands Index
 
@@ -1894,19 +1718,6 @@ Canonico: `laravel/Modules/Job/docs/api-integration.md`. Qui non ci sono istruzi
 
 Fonte `wiki/memories/index.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Job Module - memories Index"
-type: index
-status: draft
-updated: 2026-10-15
-tags: [docs, job, wiki]
-qmd: "job module - memories index job"
-~~~
-
-</details>
-
 # Job Module - memories Index
 
 ## Purpose
@@ -1932,21 +1743,6 @@ qmd search "Job memories" --limit 5
 
 Fonte `wiki/product/_da-riconciliare/index.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "job: product"
-module: job
-type: product
-tags: [product, modules, job]
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-qmd: "job   product job"
-~~~
-
-</details>
-
 # job: product
 
 Documentation for `job` module categorized as **product**.
@@ -1965,19 +1761,6 @@ Documentation for `job` module categorized as **product**.
 ## Job Module - rules Index
 
 Fonte `wiki/rules/index.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Job Module - rules Index"
-type: index
-status: draft
-updated: 2026-10-15
-tags: [docs, job, wiki]
-qmd: "job module - rules index job"
-~~~
-
-</details>
 
 # Job Module - rules Index
 
@@ -2005,19 +1788,6 @@ qmd search "Job rules" --limit 5
 ## Job Module - skills Index
 
 Fonte `wiki/skills/index.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Job Module - skills Index"
-type: index
-status: draft
-updated: 2026-10-14
-tags: [docs, job, wiki]
-qmd: "job module - skills index job"
-~~~
-
-</details>
 
 # Job Module - skills Index
 

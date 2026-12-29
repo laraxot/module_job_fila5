@@ -1,5 +1,5 @@
 @php
-    $th = 'padding:.5rem .75rem; font-weight:500; color:#6b7280; border-bottom:1px solid rgba(127,127,127,.25); text-align:left;';
+    $th = 'padding:.5rem .75rem; font-weight:500; border-bottom:1px solid rgba(127,127,127,.25); text-align:left;';
     $td = 'padding:.5rem .75rem; vertical-align:top; border-bottom:1px solid rgba(127,127,127,.12);';
 @endphp
 <x-filament-panels::page>
@@ -51,9 +51,9 @@
     <x-filament::section>
         <x-slot name="heading">{{ trans('job::scheduler.events.heading', ['count' => count($status->events)]) }}</x-slot>
         <x-slot name="description">{{ trans('job::scheduler.events.description') }}</x-slot>
-        <div style="overflow-x:auto;">
+        <div style="overflow-x:auto;" tabindex="0" role="region" aria-label="{{ trans('job::scheduler.events.heading', ['count' => count($status->events)]) }}">
             <table style="width:100%; border-collapse:collapse; font-size:.875rem;">
-                <thead>
+                <thead class="text-gray-600 dark:text-gray-300">
                     <tr>
                         <th style="{{ $th }}">{{ trans('job::scheduler.events.command') }}</th>
                         <th style="{{ $th }}">{{ trans('job::scheduler.events.expression') }}</th>

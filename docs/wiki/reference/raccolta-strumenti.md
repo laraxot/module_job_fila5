@@ -1,4 +1,5 @@
 ---
+created: 2026-12-23
 title: "Job · Strumenti"
 type: reference
 qmd: "Job Strumenti indice delle fonti consolidate"
@@ -28,26 +29,7 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 
 ## agent edit discipline
 
-Fonte `agent-edit-discipline.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "agent edit discipline"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "agent edit discipline"
-issues: []
-discussions: []
-module: theme
-topic: agent-edit-discipline
-canonical: ../../../Themes/docs/shared-components/agent-edit-discipline-Modules.md
-status: stub
-~~~
-
-</details>
+Fonte `agent-edit-discipline.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/agent-edit-discipline-Modules.md
 
@@ -56,26 +38,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/agent-edit-d
 
 ## configuration
 
-Fonte `configuration.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "configuration"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "configuration"
-issues: []
-discussions: []
-module: theme
-topic: configuration
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `configuration.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -85,25 +48,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 ## Handoff multi-org sync (STORY-003)
 
 Fonte `git-multi-org-sync-handoff.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "git multi org sync handoff"
-title: "Handoff multi-org sync (STORY-003)"
-type: handoff
-tags: [git, multi-org, bmad, story-003]
-created: 2026-07-21
-updated: 2026-07-23
-module: "Job"
-issues:
-  - "https://github.com/provtv/module_job_fila5/issues/16"
-discussions:
-  - "https://github.com/provtv/base_ptv_fila5/discussions/204"
-status: draft
-~~~
-
-</details>
 
 # Handoff: multi-org sync (STORY-003)
 
@@ -150,24 +94,6 @@ Seguire sync multi-org e mantenere docs allineate alla story.
 ## Agent instructions
 
 Fonte `llm-wiki/agents.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Agent instructions"
-type: reference
-tags: [agents, coding-agent, llm-wiki]
-created: 2026-07-01
-updated: 2026-07-01
-qmd: "istruzioni agenti LLM wiki modulo"
-issues: []
-discussions: []
-related:
-  - ./coding-agent-manifests.md
-status: draft
-~~~
-
-</details>
 
 # Job {{TYPE^}} LLM Wiki Agent Instructions
 
@@ -317,22 +243,6 @@ Related:
 
 Fonte `mcp-configuration.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "mcp configuration"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "mcp configuration"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 # MCP Server Configuration - Job Module
 
 
@@ -469,26 +379,7 @@ The Job module's MCP configuration enables AI assistants to interact with:
 
 ## mcp server recommended
 
-Fonte `mcp-server-recommended.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "mcp server recommended"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "mcp server recommended"
-issues: []
-discussions: []
-module: theme
-topic: mcp-server-recommended
-canonical: ../../../Themes/docs/shared-components/mcp_server_recommended.md
-status: stub
-~~~
-
-</details>
+Fonte `mcp-server-recommended.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/mcp_server_recommended.md
 
@@ -528,22 +419,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/mcp_server_r
 
 Fonte `no-ai-tool-scaffold-dirs.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "no ai tool scaffold dirs"
-issues: []
-discussions: []
-title: No AI/tool scaffold directories in module tree
-status: draft
-~~~
-
-</details>
-
 # Perché queste cartelle non devono esistere qui
 
 Regola canonica: [module-theme-root-cleanup.md: Rule 5](../../../../docs/wiki/rules/module-theme-root-cleanup.md).
@@ -558,23 +433,6 @@ Rimosse in questo modulo: `_docs/`, `scripts/`, `bashscripts/`, `docs/archive|ar
 ## Git LFS vietato: linea guida e prototipo .gitattributes
 
 Fonte `no-git-lfs.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-tags: [documentation]
-created: 2026-09-26
-issues: []
-discussions: []
-title: "Git LFS vietato: linea guida e prototipo .gitattributes"
-type: guideline
-module: Job
-updated: 2026-09-01
-qmd: "git lfs vietato gitattributes prototipo binari blob normali job puntatori immagini"
-status: draft
-~~~
-
-</details>
 
 # Git LFS non si usa in questo progetto
 
@@ -753,24 +611,6 @@ procedura per gli oggetti mancanti in push.
 
 Fonte `qmd-setup.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "qmd setup"
-issues: []
-discussions: []
-title: "QMD Setup: Module Job"
-type: documentation
-created: 2026-05-11
-updated: 2026-05-11
-tags: [qmd, search, docs, performance]
-related:
-  - ../../../../docs/wiki/concepts/llm-wiki-operational-discipline.md
-status: draft
-~~~
-
-</details>
-
 # QMD Setup per Module **Job**
 
 ## Configurazione QMD per Questo Module
@@ -837,23 +677,7 @@ qmd search "form" -c job  # Solo questo modulo
 
 ## Massima confidenza agente
 
-Fonte `wiki/agent-confidence-protocol.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Massima confidenza agente"
-type: reference
-status: approved
-tags: [agents, confidence, verification]
-created: "2026-05-26"
-updated: "2026-05-26"
-related:
-  - "../../../../../docs/wiki/rules/agent-confidence-protocol.md"
-qmd: "massima confidenza agente job"
-~~~
-
-</details>
+Fonte `wiki/agent-confidence-protocol.md` · stato approved
 
 # Massima confidenza agente
 
@@ -893,22 +717,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/agent-edit-d
 ## git merge conflict inventory
 
 Fonte `wiki/troubleshooting/git-merge-conflict-inventory.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "git merge conflict inventory"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "git merge conflict inventory"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Git Conflict Inventory
 

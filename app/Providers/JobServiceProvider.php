@@ -11,7 +11,10 @@ namespace Modules\Job\Providers;
 
 use Filament\Actions\Exports\Models\Export;
 use Filament\Actions\Imports\Models\Import;
+use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\Facades\Event;
+use Modules\Job\Actions\Schedule\RegisterDatabaseSchedulesAction;
 use Modules\Job\Actions\Scheduler\RecordSchedulerHeartbeatAction;
 use Modules\Xot\Providers\XotBaseServiceProvider;
 use Override;
@@ -28,20 +31,6 @@ class JobServiceProvider extends XotBaseServiceProvider
     public function boot(): void
     {
         parent::boot();
-        /*
-         * $this->app->resolving(Schedule::class, function ($schedule) {
-         * dddx($schedule);
-         * //
-         * });
-         */
-        // $this->app->booted(function () {
-        // $schedule = $this->app->make(Schedule::class);
-        // try {
-        //    $this->registerSchedule($schedule);
-        // } catch (\Illuminate\Database\QueryException $e) {
-        //    echo $e->getMessage();
-        // }
-        // });
         Import::polymorphicUserRelationship();
         Export::polymorphicUserRelationship();
 
@@ -50,6 +39,14 @@ class JobServiceProvider extends XotBaseServiceProvider
             $schedule->call(static fn () => app(RecordSchedulerHeartbeatAction::class)->execute())
                 ->everyMinute()
                 ->name('job:scheduler-heartbeat');
+        });
+
+        // Le pianificazioni salvate a database (#1365). Si leggono solo quando parte lo scheduler, non a ogni comando artisan:
+        // `migrate` su un database vuoto non deve cercare la tabella `schedules`.
+        Event::listen(CommandStarting::class, static function (CommandStarting $event): void {
+            if (in_array($event->command, RegisterDatabaseSchedulesAction::SCHEDULER_COMMANDS, true)) {
+                app(RegisterDatabaseSchedulesAction::class)->execute(app(Schedule::class));
+            }
         });
     }
 
@@ -61,51 +58,4 @@ class JobServiceProvider extends XotBaseServiceProvider
     public function registerQueue(): void
     {
     }
-
-    /*
-     * public function registerSchedule(Schedule $schedule): void {
-     * if (Schema::hasTable('tasks')) {
-     * $tasks = app(Task::class)
-     * ->query()
-     * ->with('frequencies')
-     * ->where('is_active', true)
-     * ->get();
-     *
-     * $tasks->each(
-     * function ($task) use ($schedule) {
-     * if (! $task instanceof Task) {
-     * throw new \Exception('['.__LINE__.']['.class_basename($this).']');
-     * }
-     * //
-     * // var \Illuminate\Console\Scheduling\Event
-     * //
-     * $event = $schedule->command($task->command, $task->compileParameters(true));
-     * // --- funziona solo con daily per ora
-     * $event->{$task->expression}()
-     * ->name($task->description)
-     * ->timezone($task->timezone)
-     * ->before(function () use ($task) {
-     * //Access to an undefined property Illuminate\Console\Scheduling\Event::$start.
-     * //$event->start = microtime(true);
-     * Executing::dispatch($task);
-     * })
-     * ->thenWithOutput(function ($output) use ($event, $task) {
-     * Executed::dispatch($task, $event->start ?? microtime(true), $output);
-     * });
-     * if ($task->dont_overlap) {
-     * $event->withoutOverlapping();
-     * }
-     * if ($task->run_in_maintenance) {
-     * $event->evenInMaintenanceMode();
-     * }
-     * if ($task->run_on_one_server && in_array(config('cache.default'), ['memcached', 'redis', 'database', 'dynamodb'])) {
-     * $event->onOneServer();
-     * }
-     * if ($task->run_in_background) {
-     * $event->runInBackground();
-     * }
-     * });
-     * }
-     * }
-     */
 }

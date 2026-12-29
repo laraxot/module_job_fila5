@@ -9,11 +9,11 @@ return [
         'name' => 'Jobs Import Falliti',
         'plural' => 'Jobs Import Falliti',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Importe und Exporte',
             'description' => 'Gestione e recupero dei jobs falliti',
         ],
-        'label' => 'Jobs Import Falliti',
-        'sort' => '93',
+        'label' => 'Abgelehnte Zeilen',
+        'sort' => 91,
         'icon' => 'job-failed-job',
     ],
     'model' => [
@@ -192,6 +192,6 @@ return [
         'sort' => '93',
         'icon' => 'job-failed-job',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Abgelehnte Zeile',
+    'plural_label' => 'Abgelehnte Zeilen',
 ];

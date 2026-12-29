@@ -8,6 +8,7 @@ use Exception;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Gate;
 use Modules\Job\Actions\ExecuteTaskAction;
 use Modules\Job\Models\Task;
 use Modules\Xot\Filament\Widgets\XotBaseWidget;
@@ -22,6 +23,12 @@ use Webmozart\Assert\Assert;
  */
 class ScheduleCrudWidget extends XotBaseWidget
 {
+    /** Policy Task: elenco ed esecuzione task non per ogni utente pannello (#1315). */
+    public static function canView(): bool
+    {
+        return Gate::allows('viewAny', Task::class);
+    }
+
     protected int|string|array $columnSpan = 'full';
 
     /**
@@ -78,6 +85,8 @@ class ScheduleCrudWidget extends XotBaseWidget
 
     public function taskCreate(): void
     {
+        abort_unless(static::canView(), 403);
+
         // Nota: nessun listener ascolta 'modal.schedule.create' — gap gia'
         // presente nel componente Livewire originale (Schedule\Crud),
         // non introdotto da questa conversione. Vedi story 12.1.
@@ -86,6 +95,9 @@ class ScheduleCrudWidget extends XotBaseWidget
 
     public function executeTask(string $task_id): void
     {
+        // Metodo Livewire pubblico: canView da solo non basta, il controllo va ripetuto qui.
+        abort_unless(static::canView(), 403);
+
         app(ExecuteTaskAction::class)->execute($task_id);
 
         session()->flash('message', 'task ['.$task_id.'] executed at '.now());

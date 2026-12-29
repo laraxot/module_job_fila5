@@ -6,20 +6,20 @@ return [
     'pages' => 'Pagine',
     'widgets' => 'Widgets',
     'navigation' => [
-        'name' => 'Jobs Falliti',
-        'plural' => 'Jobs Falliti',
+        'name' => 'Job falliti',
+        'plural' => 'Job falliti',
         'group' => [
-            'name' => 'Sistema',
-            'description' => 'Gestione e recupero dei jobs falliti',
+            'name' => 'Coda',
+            'description' => 'Gestione e recupero dei job falliti',
         ],
-        'label' => 'Jobs Falliti',
-        'sort' => 93,
+        'label' => 'Job falliti',
+        'sort' => 30,
         'icon' => 'job-failed-job',
     ],
     'model' => [
         'label' => 'Job Fallito',
         'plural' => [
-            'label' => 'Jobs Falliti',
+            'label' => 'Job falliti',
         ],
     ],
     'fields' => [
@@ -96,13 +96,13 @@ return [
             'description' => '',
         ],
         'toggleColumns' => [
-            'label' => 'toggleColumns',
+            'label' => 'Colonne',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'reorderRecords' => [
-            'label' => 'reorderRecords',
+            'label' => 'Riordina',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -122,17 +122,17 @@ return [
         'retry_all' => [
             'label' => 'Riprova Tutti',
             'modal' => [
-                'heading' => 'Riprova Tutti i Jobs',
-                'description' => 'Vuoi riprovare tutti i jobs falliti?',
+                'heading' => 'Riprova Tutti i Job',
+                'description' => 'Vuoi riprovare tutti i job falliti?',
             ],
             'messages' => [
-                'success' => 'Jobs riavviati con successo',
+                'success' => 'Job riavviati con successo',
             ],
         ],
         'delete' => [
             'label' => 'Elimina',
             'modal' => [
-                'heading' => 'Elimina Job',
+                'heading' => 'Elimina job',
                 'description' => 'Sei sicuro di voler eliminare questo job fallito?',
             ],
             'messages' => [
@@ -140,23 +140,23 @@ return [
             ],
         ],
         'delete_all' => [
-            'label' => 'Elimina Tutti',
+            'label' => 'Elimina tutti',
             'modal' => [
-                'heading' => 'Elimina Tutti i Jobs',
-                'description' => 'Sei sicuro di voler eliminare tutti i jobs falliti?',
+                'heading' => 'Elimina tutti i job',
+                'description' => 'Sei sicuro di voler eliminare tutti i job falliti?',
             ],
             'messages' => [
-                'success' => 'Jobs eliminati con successo',
+                'success' => 'Job eliminati con successo',
             ],
         ],
         'clear' => [
             'label' => 'Pulisci Tutto',
             'modal' => [
-                'heading' => 'Pulisci Jobs Falliti',
-                'description' => 'Sei sicuro di voler eliminare tutti i jobs falliti?',
+                'heading' => 'Pulisci Job falliti',
+                'description' => 'Sei sicuro di voler eliminare tutti i job falliti?',
             ],
             'messages' => [
-                'success' => 'Jobs falliti eliminati con successo',
+                'success' => 'Job falliti eliminati con successo',
             ],
         ],
         'reorderRecords' => [
@@ -164,31 +164,31 @@ return [
         ],
         'cancel' => [
             'icon' => 'cancel',
-            'label' => 'cancel',
+            'label' => 'Annulla',
         ],
         'openColumnManager' => [
             'tooltip' => 'openColumnManager',
             'icon' => 'openColumnManager',
-            'label' => 'openColumnManager',
+            'label' => 'Colonne',
         ],
         'submit' => [
             'icon' => 'submit',
-            'label' => 'submit',
+            'label' => 'Conferma',
         ],
         'applyTableColumnManager' => [
-            'label' => 'applyTableColumnManager',
+            'label' => 'Applica colonne',
         ],
         'resetColumnManager' => [
-            'label' => 'resetColumnManager',
+            'label' => 'Reimposta',
         ],
     ],
     'messages' => [
         'no_failed_jobs' => 'Nessun job fallito',
         'retry_success' => 'Job riavviato con successo',
-        'retry_all_success' => 'Tutti i jobs sono stati riavviati con successo',
+        'retry_all_success' => 'Tutti i job sono stati riavviati con successo',
         'delete_success' => 'Job eliminato con successo',
-        'delete_all_success' => 'Tutti i jobs sono stati eliminati con successo',
-        'clear_success' => 'Jobs falliti eliminati con successo',
+        'delete_all_success' => 'Tutti i job sono stati eliminati con successo',
+        'clear_success' => 'Job falliti eliminati con successo',
         'max_attempts_exceeded' => 'Il job ha superato il numero massimo di tentativi',
         'job_not_found' => 'Job non trovato',
         'invalid_payload' => 'Payload non valido',
@@ -212,12 +212,12 @@ return [
     ],
     'plural' => [
         'model' => [
-            'label' => 'Jobs Falliti',
+            'label' => 'Job falliti',
         ],
-        'label' => 'Jobs Falliti',
+        'label' => 'Job falliti',
         'sort' => 93,
         'icon' => 'job-failed-job',
     ],
     'label' => 'Job fallito',
-    'plural_label' => 'Jobs Falliti',
+    'plural_label' => 'Job falliti',
 ];

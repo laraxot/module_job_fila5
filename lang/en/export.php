@@ -7,11 +7,11 @@ return [
         'name' => 'Esportazione',
         'plural' => 'Esportazioni',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Imports and exports',
             'description' => 'Manage data exports',
         ],
-        'label' => 'Data Export',
-        'sort' => '97',
+        'label' => 'Exports',
+        'sort' => 92,
         'icon' => 'job-export',
     ],
     'fields' => [
@@ -169,6 +169,6 @@ return [
         'xml' => 'XML',
         'pdf' => 'PDF',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Export',
+    'plural_label' => 'Exports',
 ];

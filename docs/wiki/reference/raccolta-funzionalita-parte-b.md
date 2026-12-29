@@ -10,46 +10,30 @@ updated: 2026-12-23
 
 Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vanno confrontate con le decisioni e i contratti correnti.
 
-- [integration](#integration-12f4702b8c) · `integration.md`
-- [Investigation Multi-Agency Job Board Sync](#investigation-0eabc71487) · `investigation/investigation.md`
+- [integration](../../../../Activity/docs/wiki/reference/raccolta-funzionalita.md#integration-12f4702b8c) · `integration.md`
+- [Investigation Multi-Agency Job Board Sync](../../../../Activity/docs/wiki/reference/raccolta-funzionalita.md#investigation-0eabc71487) · `investigation/investigation.md`
 - [Job Module - Product Launch Plan](#job-module-product-launch-plan-4b34dda237) · `job-module-product-launch-plan.md`
 - [Job Module - Product Strategy](#job-module-product-strategy-10072f0455) · `job-module-product-strategy.md`
 - [Job Module - User Research](#job-module-user-research-b2a7b286d9) · `job-module-user-research.md`
 - [job reports](#job-reports-277145588a) · `job-reports.md`
-- [lang link](#lang-link-321cd99265) · `lang-link.md`
-- [lang link](#lang-link-26a01fd54d) · `lang_link.md`
-- [laravel 13 upgrade](#laravel-13-upgrade-9bdb8658fb) · `laravel-13-upgrade.md`
-- [launch plan](#launch-plan-022a725e18) · `launch-plan.md`
-- [links](#links-53870392a0) · `links.md`
-- [merge conflict files list](#merge-conflict-files-list-28bba57276) · `merge-conflict-files-list.md`
-- [merge conflicts list](#merge-conflicts-list-f2fe391da4) · `merge-conflicts-list.md`
+- [lang link](../../../../UI/docs/wiki/reference/raccolta-funzionalita.md#lang-link-321cd99265) · `lang-link.md`
+- [lang link](../../../../UI/docs/wiki/reference/raccolta-funzionalita.md#lang-link-26a01fd54d) · `lang_link.md`
+- [laravel 13 upgrade](../../../../Activity/docs/wiki/reference/raccolta-funzionalita.md#laravel-13-upgrade-9bdb8658fb) · `laravel-13-upgrade.md`
+- [launch plan](../../../../Activity/docs/wiki/reference/raccolta-funzionalita.md#launch-plan-022a725e18) · `launch-plan.md`
+- [links](../../../../UI/docs/wiki/reference/raccolta-funzionalita.md#links-53870392a0) · `links.md`
+- [merge conflict files list](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#merge-conflict-files-list-28bba57276) · `merge-conflict-files-list.md`
+- [merge conflicts list](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#merge-conflicts-list-f2fe391da4) · `merge-conflicts-list.md`
 - [metodi duplicati analisi](#metodi-duplicati-analisi-job-a7a8d25dc5) · `metodi-duplicati-analisi-job.md`
-- [metodi duplicati analisi](#metodi-duplicati-analisi-aba23186d4) · `metodi-duplicati-analisi.md`
-- [module analysis](#module-analysis-987766f69c) · `module-analysis.md`
+- [metodi duplicati analisi](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#metodi-duplicati-analisi-aba23186d4) · `metodi-duplicati-analisi.md`
+- [module analysis](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#module-analysis-987766f69c) · `module-analysis.md`
 - [module job](#module-job-c98bd115fc) · `module-job.md`
-- [Sincronizzazione multi-organizzazione (laraxot + provtv)](#multi-org-sync-laraxot-provtv-95a6ff3265) · `multi-org-sync-laraxot-provtv.md`
+- [Sincronizzazione multi-organizzazione (laraxot + provtv)](../../../../Activity/docs/wiki/reference/raccolta-funzionalita.md#multi-org-sync-laraxot-provtv-95a6ff3265) · `multi-org-sync-laraxot-provtv.md`
 
 <a id="integration-12f4702b8c"></a>
 
 ## integration
 
 Fonte `integration.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "integration"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "integration"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Integrazione Documentazione
 
@@ -140,20 +124,6 @@ status: draft
 
 Fonte `investigation/investigation.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-type: investigation
-title: "Investigation Multi-Agency Job Board Sync"
-links: {github_issue: "#XXX"}
-status: draft
-updated: 2026-10-08
-tags: [docs, job, investigation]
-qmd: "investigation: multi-agency job board sync job"
-~~~
-
-</details>
-
 # Investigation: Multi-Agency Job Board Sync
 
 ## Problem Statement
@@ -189,25 +159,6 @@ Analisi delle feature mancanti nel modulo Job.
 ## Job Module - Product Launch Plan
 
 Fonte `job-module-product-launch-plan.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-issues: []
-discussions: []
-title: "Job Module - Product Launch Plan"
-module: "Job"
-type: concept
-tags: [PRODUCT, LAUNCH, PLAN]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "product launch plan"
-related:
-  - "./phpstan-fixes-archive-2.md"
-status: draft
-~~~
-
-</details>
 
 # Job Module - Product Launch Plan
 
@@ -299,25 +250,6 @@ status: draft
 ## Job Module - Product Strategy
 
 Fonte `job-module-product-strategy.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-issues: []
-discussions: []
-title: "Job Module - Product Strategy"
-module: "Job"
-type: concept
-tags: [PRODUCT, STRATEGY]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "product strategy"
-related:
-  - "./phpstan-fixes-archive-2.md"
-status: draft
-~~~
-
-</details>
 
 # Job Module - Product Strategy
 
@@ -418,25 +350,6 @@ Easy to use and operate.
 
 Fonte `job-module-user-research.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-issues: []
-discussions: []
-title: "Job Module - User Research"
-module: "Job"
-type: concept
-tags: [USER, RESEARCH]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "user research"
-related:
-  - "./phpstan-fixes-archive-2.md"
-status: draft
-~~~
-
-</details>
-
 # Job Module - User Research
 
 **Module:** Job
@@ -532,22 +445,6 @@ Proactive failure notification appreciated.
 ## job reports
 
 Fonte `job-reports.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "job reports"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "job reports"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Job Module PDF Reports
 
@@ -1405,29 +1302,13 @@ public function generateWithErrorHandling(array $options = []): string
 
 Fonte `lang-link.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "lang link"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "lang link"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 # Collegamento alle Traduzioni del Modulo Job
 
 Questo modulo utilizza le traduzioni centralizzate nella cartella [Lang](../../../../Lang/docs).
 
 Consulta la documentazione delle traduzioni:
-- [Introduzione alle Traduzioni](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-a.md#introduction-f90b081e51)
-- [Struttura delle Traduzioni](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-d.md#structure-762facfb81)
+- [Introduzione alle Traduzioni](../../../../Lang/docs/wiki/reference/raccolta-funzionalita.md#introduction-f90b081e51)
+- [Struttura delle Traduzioni](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-b.md#structure-762facfb81)
 - [Gestione dei File di Lingua](../../lang/docs/module_lang.md)
 
 ## Collegamento Bidirezionale
@@ -1446,19 +1327,19 @@ Per ogni risorsa o campo localizzato, vedi anche il file corrispondente in quest
 * [lang-link.md](../../../../User/docs/wiki/reference/raccolta-funzionalita.md#lang-link-321cd99265)
 * [lang-link.md](../../../ui/docs/lang-link.md)
 * [lang-link.md](../../../job/docs/lang-link.md)
-* [lang-link.md](../../../../Media/docs/wiki/reference/raccolta-funzionalita-parte-b.md#lang-link-321cd99265)
+* [lang-link.md](../../../../Media/docs/wiki/reference/raccolta-funzionalita.md#lang-link-321cd99265)
 * [lang-link.md](../../Tenant/docs/lang-link.md)
-* [lang-link.md](../../../../Activity/docs/wiki/reference/raccolta-funzionalita-parte-a.md#lang-link-321cd99265)
+* [lang-link.md](../../../../Activity/docs/wiki/reference/raccolta-funzionalita.md#lang-link-321cd99265)
 * [lang-link.md](../../../patient/docs/lang-link.md)
-* [lang-link.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-c.md#lang-link-321cd99265)
+* [lang-link.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#lang-link-321cd99265)
 # Collegamento alle Traduzioni del Modulo Job
 
 Questo modulo utilizza le traduzioni centralizzate nella cartella [Lang](../../../../Lang/docs).
 
 Consulta la documentazione delle traduzioni:
 
-- [Introduzione alle Traduzioni](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-a.md#introduction-f90b081e51)
-- [Struttura delle Traduzioni](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-d.md#structure-762facfb81)
+- [Introduzione alle Traduzioni](../../../../Lang/docs/wiki/reference/raccolta-funzionalita.md#introduction-f90b081e51)
+- [Struttura delle Traduzioni](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-b.md#structure-762facfb81)
 - [Gestione dei File di Lingua](../../lang/docs/module_lang.md)
 
 ## Collegamento Bidirezionale
@@ -1480,11 +1361,11 @@ Per ogni risorsa o campo localizzato, vedi anche il file corrispondente in quest
 - [lang-link.md](../../../../User/docs/wiki/reference/raccolta-funzionalita.md#lang-link-321cd99265)
 - [lang-link.md](../../../ui/docs/lang-link.md)
 - [lang-link.md](../../../job/docs/lang-link.md)
-- [lang-link.md](../../../../Media/docs/wiki/reference/raccolta-funzionalita-parte-b.md#lang-link-321cd99265)
+- [lang-link.md](../../../../Media/docs/wiki/reference/raccolta-funzionalita.md#lang-link-321cd99265)
 - [lang-link.md](../../Tenant/docs/lang-link.md)
-- [lang-link.md](../../../../Activity/docs/wiki/reference/raccolta-funzionalita-parte-a.md#lang-link-321cd99265)
+- [lang-link.md](../../../../Activity/docs/wiki/reference/raccolta-funzionalita.md#lang-link-321cd99265)
 - [lang-link.md](../../../patient/docs/lang-link.md)
-- [lang-link.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-c.md#lang-link-321cd99265)
+- [lang-link.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#lang-link-321cd99265)
 
 ## Versione Incoming
 
@@ -1497,60 +1378,7 @@ La versione incoming coincide con la versione HEAD ed eredita gli stessi collega
 
 Fonte `lang_link.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "lang link"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "lang link"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-# Collegamento alle Traduzioni del Modulo Job
-
-Questo modulo utilizza le traduzioni centralizzate nella cartella [Lang](../../../../Lang/docs).
-
-Consulta la documentazione delle traduzioni:
-
-- [Introduzione alle Traduzioni](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-a.md#introduction-f90b081e51)
-- [Struttura delle Traduzioni](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-d.md#structure-762facfb81)
-- [Gestione dei File di Lingua](../../Lang/docs/module_lang.md)
-
-## Collegamento Bidirezionale
-
-Per ogni risorsa o campo localizzato, vedi anche il file corrispondente in questo modulo e la relativa sezione in [Lang](../../../../Lang/docs).
-
-> Aggiorna entrambi i riferimenti se aggiungi nuove chiavi di traduzione o modifichi la struttura.
-
-## Versione HEAD
-
-### Collegamenti tra versioni di lang-link.md
-
-- [lang-link.md](../../../Chart/docs/lang-link.md)
-- [lang-link.md](../../../Reporting/docs/lang-link.md)
-- [lang-link.md](../../../../Gdpr/docs/wiki/reference/raccolta-funzionalita-parte-b.md#lang-link-321cd99265)
-- [lang-link.md](../../../../Notify/docs/wiki/reference/raccolta-funzionalita.md#lang-link-321cd99265)
-- [lang-link.md](../../../Xot/docs/lang-link.md)
-- [lang-link.md](../../../Dental/docs/lang-link.md)
-- [lang-link.md](../../../../User/docs/wiki/reference/raccolta-funzionalita.md#lang-link-321cd99265)
-- [lang-link.md](../../../UI/docs/lang-link.md)
-- [lang-link.md](raccolta-funzionalita-parte-b.md#lang-link-321cd99265)
-- [lang-link.md](../../../../Media/docs/wiki/reference/raccolta-funzionalita-parte-b.md#lang-link-321cd99265)
-- [lang-link.md](../../Tenant/docs/lang-link.md)
-- [lang-link.md](../../../../Activity/docs/wiki/reference/raccolta-funzionalita-parte-a.md#lang-link-321cd99265)
-- [lang-link.md](../../../Patient/docs/lang-link.md)
-- [lang-link.md](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-c.md#lang-link-321cd99265)
-
-## Versione Incoming
-
-La versione incoming coincide con la versione HEAD ed eredita gli stessi collegamenti e linee guida.
+Testo uguale o quasi a [lang link](#lang-link-321cd99265). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-funzionalita-parte-b.md`.
 
 
 <a id="laravel-13-upgrade-9bdb8658fb"></a>
@@ -1558,22 +1386,6 @@ La versione incoming coincide con la versione HEAD ed eredita gli stessi collega
 ## laravel 13 upgrade
 
 Fonte `laravel-13-upgrade.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "laravel 13 upgrade"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "laravel 13 upgrade"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Upgrade Laravel 13 - Job 🐄✨
 
@@ -1609,22 +1421,6 @@ L'aggiornamento richiede l'esecuzione di `composer go` dalla root per consolidar
 
 Fonte `launch-plan.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "launch plan"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "launch plan"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 # Product Launch Plan: Job Module
 
 ## 🚀 Launch Overview
@@ -1640,22 +1436,6 @@ status: draft
 ## links
 
 Fonte `links.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "links"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "links"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 https://betterprogramming.pub/laravel-fail-retry-or-delay-a-queued-job-from-itself-41e0bb14440c
 
@@ -1680,26 +1460,7 @@ https://websolutionstuff.com/post/laravel-9-cron-job-task-scheduling-tutorial  !
 
 ## merge conflict files list
 
-Fonte `merge-conflict-files-list.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "merge conflict files list"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "merge conflict files list"
-issues: []
-discussions: []
-module: theme
-topic: merge-conflict-files-list
-canonical: ../../../Themes/docs/shared-components/merge-conflict-files-list.md
-status: stub
-~~~
-
-</details>
+Fonte `merge-conflict-files-list.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/merge-conflict-files-list.md
 
@@ -1708,26 +1469,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/merge-confli
 
 ## merge conflicts list
 
-Fonte `merge-conflicts-list.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "merge conflicts list"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "merge conflicts list"
-issues: []
-discussions: []
-module: theme
-topic: merge-conflicts-list
-canonical: ../../../Themes/docs/shared-components/merge-conflicts-list.md
-status: stub
-~~~
-
-</details>
+Fonte `merge-conflicts-list.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/merge-conflicts-list.md
 
@@ -1736,26 +1478,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/merge-confli
 
 ## metodi duplicati analisi
 
-Fonte `metodi-duplicati-analisi-job.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "metodi duplicati analisi"
-type: note
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "metodi duplicati analisi"
-issues: []
-discussions: []
-module: Job
-topic: METODI_DUPLICATI_ANALISI
-tags: [metodi-duplicati, refactoring]
-canonical: ../../../Themes/One/docs/shared-components/METODI_DUPLICATI_ANALISI.md
-status: stub
-~~~
-
-</details>
+Fonte `metodi-duplicati-analisi-job.md` · stato stub
 
 # Metodi Duplicati: Analisi Job
 
@@ -2259,26 +1982,7 @@ _Report generato automaticamente: fonte: `/tmp/metodi_duplicati_domain_report.md
 
 ## metodi duplicati analisi
 
-Fonte `metodi-duplicati-analisi.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "metodi duplicati analisi"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "metodi duplicati analisi"
-issues: []
-discussions: []
-module: theme
-topic: metodi-duplicati-analisi
-canonical: ../../../Themes/docs/shared-components/duplicate-methods-analysis-Modules.md
-status: stub
-~~~
-
-</details>
+Fonte `metodi-duplicati-analisi.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/duplicate-methods-analysis-Modules.md
 
@@ -2288,22 +1992,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/duplicate-me
 ## module analysis
 
 Fonte `module-analysis.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "module analysis"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "module analysis"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Job Module - Comprehensive Analysis
 
@@ -2405,26 +2093,7 @@ The Job module provides comprehensive queue and background job processing:
 
 ## module job
 
-Fonte `module-job.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "module job"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "module job"
-issues: []
-discussions: []
-module: theme
-topic: module-job
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `module-job.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -2434,24 +2103,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 ## Sincronizzazione multi-organizzazione (laraxot + provtv)
 
 Fonte `multi-org-sync-laraxot-provtv.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "multi org sync laraxot provtv"
-issues: []
-discussions: []
-title: "Sincronizzazione multi-organizzazione (laraxot + provtv)"
-type: concept
-tags: [git, sync, multi-org, laraxot, provtv, quality-gates]
-created: "2026-07-21"
-updated: "2026-07-29"
-related:
-  - "../../../bashscripts/tools/prompts/02-gitmodules-sync.md"
-status: draft
-~~~
-
-</details>
 
 # Sincronizzazione multi-organizzazione (laraxot + provtv)
 

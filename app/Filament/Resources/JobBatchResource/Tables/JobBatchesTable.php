@@ -6,15 +6,21 @@ namespace Modules\Job\Filament\Resources\JobBatchResource\Tables;
 
 use Carbon\CarbonInterface;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Notifications\Notification;
 use Filament\Tables\Columns\Column;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\BaseFilter;
+use Filament\Tables\Filters\TernaryFilter;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Artisan;
 use Modules\Job\Actions\DescribeJobBatchAction;
 use Modules\Job\Models\JobBatch;
 use Modules\UI\Filament\Tables\Columns\IDColumn;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
+use Override;
 
 /**
  * Batch leggibili (story Job 0030): cosa sono (anche i batch senza nome di import/export Filament), stato, avanzamento.
@@ -57,6 +63,44 @@ class JobBatchesTable extends XotBaseResourceTable
                 ->placeholder('—'),
             'id' => IDColumn::make('id')->toggleable(isToggledHiddenByDefault: true),
         ];
+    }
+
+    /**
+     * @return array<string, BaseFilter>
+     */
+    public function getTableFilters(): array
+    {
+        return [
+            'with_failures' => TernaryFilter::make('with_failures')
+                ->label(__('job::job_batches.filters.with_failures.label'))
+                ->queries(
+                    true: static fn (Builder $query): Builder => $query->where('failed_jobs', '>', 0),
+                    false: static fn (Builder $query): Builder => $query->where('failed_jobs', 0),
+                ),
+        ];
+    }
+
+    /**
+     * Senza «Modifica»: il registro lo scrive l'applicazione, correggerlo a mano non ha senso (come ImportsTable).
+     *
+     * @return array<int|string, Action|ActionGroup>
+     */
+    #[Override]
+    public function getTableActions(): array
+    {
+        $actions = parent::getTableActions();
+        unset($actions['edit']);
+
+        return $actions;
+    }
+
+    #[Override]
+    public function table(Table $table): Table
+    {
+        return parent::table($table)
+            ->emptyStateHeading(__('job::job_batches.table.empty_heading'))
+            ->emptyStateDescription(__('job::job_batches.table.empty_description'))
+            ->emptyStateIcon('heroicon-o-inbox');
     }
 
     /**

@@ -3,7 +3,7 @@
 return [
     'fields' => [
         'name' => [
-            'label' => 'name',
+            'label' => 'Name',
             'placeholder' => 'name',
             'helper_text' => 'name',
             'description' => 'name',

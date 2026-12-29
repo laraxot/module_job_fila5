@@ -2,12 +2,9 @@
 
 declare(strict_types=1);
 ?>
+{{-- Sola lettura (#1332): i worker della coda si gestiscono sul server, non dal browser. --}}
 <x-filament-widgets::widget>
-    <x-filament::section>
-        {{-- Widget content --}}
-
-        <x-filament::button wire:click="begin">{{ __('job::common.actions.start_stop.label') }}</x-filament::button>
-
-        <h1>{{ __('job::common.fields.time.label') }}: <span wire:stream="count">{{ $time }}</span></h1>
+    <x-filament::section :heading="__('job::common.queue_workers.heading')">
+        <p>{{ __('job::common.queue_workers.server_managed') }}</p>
     </x-filament::section>
 </x-filament-widgets::widget>

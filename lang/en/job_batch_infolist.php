@@ -3,31 +3,31 @@
 return [
     'fields' => [
         'id' => [
-            'label' => 'id',
+            'label' => 'ID',
         ],
         'name' => [
-            'label' => 'name',
+            'label' => 'Name',
         ],
         'total_jobs' => [
-            'label' => 'total_jobs',
+            'label' => 'Total jobs',
         ],
         'pending_jobs' => [
-            'label' => 'pending_jobs',
+            'label' => 'Pending jobs',
         ],
         'failed_jobs' => [
-            'label' => 'failed_jobs',
+            'label' => 'Failed jobs',
         ],
         'options' => [
             'label' => 'options',
         ],
         'created_at' => [
-            'label' => 'created_at',
+            'label' => 'Created at',
         ],
         'cancelled_at' => [
-            'label' => 'cancelled_at',
+            'label' => 'Cancelled at',
         ],
         'finished_at' => [
-            'label' => 'finished_at',
+            'label' => 'Finished at',
         ],
     ],
 ];

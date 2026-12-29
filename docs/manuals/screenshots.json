@@ -1,143 +1,191 @@
 {
+  "module": "Job",
   "shots": [
     {
       "name": "job-admin-login",
       "path": "/job/admin/login",
+      "caption": "Pagina di accesso al pannello",
       "auth": false,
+      "viewport": "1440x900",
       "fullPage": false,
-      "settleMs": 1500,
+      "settleMs": 800,
       "captured": {
-        "at": "2026-12-01T11:26:06.793Z",
+        "at": "2026-12-28T10:41:30.588Z",
         "status": 200,
-        "url": "http://trade.local/job/admin/login",
-        "bytes": 9306,
-        "sha256": "32c02e107e32648f1d6af58df2f0ce2cc06fa519fde90a7b36be206f8b2f9cd5"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 32632,
+        "sha256": "9b4215a7dc038e6fe47f39f3b6a9367f2222098d755699cefe4767ed6ec1ecc9"
       }
     },
     {
       "name": "job-admin-dashboard",
       "path": "/job/admin",
+      "caption": "Dashboard con i numeri della coda",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
-      "settleMs": 1500,
+      "settleMs": 800,
       "captured": {
-        "at": "2026-12-01T11:26:13.761Z",
+        "at": "2026-12-28T11:39:58.350Z",
         "status": 200,
-        "url": "http://trade.local/job/admin",
-        "bytes": 17524,
-        "sha256": "1bd28949f67d24eaa140991468ac73862d81dae581372387dca9ac39cbc39389"
+        "commit": "6f92a502a3",
+        "viewport": "1440x900@2",
+        "bytes": 71924,
+        "sha256": "8b8e6131b8a5a6dccd950d4bffee2e9502fee93c7240dd2286609bb389a99454"
       }
     },
     {
       "name": "job-admin-jobs",
       "path": "/job/admin/jobs",
+      "caption": "Elenco dei job in coda",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
-      "settleMs": 1500,
+      "settleMs": 800,
       "captured": {
-        "at": "2026-12-01T11:26:18.320Z",
+        "at": "2026-12-28T11:40:00.687Z",
         "status": 200,
-        "url": "http://trade.local/job/admin/jobs",
-        "bytes": 24306,
-        "sha256": "eb31fee16efe5177aab8e88db5fc7e298bf261697d7d9c15b9ef0411af006e98"
+        "commit": "6f92a502a3",
+        "viewport": "1440x900@2",
+        "bytes": 108942,
+        "sha256": "e10227710b55a4217de171f22f4c49e459ae38255e792363890c05b82e7bfa30"
       }
     },
     {
       "name": "job-admin-failed-jobs",
       "path": "/job/admin/failed-jobs",
+      "caption": "Elenco dei job falliti",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
-      "settleMs": 1500,
+      "settleMs": 800,
       "captured": {
-        "at": "2026-12-01T11:26:22.304Z",
+        "at": "2026-12-28T11:40:03.130Z",
         "status": 200,
-        "url": "http://trade.local/job/admin/failed-jobs",
-        "bytes": 24064,
-        "sha256": "0deb3bef3ee33d7d628c98fef6e1717e8d9df4dca0e2278d3836391f1a73a6d7"
+        "commit": "6f92a502a3",
+        "viewport": "1440x900@2",
+        "bytes": 100946,
+        "sha256": "16b90291c1b5474072bfa4429256a939ddbd190cbad2d20c17d9bb1c11fb901e"
       }
     },
     {
       "name": "job-admin-job-batches",
       "path": "/job/admin/job-batches",
+      "caption": "Elenco dei batch di job",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
-      "settleMs": 1500,
+      "settleMs": 800,
       "captured": {
-        "at": "2026-12-01T11:26:26.434Z",
+        "at": "2026-12-28T10:41:42.595Z",
         "status": 200,
-        "url": "http://trade.local/job/admin/job-batches",
-        "bytes": 24326,
-        "sha256": "1946cadd9fd98fef87e3edff7e7b524ac36ad2530270bd0086526820259230d2"
-      }
-    },
-    {
-      "name": "job-admin-job-managers",
-      "path": "/job/admin/job-managers",
-      "auth": true,
-      "fullPage": false,
-      "settleMs": 1500,
-      "captured": {
-        "at": "2026-12-01T11:26:30.521Z",
-        "status": 200,
-        "url": "http://trade.local/job/admin/job-managers",
-        "bytes": 23656,
-        "sha256": "d809497d694a68b9081b905cbdfd22393210fc43c7b3d0ad9c6484849eeb6811"
-      }
-    },
-    {
-      "name": "job-admin-schedules",
-      "path": "/job/admin/schedules",
-      "auth": true,
-      "fullPage": false,
-      "settleMs": 1500,
-      "captured": {
-        "at": "2026-12-01T11:26:35.581Z",
-        "status": 200,
-        "url": "http://trade.local/job/admin/schedules",
-        "bytes": 24466,
-        "sha256": "5380959c9d984a95995d03c9e0850ab857c4428bc7fe437a83af068555250191"
-      }
-    },
-    {
-      "name": "job-admin-schedules-create",
-      "path": "/job/admin/schedules/create",
-      "auth": true,
-      "fullPage": false,
-      "settleMs": 1500,
-      "captured": {
-        "at": "2026-12-01T11:26:40.317Z",
-        "status": 200,
-        "url": "http://trade.local/job/admin/schedules/create",
-        "bytes": 34858,
-        "sha256": "219f76c6672f4d13ecdd66aeb17566b95b62f101a9f7dcdf3b0dfb624803072b"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 89924,
+        "sha256": "410426a9efb89e0ffb4ed516eb1ff5310f2462120ff4b49c9caa2de2f2275f6d"
       }
     },
     {
       "name": "job-admin-job-monitor",
       "path": "/job/admin/job-monitor",
+      "caption": "Stato della coda e comandi",
       "auth": true,
-      "fullPage": false,
-      "settleMs": 1500,
+      "viewport": "1440x900",
+      "fullPage": true,
+      "settleMs": 800,
       "captured": {
-        "at": "2026-12-01T11:26:44.919Z",
+        "at": "2026-12-28T10:41:45.612Z",
         "status": 200,
-        "url": "http://trade.local/job/admin/job-monitor",
-        "bytes": 75658,
-        "sha256": "577d9ae43d132fa69671d0752bcca6bc290b3e84f81b63593c408a84dba837f4"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 171806,
+        "sha256": "6bb0494166771f19fab3b2f60c8ffa3cef6a39b7689a99d518312755ecb32aa2"
+      }
+    },
+    {
+      "name": "job-admin-schedules",
+      "path": "/job/admin/schedules",
+      "caption": "Elenco delle attività pianificate",
+      "auth": true,
+      "viewport": "1440x900",
+      "fullPage": false,
+      "settleMs": 800,
+      "captured": {
+        "at": "2026-12-28T10:41:48.087Z",
+        "status": 200,
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 114320,
+        "sha256": "15e9c5e9dc90a0e62ff283b34982aa54bc7c50d7a1a14431a6ed2dd87902ae5e"
+      }
+    },
+    {
+      "name": "job-admin-schedules-create",
+      "path": "/job/admin/schedules/create",
+      "caption": "Modulo di creazione di una attività pianificata",
+      "auth": true,
+      "viewport": "1440x900",
+      "fullPage": true,
+      "settleMs": 800,
+      "captured": {
+        "at": "2026-12-28T10:41:51.314Z",
+        "status": 200,
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 177926,
+        "sha256": "f0200659fb0a8ad42615fe32525929f26e64b70bef631a11f48d1885ec7cbb32"
+      }
+    },
+    {
+      "name": "job-admin-imports",
+      "path": "/job/admin/imports",
+      "caption": "Elenco delle importazioni",
+      "auth": true,
+      "viewport": "1440x900",
+      "fullPage": false,
+      "settleMs": 800,
+      "captured": {
+        "at": "2026-12-28T10:41:53.708Z",
+        "status": 200,
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 84590,
+        "sha256": "345ea9bcaff5895f855eaf1a1334b42b539031e3d687dee795c4a289d9d19e15"
+      }
+    },
+    {
+      "name": "job-admin-failed-import-rows",
+      "path": "/job/admin/failed-import-rows",
+      "caption": "Righe scartate dalle importazioni",
+      "auth": true,
+      "viewport": "1440x900",
+      "fullPage": false,
+      "settleMs": 800,
+      "captured": {
+        "at": "2026-12-28T10:41:56.146Z",
+        "status": 200,
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 96552,
+        "sha256": "a6e8fdefb65fae1cb3e91c8a17e304fab3bbcfc680c7b8e461ffbdb79d5ee6ee"
       }
     },
     {
       "name": "job-admin-setting",
       "path": "/job/admin/setting",
+      "caption": "Impostazioni del worker",
       "auth": true,
+      "viewport": "1440x900",
       "fullPage": false,
-      "settleMs": 1500,
+      "settleMs": 800,
       "captured": {
-        "at": "2026-12-01T11:26:49.043Z",
+        "at": "2026-12-28T10:41:58.502Z",
         "status": 200,
-        "url": "http://trade.local/job/admin/setting",
-        "bytes": 38418,
-        "sha256": "bac7d13694c49113a00a25566cddb1715a32de264ec0ff053a4b9cd85729a150"
+        "commit": "bbcd609096",
+        "viewport": "1440x900@2",
+        "bytes": 104800,
+        "sha256": "630923ac645aa79803853e82bb3a5bb48f590ecfc0f190c860be3199fcf0d0c1"
       }
     }
   ]

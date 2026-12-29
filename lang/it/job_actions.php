@@ -17,22 +17,22 @@ return [
     // Job — translation section (claude-audit doc ratio).
     'actions' => [
         'create' => [
-            'label' => 'Crea Job',
+            'label' => 'Crea job',
             'icon' => 'heroicon-o-plus',
             'tooltip' => 'Crea un nuovo job',
         ],
         'edit' => [
-            'label' => 'Modifica Job',
+            'label' => 'Modifica job',
             'icon' => 'heroicon-o-pencil',
             'tooltip' => 'Modifica il job',
         ],
         'delete' => [
-            'label' => 'Elimina Job',
+            'label' => 'Elimina job',
             'icon' => 'heroicon-o-trash',
             'tooltip' => 'Elimina il job',
         ],
         'view' => [
-            'label' => 'Visualizza Job',
+            'label' => 'Visualizza job',
             'icon' => 'heroicon-o-eye',
             'tooltip' => 'Visualizza i dettagli del job',
         ],
@@ -129,8 +129,8 @@ return [
         ],
         'date_range' => [
             'label' => 'Intervallo Date',
-            'start_date' => 'Data Inizio',
-            'end_date' => 'Data Fine',
+            'start_date' => 'Data inizio',
+            'end_date' => 'Data fine',
             'tooltip' => 'Filtra per intervallo di date',
         ],
         'failed_only' => [
@@ -144,11 +144,11 @@ return [
             'icon' => 'heroicon-o-arrow-path',
         ],
         'cancel_selected' => [
-            'label' => 'Annulla Selezionati',
+            'label' => 'Annulla selezionati',
             'icon' => 'heroicon-o-x-circle',
         ],
         'delete_selected' => [
-            'label' => 'Elimina Selezionati',
+            'label' => 'Elimina selezionati',
             'icon' => 'heroicon-o-trash',
         ],
         'pause_selected' => [
@@ -191,7 +191,7 @@ return [
     ],
     'model' => [
         'label' => 'Job',
-        'plural' => 'Jobs',
+        'plural' => 'Job',
         'description' => 'Gestione dei processi in background',
     ],
     'search_placeholder' => 'Cerca per nome, tipo o stato...',

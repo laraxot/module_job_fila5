@@ -36,7 +36,7 @@ Un lavoro asincrono che fallisce in silenzio è peggio di uno mai partito: chi l
 |---|---|---|
 | Vedere code, batch, fallimenti | **mantenuta** | 9 Resource; `FailedJobResource`, `FailedImportRowResource` |
 | Operare sulla coda in sicurezza | **mantenuta per `JobStatus`**, violata dal legacy e da 4 widget | [audit P1-1, P1-2](./audits/job-audit.md#finding) |
-| Lavori pianificati che girano | **non mantenuta** — scheduler su DB non cablato | `JobServiceProvider.php:38,48-66`, `ExecuteTaskAction.php:18` |
+| Lavori pianificati che girano | **mantenuta dal 2026-12-28** per i comandi ammessi (#1365) | `RegisterDatabaseSchedulesAction`, `DatabaseSchedulesRunTest` |
 | Accorgers
 
 ## Job — perche' esiste

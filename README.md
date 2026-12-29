@@ -1,3 +1,10 @@
+---
+title: "Job — Code, scheduler e lavoro in background"
+type: note
+created: 2026-01-20
+updated: 2026-12-28
+---
+
 # Job — Code, scheduler e lavoro in background
 
 ## Scopo: perché esiste
@@ -49,4 +56,4 @@ worker di coda e lo scheduler Laravel attivi nella base ospitante.
 ## Documentazione
 
 - Indice: [docs/README.md](docs/README.md)
-- Decisioni e contratti: [docs/adr/](docs/adr/), [docs/contracts/](docs/contracts/)
+- Decisioni e contratti: [docs/adr/](../../../docs/architettura/adr/), [docs/contracts/](../../../docs/architettura/contracts/)

@@ -66,13 +66,13 @@ questo file, non esistono nel modulo.
 
 ## Stories
 
-- [02 Job - risoluzione marker di merge (2026-10)](stories/0002-job-merge-conflict-resolution.story.md)
-- [2026-10-06 PHPStan cleanup - Job](./stories/2026-10-06-phpstan-cleanup-job.story.md) | [dev](./stories/2026-10-06-phpstan-cleanup-job.dev.md)
+- [02 Job - risoluzione marker di merge (2026-10)](bmad/stories/0002-job-merge-conflict-resolution.story.md)
+- [2026-10-06 PHPStan cleanup - Job](bmad/stories/2026-10-06-phpstan-cleanup-job.story.md) | [dev](bmad/stories/2026-10-06-phpstan-cleanup-job.dev.md)
 
 ## Stato dell'organizzazione della cartella
 
-Upstream (`laraxot/dev`) dichiara che `docs/wiki/` e `build_local/` sono stati
+Upstream (`laraxot/dev`) dichiara che `docs/wiki/` e `wiki/build_local/` sono stati
 rimossi e che il contenuto di `_archive` e' in `docs-archive-2026/` alla radice del
-modulo. Verificato il 2026-10-07: `docs/wiki/` e `docs/build_local/` esistono ancora,
+modulo. Verificato il 2026-10-07: `docs/wiki/` e `docs/wiki/build_local/` esistono ancora,
 `docs-archive-2026/` non esiste nel modulo. La pulizia non e' stata applicata in
 questo repo e non e' oggetto della story di merge.

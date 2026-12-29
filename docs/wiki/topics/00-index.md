@@ -1,4 +1,6 @@
 ---
+created: 2026-12-03
+updated: 2026-12-28
 title: "Topic 00-index"
 type: digest
 status: active
@@ -55,8 +57,8 @@ _Fonte: `bmad/00-index.md`_
 - [Epics](./epics.md)
 - [Brainstorming](./brainstorming.md)
 - [Piano di miglioramento](./piano-miglioramento.md)
-- [ECC audit](../../ecc/job-ecc-audit.md)
-- [Story audit modulo](../../stories/0031-module-bmad-audit.story.md)
+- [ECC audit](../../bmad/ecc/job-ecc-audit.md)
+- [Story audit modulo](../../stories/0032-module-bmad-audit.story.md)
 - [ECC](../ecc/00-index.md)
 - [Purpose root](../purpose.md)
 

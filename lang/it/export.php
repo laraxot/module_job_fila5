@@ -7,11 +7,11 @@ return [
         'name' => 'Esportazione',
         'plural' => 'Esportazioni',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Importazioni ed esportazioni',
             'description' => 'Gestione delle esportazioni di dati',
         ],
-        'label' => 'Esportazione Dati',
-        'sort' => 97,
+        'label' => 'Esportazioni',
+        'sort' => 92,
         'icon' => 'job-export',
     ],
     'fields' => [
@@ -44,7 +44,7 @@ return [
             'description' => '',
         ],
         'total_records' => [
-            'label' => 'Totale Record',
+            'label' => 'Totale record',
             'tooltip' => 'Numero totale di record da esportare',
             'placeholder' => 'Totale',
             'helper_text' => '',
@@ -86,19 +86,19 @@ return [
             'description' => '',
         ],
         'toggleColumns' => [
-            'label' => 'toggleColumns',
+            'label' => 'Colonne',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'reorderRecords' => [
-            'label' => 'reorderRecords',
+            'label' => 'Riordina',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'resetFilters' => [
-            'label' => 'resetFilters',
+            'label' => 'Azzera filtri',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
@@ -124,7 +124,7 @@ return [
     ],
     'actions' => [
         'create' => [
-            'label' => 'Nuova Esportazione',
+            'label' => 'Nuova esportazione',
             'icon' => 'plus',
             'color' => 'success',
             'tooltip' => 'Crea una nuova esportazione di dati',
@@ -181,6 +181,6 @@ return [
         'xml' => 'XML',
         'pdf' => 'PDF',
     ],
-    'label' => 'Export',
-    'plural_label' => 'Export (Plurale)',
+    'label' => 'Esportazione',
+    'plural_label' => 'Esportazioni',
 ];

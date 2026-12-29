@@ -7,13 +7,12 @@ title: Policy modello — contratto Laravel (Job)
 type: concept
 module: Job
 confidence: high
-updated: 2026-06-30
+updated: '2026-12-24'
 tags: [job, policy, laravel, filament]
 related:
   - ../../../../../../docs/wiki/concepts/model-policy-laravel-contract.md
   - ../../../Xot/docs/wiki/concepts/policy-inheritance-strategy.md
   - ../../ponytail-audit-over-engineering.md
-  - ./policy-restoration-incident.md
 ---
 
 # Policy modello — contratto Laravel (Job)
@@ -61,4 +60,39 @@ Variante con permessi espliciti: metodi `viewAny`, `create`, … con `hasPermiss
 ## Collegamenti
 
 - [policy-inheritance-strategy.md](../../../Xot/docs/wiki/concepts/policy-inheritance-strategy.md)
-- [policy-restoration-incident.md](./policy-restoration-incident.md)
+- [policy-restoration-incident.md](#policy-restoration-incident)
+
+<a id="policy-restoration-incident"></a>
+
+## Ripristino policy Job: incidente ponytail
+
+Fonte `wiki/concepts/policy-restoration-incident.md`, tipo troubleshooting, creata 2026-09-26, aggiornata 2026-06-30.
+
+### Cosa è successo
+
+Finding ponytail J1 classificava le policy `extends JobBasePolicy {}` come YAGNI eliminabili. **Errore grave**: sono contratto Laravel.
+
+### File ripristinati (da git `abd3e2d7f`)
+
+| Policy | Modello |
+|--------|---------|
+| `ExportPolicy` | `Export` |
+| `ImportPolicy` | `Import` |
+| `FailedImportRowPolicy` | `FailedImportRow` |
+| `FrequencyPolicy` | `Frequency` |
+| `JobManagerPolicy` | `JobManager` |
+| `JobsWaitingPolicy` | `JobsWaiting` |
+| `ParameterPolicy` | `Parameter` |
+| `ResultPolicy` | `Result` |
+
+Stato attuale: **16** file in `app/Models/Policies/` (15 modello + `JobBasePolicy`).
+
+### Forma canonica accettata
+
+`ExportPolicy` può restare minima (`class ExportPolicy extends JobBasePolicy {}`): confermato dal team.
+
+### Prevenzione
+
+- Hub progetto: [modules-structure-rules.md#sacred-artifacts-never-delete](../../../../../../bashscripts/ai/wiki/concepts/modules-structure-rules.md#sacred-artifacts-never-delete)
+- Guard: `bash bashscripts/tools/guard-model-policy-delete.sh`
+- Finding J1 rimosso da [ponytail-audit-over-engineering.md](../reference/raccolta-verifiche.md#ponytail-audit-over-engineering-3b0962b141)

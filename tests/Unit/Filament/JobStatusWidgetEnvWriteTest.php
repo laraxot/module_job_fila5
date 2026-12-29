@@ -204,5 +204,5 @@ it('runs only listed queue subcommands for a super-admin', function (): void {
     $widget->artisan('migrate:fresh --force');
     $widget->artisan('restart');
 
-    expect($widget->out)->toBe('<hr/>done<hr/>');
+    expect($widget->out)->toBe('done');
 });

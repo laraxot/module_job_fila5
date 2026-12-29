@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\Job\Tests\Unit;
 
 use Filament\Forms\Components\Field;
+use Filament\Forms\Components\Select;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
@@ -104,6 +105,42 @@ describe('Job ScheduleForm full schema coverage', function (): void {
                 continue;
             }
             jobInvokeClosures($val, $set, $get);
+        }
+    });
+
+    test('clearing or removing a scheduled command resets its dependent inputs', function (): void {
+        $command = CommandData::from([
+            'name' => 'inspire',
+            'full_name' => 'inspire',
+            'description' => 'demo',
+            'signature' => 'inspire',
+            'arguments' => [],
+            'options' => ['withValue' => [], 'withoutValue' => []],
+        ]);
+        app()->instance(GetCommandsAction::class, new StubGetCommandsAction(new DataCollection(CommandData::class, [$command])));
+
+        $section = (new ScheduleForm)->getFormSchema()['main_section'];
+        Assert::assertInstanceOf(Section::class, $section);
+        $children = $section->getDefaultChildComponents();
+        Assert::assertIsArray($children);
+        $field = $children[0] ?? null;
+        Assert::assertInstanceOf(Select::class, $field);
+        Assert::assertSame('command', $field->getName());
+
+        $hooks = (new \ReflectionProperty($field, 'afterStateUpdated'))->getValue($field);
+        Assert::assertIsArray($hooks);
+        $hook = $hooks[0] ?? null;
+        Assert::assertInstanceOf(\Closure::class, $hook);
+
+        foreach ([null, '', 'no-longer-available'] as $state) {
+            $set = Mockery::mock(Set::class);
+            if ($state === 'no-longer-available') {
+                TestCase::singleExpectation($set, '__invoke')->with('command', null)->once()->andReturnNull();
+            }
+            TestCase::singleExpectation($set, '__invoke')->with('params', [])->once()->andReturnNull();
+            TestCase::singleExpectation($set, '__invoke')->with('options_with_value', [])->once()->andReturnNull();
+
+            $hook($set, $state);
         }
     });
 });

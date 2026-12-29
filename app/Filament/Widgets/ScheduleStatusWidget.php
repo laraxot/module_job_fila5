@@ -35,10 +35,9 @@ class ScheduleStatusWidget extends XotBaseWidget
             throw new AuthorizationException('Only super-admins may run scheduler commands.');
         }
 
-        $this->out .= '<hr/>';
+        // Testo semplice: l'escape lo fa la vista.
         Artisan::call($cmd);
-        $this->out .= e(Artisan::output());
-        $this->out .= '<hr/>';
+        $this->out = trim(Artisan::output(), "\n");
     }
 
     /**

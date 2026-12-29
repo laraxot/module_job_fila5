@@ -7,11 +7,11 @@ return [
         'name' => 'Stato Jobs',
         'plural' => 'Stati Jobs',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Warteschlange',
             'description' => 'Monitoraggio dello stato dei jobs',
         ],
-        'label' => 'Stato Jobs',
-        'sort' => '73',
+        'label' => 'Warteschlangen-Befehle',
+        'sort' => 70,
         'icon' => 'job-status-animated',
     ],
     'fields' => [
@@ -131,7 +131,7 @@ return [
         'job_stopped' => 'Monitoraggio del job fermato',
         'job_exported' => 'Dati esportati correttamente',
     ],
-    'title' => 'Job-Status',
+    'title' => 'Warteschlangen-Befehle',
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
     'widget' => [
@@ -139,4 +139,9 @@ return [
         'queue_connection' => 'Queue-Verbindung',
         'dummy_action' => '1000 Testaktionen',
     ],
+    'commands' => ['queue_clear' => 'Warteschlange leeren: löscht alle wartenden Jobs', 'queue_failed' => 'Fehlgeschlagene Jobs auflisten', 'queue_flush' => 'Alle fehlgeschlagenen Jobs löschen', 'queue_prune-batches' => 'Batches löschen, die älter als 24 Stunden sind', 'queue_prune-failed' => 'Fehlgeschlagene Jobs löschen, die älter als 24 Stunden sind', 'queue_restart' => 'Worker nach dem laufenden Job neu starten', 'queue_retry_all' => 'Alle fehlgeschlagenen Jobs erneut einreihen', 'route_list' => 'Routen der Anwendung auflisten'],
+    'confirm' => 'Dieser Befehl löscht Daten und kann nicht rückgängig gemacht werden. Fortfahren?',
+    'output' => 'Ergebnis des letzten Befehls',
+    'commands_heading' => 'Befehle der Warteschlange',
+    'run' => 'Ausführen',
 ];

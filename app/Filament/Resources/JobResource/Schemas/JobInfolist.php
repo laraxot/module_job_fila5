@@ -32,7 +32,7 @@ class JobInfolist extends XotBaseResourceInfolist
                 ->heading(JobsTable::text('job::job_infolist.sections.summary'))
                 ->columns(2)
                 ->schema([
-                    'job' => TextEntry::make('job')->state(static fn (Job $record): string => JobsTable::describe($record)['job'])->weight('medium'),
+                    'job' => TextEntry::make('job')->state(static fn (Job $record): string => JobsTable::describe($record)['label'])->weight('medium'),
                     'target' => TextEntry::make('target')->state(static fn (Job $record): ?string => JobsTable::describe($record)['target'])->placeholder('—')->copyable(),
                     'state' => TextEntry::make('state')
                         ->state(static fn (Job $record): QueuedJobStateEnum => JobsTable::describe($record)['state'])

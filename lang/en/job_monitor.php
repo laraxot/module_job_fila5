@@ -7,11 +7,11 @@ return [
         'name' => 'Monitor Jobs',
         'plural' => 'Monitor Jobs',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Queue',
             'description' => 'Manage and monitor system jobs',
         ],
-        'label' => 'Monitor Jobs',
-        'sort' => '72',
+        'label' => 'Queue monitor',
+        'sort' => 60,
         'icon' => 'job-monitor-animated',
     ],
     'fields' => [
@@ -108,7 +108,7 @@ return [
         'job_resumed' => 'Job monitoring resumed',
         'job_stopped' => 'Job monitoring stopped',
     ],
-    'title' => 'Job monitor',
+    'title' => 'Queue monitor',
     'label' => 'Missing Label',
     'plural_label' => 'Missing Plural label',
 ];

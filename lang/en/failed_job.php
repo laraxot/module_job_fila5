@@ -9,11 +9,11 @@ return [
         'name' => 'Failed Jobs',
         'plural' => 'Failed Jobs',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Queue',
             'description' => 'Manage and recover failed jobs',
         ],
-        'label' => 'Failed Jobs',
-        'sort' => '93',
+        'label' => 'Failed jobs',
+        'sort' => 30,
         'icon' => 'job-failed-job',
     ],
     'model' => [
@@ -194,6 +194,6 @@ return [
         'sort' => '93',
         'icon' => 'job-failed-job',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Failed job',
+    'plural_label' => 'Failed jobs',
 ];

@@ -1,4 +1,5 @@
 ---
+created: 2026-12-23
 title: "Job · Storie e requisiti parte a"
 type: reference
 qmd: "Job Storie e requisiti parte a indice delle fonti consolidate"
@@ -13,25 +14,25 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Job Module - Product Roadmap](#job-module-product-roadmap-525b023862) · `job-module-product-roadmap.md`
 - [Job Module - Sprint Planning](#job-module-sprint-planning-ffc0d2495e) · `job-module-sprint-planning.md`
 - [navigation translations completion roadmap](#navigation-translations-completion-roadmap-4e6077888d) · `navigation-translations-completion-roadmap.md`
-- [product roadmap](#product-roadmap-9f2205f37a) · `product-roadmap.md`
-- [00 index](#00-index-a264386d1e) · `roadmap/00-index.md`
-- [00 overview](#00-overview-dcc3613ee3) · `roadmap/00-overview.md`
-- [01 current state](#01-current-state-811aadb00c) · `roadmap/01-current-state.md`
-- [01 now](#01-now-dee90f209c) · `roadmap/01-now.md`
-- [02 goals](#02-goals-7e5101f2fd) · `roadmap/02-goals.md`
-- [02 next](#02-next-634f0127ec) · `roadmap/02-next.md`
-- [03 later](#03-later-7b00a20828) · `roadmap/03-later.md`
-- [03 workstreams](#03-workstreams-054ff2df00) · `roadmap/03-workstreams.md`
-- [04 milestones](#04-milestones-43de9a6aa3) · `roadmap/04-milestones.md`
-- [04 risks](#04-risks-c98ea1e40c) · `roadmap/04-risks.md`
-- [README](#readme-c274e4859c) · `roadmap/README.md`
-- [roadmap 2025](#roadmap-2025-7e0cd207a2) · `roadmap-2025.md`
-- [roadmap miglioramenti](#roadmap-miglioramenti-0dec695414) · `roadmap-miglioramenti.md`
+- [product roadmap](../../../../Cms/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md#product-roadmap-9f2205f37a) · `product-roadmap.md`
+- [00 index](../../../../Cms/docs/wiki/reference/raccolta-storie-e-requisiti.md#00-index-a264386d1e) · `roadmap/00-index.md`
+- [00 overview](../../../../Cms/docs/wiki/reference/raccolta-storie-e-requisiti.md#00-overview-dcc3613ee3) · `roadmap/00-overview.md`
+- [01 current state](../../../../Cms/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md#01-current-state-811aadb00c) · `roadmap/01-current-state.md`
+- [01 now](../../../../Cms/docs/wiki/reference/raccolta-storie-e-requisiti.md#01-now-dee90f209c) · `roadmap/01-now.md`
+- [02 goals](../../../../Cms/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md#02-goals-7e5101f2fd) · `roadmap/02-goals.md`
+- [02 next](../../../../Cms/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md#02-next-634f0127ec) · `roadmap/02-next.md`
+- [03 later](../../../../Cms/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md#03-later-7b00a20828) · `roadmap/03-later.md`
+- [03 workstreams](../../../../Cms/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md#03-workstreams-054ff2df00) · `roadmap/03-workstreams.md`
+- [04 milestones](../../../../Cms/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md#04-milestones-43de9a6aa3) · `roadmap/04-milestones.md`
+- [04 risks](../../../../Cms/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md#04-risks-c98ea1e40c) · `roadmap/04-risks.md`
+- [README](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#readme-c274e4859c) · `roadmap/README.md`
+- [roadmap 2025](../../../../Cms/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md#roadmap-2025-7e0cd207a2) · `roadmap-2025.md`
+- [roadmap miglioramenti](../../../../Activity/docs/wiki/reference/raccolta-storie-e-requisiti.md#roadmap-miglioramenti-0dec695414) · `roadmap-miglioramenti.md`
 - [roadmap](#roadmap-strategic-priorities-f61307c44a) · `roadmap-strategic-priorities.md`
-- [roadmap](#roadmap-51abe96bc4) · `roadmap.md`
-- [sprint planning meeting](#sprint-planning-meeting-44941cb7d2) · `sprint-planning-meeting.md`
-- [sprint planning](#sprint-planning-cea677b2e9) · `sprint-planning.md`
-- [STORY —  !-- problema + soluzione in una riga --](#0000-template-story-db2282d44a) · `stories/0000-template.story.md`
+- [roadmap](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#roadmap-51abe96bc4) · `roadmap.md`
+- [sprint planning meeting](../../../../Activity/docs/wiki/reference/raccolta-storie-e-requisiti.md#sprint-planning-meeting-44941cb7d2) · `sprint-planning-meeting.md`
+- [sprint planning](../../../../Cms/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md#sprint-planning-cea677b2e9) · `sprint-planning.md`
+- [STORY —  !-- problema + soluzione in una riga --](../../../../UI/docs/wiki/reference/raccolta-storie-e-requisiti.md#0000-template-story-db2282d44a) · `stories/0000-template.story.md`
 - [Job Module — Table Audit and $model Property](#0017-continuation-story-31ce129169) · `stories/0017-continuation.story.md`
 - [Job Module BMAD Setup](#0019-job-module-bmad-setup-story-44b7803d86) · `stories/0019-job-module-bmad-setup.story.md`
 - [lang files pipe corruption job.story](#0021-lang-files-pipe-corruption-job-story-a48b2834f9) · `stories/0021-lang-files-pipe-corruption-job.story.md`
@@ -512,7 +513,7 @@ I file usano chiavi di traduzione nidificate che rimandano a chiavi principali:
 ## 📚 Documentazione Correlata
 
 - [Translation Standards](../../xot/docs/translation-standards.md)
-- [Navigation Translations Fixes](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-c.md#navigation-translations-fixes-19a5bdf97d)
+- [Navigation Translations Fixes](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-a.md#navigation-translations-fixes-19a5bdf97d)
 
 ---
 
@@ -918,7 +919,7 @@ superseded_by: milestones.md
 
 ## M1 Documentation Baseline
 
-- `roadmap.md` allineato e `docs/roadmap/` completo.
+- `roadmap.md` allineato e `docs/bmad/roadmap/` completo.
 - Link relativi verificati.
 
 ## M2 Operational Readiness
@@ -1051,237 +1052,15 @@ Provide a **robust job processing** system that includes:
 
 Fonte `roadmap-2025.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [roadmap](#roadmap-strategic-priorities-f61307c44a). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md`.
 
-~~~yaml
-title: "roadmap 2025"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "roadmap 2025"
-issues: []
-discussions: []
-status: draft
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# 🎯 JOB MODULE - ROADMAP 2025
-
-**Modulo**: Job ([Description])
-**Status**: 0% COMPLETATO
-**Priority**: LOW
-**PHPStan**: 🚧 Level 0 (N/A errori)
-**Filament**: 🚧 4.x Compatibile
-
----
-## 🎯 MODULE OVERVIEW
-
-Il modulo **Job** [descrizione del modulo].
-
-### 🏗️ Architettura Modulo
-```
-Job Module
-├── 🏛️ Core Features
-│   ├── [Feature 1]
-│   ├── [Feature 2]
-│   └── [Feature 3]
-│
-├── 🔧 Services
-│   ├── [Service 1]
-│   ├── [Service 2]
-│   └── [Service 3]
-│
-└── 🛠️ Utilities
-    ├── [Utility 1]
-    ├── [Utility 2]
-    └── [Utility 3]
-```
-
----
-
-## ✅ COMPLETED FEATURES
-
-### 🏛️ Core Features
-- [ ] **Feature 1**: [Description]
-- [ ] **Feature 2**: [Description]
-- [ ] **Feature 3**: [Description]
-
-### 🔧 Services
-- [ ] **Service 1**: [Description]
-- [ ] **Service 2**: [Description]
-- [ ] **Service 3**: [Description]
-
-### 🛠️ Technical Excellence
-- [ ] **PHPStan level 10**: 0 errori
-- [ ] **Filament 4.x**: Compatibilità completa
-- [ ] **Type Safety**: Type hints completi
-- [ ] **Error Handling**: Gestione errori robusta
-- [ ] **Testing Setup**: Configurazione test
-
----
-
-## 🚧 IN PROGRESS FEATURES
-
-### 🚀 [Feature Name] (Priority: HIGH)
-**Status**: 0% COMPLETATO
-**Timeline**: Q1 2025
-
-#### 📋 Tasks
-- [ ] **Task 1** (Priority: HIGH)
-  - [ ] Subtask 1
-  - [ ] Subtask 2
-  - [ ] Subtask 3
-
-#### 🎯 Success Criteria
-- [ ] Criterion 1
-- [ ] Criterion 2
-- [ ] Criterion 3
-
----
-
-## 📅 PLANNED FEATURES
-
-### 🚀 [Feature Name] (Priority: MEDIUM)
-**Timeline**: Q2 2025
-
-#### 📋 Features
-- [ ] **Feature 1** (Priority: MEDIUM)
-  - [ ] Subtask 1
-  - [ ] Subtask 2
-  - [ ] Subtask 3
-
-#### 🎯 Success Criteria
-- [ ] Criterion 1
-- [ ] Criterion 2
-- [ ] Criterion 3
-
----
-
-## 🛠️ TECHNICAL IMPROVEMENTS
-
-### 🔧 Code Quality (Priority: HIGH)
-**Status**: 0% COMPLETATO
-
-#### 🚧 In Progress
-- [ ] **Testing Coverage** (Priority: HIGH)
-  - [ ] Unit tests for models
-  - [ ] Feature tests for resources
-  - [ ] Integration tests for API
-  - [ ] Browser tests for UI
-
-- [ ] **Performance Optimization** (Priority: MEDIUM)
-  - [ ] Database query optimization
-  - [ ] Caching implementation
-  - [ ] Memory usage optimization
-  - [ ] Response time improvement
-
-#### 🎯 Success Criteria
-- [ ] Test coverage > 80%
-- [ ] Response time < 200ms
-- [ ] Memory usage < 50MB
-- [ ] Zero critical issues
-
----
-
-## 🎯 SUCCESS METRICS
-
-### 📊 Technical Metrics
-- [ ] **PHPStan level 10**: 0 errori
-- [ ] **Filament 4.x**: Compatibile
-- [ ] **Test Coverage**: 80% (target)
-- [ ] **Response Time**: < 200ms
-- [ ] **Memory Usage**: < 50MB
-- [ ] **Uptime**: > 99.9%
-
-### 📈 Business Metrics
-- [ ] **Feature Adoption**: > 80%
-- [ ] **User Satisfaction**: > 4.5/5
-- [ ] **Performance Score**: > 90
-- [ ] **Error Rate**: < 1%
-
----
-
-## 🛠️ IMPLEMENTATION PLAN
-
-### 🎯 Q1 2025 (January - March)
-**Focus**: Core Development
-
-#### January 2025
-- [ ] Module setup
-- [ ] Basic features
-- [ ] Core functionality
-- [ ] Testing setup
-
-#### February 2025
-- [ ] Advanced features
-- [ ] Integration testing
-- [ ] Performance optimization
-- [ ] Documentation
-
-#### March 2025
-- [ ] Final testing
-- [ ] Production deployment
-- [ ] User training
-- [ ] Monitoring setup
-
----
-
-## 🎯 IMMEDIATE NEXT STEPS (Next 30 Days)
-
-### Week 1: Module Setup
-- [ ] Create module structure
-- [ ] Set up basic classes
-- [ ] Configure testing
-- [ ] Set up documentation
-
-### Week 2: Core Development
-- [ ] Implement core features
-- [ ] Create services
-- [ ] Add utilities
-- [ ] Basic testing
-
-### Week 3: Integration
-- [ ] Integrate with other modules
-- [ ] Test integrations
-- [ ] Performance testing
-- [ ] Bug fixing
-
-### Week 4: Documentation & Testing
-- [ ] Complete documentation
-- [ ] Final testing
-- [ ] Performance optimization
-- [ ] Production preparation
-
----
-
-## 🏆 SUCCESS CRITERIA
-
-### ✅ Q1 2025 Goals
-- [ ] Core features implemented
-- [ ] Basic testing complete
-- [ ] Documentation started
-- [ ] Integration working
-
-### 🎯 2025 Year-End Goals
-- [ ] All planned features implemented
-- [ ] Test coverage > 80%
-- [ ] Performance optimized
-- [ ] Documentation complete
-- [ ] Production ready
-- [ ] User satisfaction > 4.5/5
-
----
+**🎯 2025 Year-End Goals**
 
 **Last Updated**: 2025-10-01
 **Next Review**: 2025-11-01
-**Status**: 🚧 PLANNING
-**Confidence Level**: 70%
-
----
-
-*Questa roadmap è specifica per il modulo Job e viene aggiornata regolarmente in base ai progressi e alle nuove esigenze.*
 
 
 <a id="roadmap-miglioramenti-0dec695414"></a>
@@ -2055,237 +1834,18 @@ Job Module
 
 Fonte `roadmap.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [roadmap](#roadmap-strategic-priorities-f61307c44a). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md`.
 
-~~~yaml
-title: "roadmap"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "roadmap"
-issues: []
-discussions: []
-status: draft
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# 🎯 JOB MODULE - ROADMAP 2025
+**🛠️ Technical Excellence**
 
-**Modulo**: Job ([Description])
-**Status**: 0% COMPLETATO
-**Priority**: LOW
-**PHPStan**: 🚧 Level 0 (N/A errori)
-**Filament**: 🚧 4.x Compatibile
-
----
-## 🎯 MODULE OVERVIEW
-
-Il modulo **Job** [descrizione del modulo].
-
-### 🏗️ Architettura Modulo
-```
-Job Module
-├── 🏛️ Core Features
-│   ├── [Feature 1]
-│   ├── [Feature 2]
-│   └── [Feature 3]
-│
-├── 🔧 Services
-│   ├── [Service 1]
-│   ├── [Service 2]
-│   └── [Service 3]
-│
-└── 🛠️ Utilities
-    ├── [Utility 1]
-    ├── [Utility 2]
-    └── [Utility 3]
-```
-
----
-
-## ✅ COMPLETED FEATURES
-
-### 🏛️ Core Features
-- [ ] **Feature 1**: [Description]
-- [ ] **Feature 2**: [Description]
-- [ ] **Feature 3**: [Description]
-
-### 🔧 Services
-- [ ] **Service 1**: [Description]
-- [ ] **Service 2**: [Description]
-- [ ] **Service 3**: [Description]
-
-### 🛠️ Technical Excellence
 - [ ] **PHPStan Level 9**: 0 errori
-- [ ] **Filament 4.x**: Compatibilità completa
-- [ ] **Type Safety**: Type hints completi
-- [ ] **Error Handling**: Gestione errori robusta
-- [ ] **Testing Setup**: Configurazione test
 
----
+**📊 Technical Metrics**
 
-## 🚧 IN PROGRESS FEATURES
-
-### 🚀 [Feature Name] (Priority: HIGH)
-**Status**: 0% COMPLETATO
-**Timeline**: Q1 2025
-
-#### 📋 Tasks
-- [ ] **Task 1** (Priority: HIGH)
-  - [ ] Subtask 1
-  - [ ] Subtask 2
-  - [ ] Subtask 3
-
-#### 🎯 Success Criteria
-- [ ] Criterion 1
-- [ ] Criterion 2
-- [ ] Criterion 3
-
----
-
-## 📅 PLANNED FEATURES
-
-### 🚀 [Feature Name] (Priority: MEDIUM)
-**Timeline**: Q2 2025
-
-#### 📋 Features
-- [ ] **Feature 1** (Priority: MEDIUM)
-  - [ ] Subtask 1
-  - [ ] Subtask 2
-  - [ ] Subtask 3
-
-#### 🎯 Success Criteria
-- [ ] Criterion 1
-- [ ] Criterion 2
-- [ ] Criterion 3
-
----
-
-## 🛠️ TECHNICAL IMPROVEMENTS
-
-### 🔧 Code Quality (Priority: HIGH)
-**Status**: 0% COMPLETATO
-
-#### 🚧 In Progress
-- [ ] **Testing Coverage** (Priority: HIGH)
-  - [ ] Unit tests for models
-  - [ ] Feature tests for resources
-  - [ ] Integration tests for API
-  - [ ] Browser tests for UI
-
-- [ ] **Performance Optimization** (Priority: MEDIUM)
-  - [ ] Database query optimization
-  - [ ] Caching implementation
-  - [ ] Memory usage optimization
-  - [ ] Response time improvement
-
-#### 🎯 Success Criteria
-- [ ] Test coverage > 80%
-- [ ] Response time < 200ms
-- [ ] Memory usage < 50MB
-- [ ] Zero critical issues
-
----
-
-## 🎯 SUCCESS METRICS
-
-### 📊 Technical Metrics
 - [ ] **PHPStan Level 9**: 0 errori
-- [ ] **Filament 4.x**: Compatibile
-- [ ] **Test Coverage**: 80% (target)
-- [ ] **Response Time**: < 200ms
-- [ ] **Memory Usage**: < 50MB
-- [ ] **Uptime**: > 99.9%
-
-### 📈 Business Metrics
-- [ ] **Feature Adoption**: > 80%
-- [ ] **User Satisfaction**: > 4.5/5
-- [ ] **Performance Score**: > 90
-- [ ] **Error Rate**: < 1%
-
----
-
-## 🛠️ IMPLEMENTATION PLAN
-
-### 🎯 Q1 2025 (January - March)
-**Focus**: Core Development
-
-#### January 2025
-- [ ] Module setup
-- [ ] Basic features
-- [ ] Core functionality
-- [ ] Testing setup
-
-#### February 2025
-- [ ] Advanced features
-- [ ] Integration testing
-- [ ] Performance optimization
-- [ ] Documentation
-
-#### March 2025
-- [ ] Final testing
-- [ ] Production deployment
-- [ ] User training
-- [ ] Monitoring setup
-
----
-
-## 🎯 IMMEDIATE NEXT STEPS (Next 30 Days)
-
-### Week 1: Module Setup
-- [ ] Create module structure
-- [ ] Set up basic classes
-- [ ] Configure testing
-- [ ] Set up documentation
-
-### Week 2: Core Development
-- [ ] Implement core features
-- [ ] Create services
-- [ ] Add utilities
-- [ ] Basic testing
-
-### Week 3: Integration
-- [ ] Integrate with other modules
-- [ ] Test integrations
-- [ ] Performance testing
-- [ ] Bug fixing
-
-### Week 4: Documentation & Testing
-- [ ] Complete documentation
-- [ ] Final testing
-- [ ] Performance optimization
-- [ ] Production preparation
-
----
-
-## 🏆 SUCCESS CRITERIA
-
-### ✅ Q1 2025 Goals
-- [ ] Core features implemented
-- [ ] Basic testing complete
-- [ ] Documentation started
-- [ ] Integration working
-
-### 🎯 2025 Year-End Goals
-- [ ] All planned features implemented
-- [ ] Test coverage > 80%
-- [ ] Performance optimized
-- [ ] Documentation complete
-- [ ] Production ready
-- [ ] User satisfaction > 4.5/5
-
----
-
-**Last Updated**: 2025-10-01
-**Next Review**: 2025-11-01
-**Status**: 🚧 PLANNING
-**Confidence Level**: 70%
-
----
-
-*Questa roadmap è specifica per il modulo Job e viene aggiornata regolarmente in base ai progressi e alle nuove esigenze.*
 
 
 <a id="sprint-planning-meeting-44941cb7d2"></a>
@@ -2514,7 +2074,7 @@ Aggiungere prova ripetibile (Pest exit code + conteggio, PHPStan, o skip host do
 
 ## Job Module BMAD Setup
 
-Fonte `stories/0019-job-module-bmad-setup.story.md`
+Fonte `stories/0019-job-module-bmad-setup.story.md` · stato ready-for-dev
 
 <details><summary>Metadati della fonte</summary>
 
@@ -2530,46 +2090,28 @@ qmd: "job bmad setup story"
 
 </details>
 
-# Job Module BMAD Setup
+Testo uguale o quasi a [STORY-504 — PHPInsights crash su charset iso-8859-1 in lang it](#0026-story-504-phpinsights-charset-fix-story-57bdf96cfc). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-storie-e-requisiti-parte-a.md`.
 
-## Context and Problem Statement
+Righe presenti solo qui:
 
-Problema e obiettivo sono descritti nel Decision Outcome (migrazione automatica a MADR).
 
-## Decision Drivers
+**Job Module BMAD Setup**
 
-- Richiesta utente / acceptance criteria della story
-- Vincoli BMAD, second brain, Pest gate e dati sacri
 
-## Considered Options
+**Overview**
 
-- Status quo (non fare)
-- Implementare come descritto nel Decision Outcome
-
-## Decision Outcome
-
-Scelta: **implementare**, perché i driver sopra.
-
-## Overview
 Initial BMAD documentation setup for the Job module.
 
-## Acceptance Criteria
+**Acceptance Criteria**
+
 - [ ] All BMAD docs created in `Modules/Job/docs/`
 - [ ] decision-log.md updated
 - [ ] PHPStan passes on Job module
 - [ ] Pint --dirty passes
 
-## Notes
+**Notes**
+
 Module has 4 Service directories that may need refactoring to Spatie Queuable Actions.
-
-### Consequences
-
-- Buono, perché chiude il gap descritto nel Context
-- Cattivo, perché richiede write-back docs, lock e quality gate
-
-### Confirmation
-
-Aggiungere prova ripetibile (Pest exit code + conteggio, PHPStan, o skip host documentato).
 
 
 <a id="0021-lang-files-pipe-corruption-job-story-a48b2834f9"></a>

@@ -9,11 +9,11 @@ return [
         'name' => 'Failed Import Jobs',
         'plural' => 'Failed Import Jobs',
         'group' => [
-            'name' => 'Sistema',
+            'name' => 'Imports and exports',
             'description' => 'Manage and recover failed jobs',
         ],
-        'label' => 'Failed Import Jobs',
-        'sort' => '93',
+        'label' => 'Rejected rows',
+        'sort' => 91,
         'icon' => 'job-failed-job',
     ],
     'model' => [
@@ -192,6 +192,6 @@ return [
         'sort' => '93',
         'icon' => 'job-failed-job',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Rejected row',
+    'plural_label' => 'Rejected rows',
 ];

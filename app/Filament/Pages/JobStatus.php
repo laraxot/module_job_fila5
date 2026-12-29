@@ -32,7 +32,6 @@ class JobStatus extends XotBasePage
         'queue:prune-failed' => true,
         'queue:restart' => false,
         'queue:retry all' => false,
-        'worker:check' => false,
         'route:list' => false,
     ];
 
@@ -90,17 +89,25 @@ class JobStatus extends XotBasePage
 
     /**
      * Pulsanti della pagina: comandi verificati sul server (story Job 0031). L'etichetta e' la descrizione in italiano;
-     * `danger` = cancella dati, chiede conferma. Esclusi perche' non utilizzabili da un pulsante: `queue:forget` e
-     * `queue:retry-batch` (vogliono un ID), `queue:listen`/`queue:work` (restano appesi), `queue:monitor` (vuole le code).
+     * `danger` = cancella dati, `confirm` = domanda da fare prima di cancellare. Esclusi perche' non utilizzabili da un
+     * pulsante: `queue:forget` e `queue:retry-batch` (vogliono un ID), `queue:listen`/`queue:work` (restano appesi),
+     * `queue:monitor` (vuole le code), `worker:check` (avvierebbe `queue:work` dal server web,
+     * quaeris-tv/base_quaeris_fila5#1332: i worker si gestiscono sul server).
      *
-     * @return list<object{name: string, label: string, danger: bool}>
+     * @return list<object{name: string, label: string, danger: bool, confirm: ?string}>
      */
     public function getActs(): array
     {
         $out = [];
         foreach (self::COMMANDS as $name => $danger) {
             $label = __('job::job_status.commands.'.str_replace([':', ' '], '_', $name));
-            $out[] = (object) ['name' => $name, 'label' => is_string($label) ? $label : $name, 'danger' => $danger];
+            $confirm = $danger ? __('job::job_status.confirm') : null;
+            $out[] = (object) [
+                'name' => $name,
+                'label' => is_string($label) ? $label : $name,
+                'danger' => $danger,
+                'confirm' => is_string($confirm) ? $confirm : null,
+            ];
         }
 
         return $out;

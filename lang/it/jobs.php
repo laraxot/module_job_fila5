@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'table' => [
-        'description' => 'La coda dei lavori in background (connessione database), nell\'ordine in cui un worker li prende: in alto il prossimo. Si aggiorna ogni 10 secondi. I job falliti non stanno qui ma in «Jobs Falliti».',
+        'description' => 'La coda dei lavori in background (connessione database), nell\'ordine in cui un worker li prende: in alto il prossimo. Si aggiorna ogni 10 secondi. I job falliti non stanno qui ma in «Job falliti».',
         'empty_heading' => 'La coda è vuota',
         'empty_description' => 'Nessun job in attesa o in esecuzione in questo momento.',
     ],

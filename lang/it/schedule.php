@@ -7,20 +7,29 @@ return [
         'name' => 'Schedulatore',
         'plural' => 'Schedulatori',
         'group' => [
-            'name' => 'Jobs',
+            'name' => 'Pianificazione',
             'description' => 'Gestione dei job schedulati',
         ],
-        'label' => 'Schedulatore',
-        'sort' => 55,
+        'label' => 'Attività pianificate',
+        'sort' => 81,
         'icon' => 'job-schedule-animated',
     ],
     'resource' => [
         'single' => 'Schedule',
         'plural' => 'Schedules',
         'navigation' => 'Settings',
-        'history' => 'Show run history',
+        'history' => 'Storico delle esecuzioni',
     ],
     'fields' => [
+        'history_started_at' => [
+            'label' => 'Avviata il',
+        ],
+        'history_finished_at' => [
+            'label' => 'Terminata il',
+        ],
+        'history_output' => [
+            'label' => 'Risultato',
+        ],
         'name' => [
             'label' => 'Nome',
             'tooltip' => 'Inserisci il nome del job programmato',
@@ -57,7 +66,7 @@ return [
             'description' => '',
         ],
         'command' => [
-            'label' => 'Command',
+            'label' => 'Comando',
             'tooltip' => 'Inserisci il comando da eseguire',
             'placeholder' => 'Comando',
             'helper_text' => '',
@@ -135,25 +144,29 @@ return [
             'description' => '',
         ],
         'toggleColumns' => [
-            'label' => 'toggleColumns',
+            'label' => 'Colonne',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'reorderRecords' => [
-            'label' => 'reorderRecords',
+            'label' => 'Riordina',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
         'resetFilters' => [
-            'label' => 'resetFilters',
+            'label' => 'Azzera filtri',
             'tooltip' => '',
             'helper_text' => '',
             'description' => '',
         ],
     ],
     'messages' => [
+        'history_empty' => [
+            'label' => 'Nessuna esecuzione registrata',
+            'description' => 'Qui compaiono le esecuzioni, se la pianificazione ha accesa la registrazione dei successi o degli errori.',
+        ],
         'no-records-found' => 'No records found.',
         'save-success' => 'Data saved successfully.',
         'save-error' => 'Error saving data.',
@@ -267,11 +280,11 @@ return [
     'model' => [
         'label' => 'schedule.model',
     ],
-    'label' => 'Schedule',
-    'plural_label' => 'Schedule (Plurale)',
+    'label' => 'Attività pianificata',
+    'plural_label' => 'Attività pianificate',
     'actions' => [
         'create' => [
-            'label' => 'Nuova pianificazione',
+            'label' => 'Crea attività pianificata',
         ],
         'edit' => [
             'label' => 'Modifica Schedule',
@@ -280,49 +293,49 @@ return [
             'label' => 'Elimina Schedule',
         ],
         'createAnother' => [
-            'label' => 'createAnother',
+            'label' => 'Crea e aggiungi un altro',
         ],
         'cancel' => [
-            'label' => 'cancel',
+            'label' => 'Annulla',
         ],
         'add' => [
-            'label' => 'add',
+            'label' => 'Aggiungi',
         ],
         'addBetween' => [
-            'label' => 'addBetween',
+            'label' => 'Inserisci qui',
         ],
         'clone' => [
-            'label' => 'clone',
+            'label' => 'Duplica',
         ],
         'collapse' => [
-            'label' => 'collapse',
+            'label' => 'Comprimi',
         ],
         'collapseAll' => [
-            'label' => 'collapseAll',
+            'label' => 'Comprimi tutto',
         ],
         'expand' => [
-            'label' => 'expand',
+            'label' => 'Espandi',
         ],
         'expandAll' => [
-            'label' => 'expandAll',
+            'label' => 'Espandi tutto',
         ],
         'moveDown' => [
-            'label' => 'moveDown',
+            'label' => 'Sposta giù',
         ],
         'moveUp' => [
-            'label' => 'moveUp',
+            'label' => 'Sposta su',
         ],
         'reorder' => [
-            'label' => 'reorder',
+            'label' => 'Riordina',
         ],
         'applyTableColumnManager' => [
-            'label' => 'applyTableColumnManager',
+            'label' => 'Applica colonne',
         ],
         'openColumnManager' => [
-            'label' => 'openColumnManager',
+            'label' => 'Colonne',
         ],
         'resetColumnManager' => [
-            'label' => 'resetColumnManager',
+            'label' => 'Reimposta',
         ],
     ],
     'crud_widget' => [
@@ -341,7 +354,7 @@ return [
     'status_widget' => [
         'heading' => 'Stato della schedulazione',
     ],
-    'title' => 'Nuova attività pianificata',
-    'heading' => 'Nuova attività pianificata',
+    'title' => 'Crea attività pianificata',
+    'heading' => 'Crea attività pianificata',
     'sub_heading' => 'Comando da eseguire a orari prestabiliti',
 ];

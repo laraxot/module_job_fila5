@@ -62,4 +62,4 @@ Se OK → Lang duplicate keys o sync verso repo da `git remote -v`.
 
 - [code-redundancy-audit.md](../reference/raccolta-verifiche.md#code-redundancy-audit-a490640bbe)
 - [xotbase-table-columns-enforcement.md](../concepts/xotbase-table-columns-enforcement.md)
-- Handoff root: [docs/chat/handoff-job-lang-merge-phpstan-confidence.md](../../../../../../docs/chat/handoff-job-lang-merge-phpstan-confidence.md)
+- Handoff root: [docs/chat/handoff-job-lang-merge-phpstan-confidence.md](../../../../../../docs/rendicontazione/chat/handoff-job-lang-merge-phpstan-confidence.md)

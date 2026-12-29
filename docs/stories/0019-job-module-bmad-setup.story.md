@@ -1,4 +1,6 @@
 ---
+created: 2026-12-03
+updated: 2026-12-28
 type: epic-story
 title: Job Module BMAD Setup
 status: ready-for-dev

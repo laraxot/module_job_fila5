@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Locked;
 use Modules\Job\Actions\DummyAction;
+use Modules\Job\Filament\Pages\JobStatus;
 use Modules\Job\Models\FailedJob;
 use Modules\Job\Models\Job;
 use Modules\Job\Models\JobBatch;
@@ -41,16 +42,17 @@ class JobStatusWidget extends XotBaseWidget
 
     protected int|string|array $columnSpan = 'full';
 
+    /**
+     * Solo letture: aprire la pagina e' una GET e non deve avviare processi. Prima chiamava `worker:check`, che lancia un
+     * worker della coda se non ne trova uno (quaeris-tv/base_quaeris_fila5#1332); ora i worker
+     * si gestiscono solo sul server.
+     *
+     * @see JobStatus
+     */
     public function mount(): void
     {
         Artisan::call('queue:monitor', ['queues' => 'default,queue01,emails']);
-        $this->out .= Artisan::output();
-        Artisan::call('worker:check');
-        $this->out .= Artisan::output();
-
-        $this->out .= '<br/>['.Job::count().'] Jobs';
-        $this->out .= '<br/>['.FailedJob::count().'] Failed Jobs';
-        $this->out .= '<br/>['.JobBatch::count().'] Job Batch';
+        $this->out = trim(Artisan::output(), "\n");
 
         $queueConn = $this->currentQueueConnection();
 
@@ -88,10 +90,9 @@ class JobStatusWidget extends XotBaseWidget
             return;
         }
 
-        $this->out .= '<hr/>';
+        // Testo semplice: l'escape lo fa la vista.
         Artisan::call('queue:'.$cmd);
-        $this->out .= e(Artisan::output());
-        $this->out .= '<hr/>';
+        $this->out = trim(Artisan::output(), "\n");
     }
 
     public function updatedFormData(string $value, string $key): void
@@ -185,8 +186,7 @@ class JobStatusWidget extends XotBaseWidget
     }
 
     /**
-     * Comandi queue:* esposti dal pannello (whitelist, invariata rispetto
-     * al componente Livewire originale).
+     * Comandi queue:* esposti dal pannello (elenco chiuso, senza il prefisso).
      *
      * @return array<int, string>
      */
@@ -199,7 +199,48 @@ class JobStatusWidget extends XotBaseWidget
             'prune-batches',
             'prune-failed',
             'restart',
-            'retry',
+            // Senza «all» il comando vuole un ID e risponde «No retryable jobs found».
+            'retry all',
+        ];
+    }
+
+    /**
+     * Pulsanti della vista: etichetta tradotta e richiesta di conferma, le stesse della pagina JobStatus.
+     *
+     * @return list<object{name: string, command: string, label: string, confirm: ?string, danger: bool}>
+     */
+    public function getActs(): array
+    {
+        $labels = [];
+        foreach ((new JobStatus)->getActs() as $act) {
+            $labels[$act->name] = $act;
+        }
+
+        $out = [];
+        foreach ($this->getAllowedCommands() as $name) {
+            $command = 'queue:'.$name;
+            $act = $labels[$command] ?? null;
+            $out[] = (object) [
+                'name' => $name,
+                'command' => $command,
+                'label' => $act->label ?? $command,
+                'confirm' => $act->confirm ?? null,
+                'danger' => $act->danger ?? false,
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * @return array<string, int> chiave di traduzione => numero di righe
+     */
+    public function getCounters(): array
+    {
+        return [
+            'jobs' => Job::query()->count(),
+            'failed_jobs' => FailedJob::query()->count(),
+            'batches' => JobBatch::query()->count(),
         ];
     }
 }

@@ -1,4 +1,5 @@
 ---
+created: 2026-12-23
 title: "Job · Funzionalita parte c"
 type: reference
 qmd: "Job Funzionalita parte c indice delle fonti consolidate"
@@ -12,19 +13,19 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 
 - [optimization analysis and improvements](#optimization-analysis-and-improvements-c32467fefe) · `optimization-analysis-and-improvements.md`
 - [optimization analysis e improvements](#optimization-analysis-e-improvements-bbf27d51b0) · `optimization-analysis-e-improvements.md`
-- [optimization](#optimization-047c9988bc) · `optimization.md`
+- [optimization](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-a.md#optimization-047c9988bc) · `optimization.md`
 - [optimizations](#optimizations-ef4e8a1bde) · `optimizations.md`
-- [ottimizzazioni correzioni](#ottimizzazioni-correzioni-7ef73e62af) · `ottimizzazioni-correzioni.md`
-- [packages](#packages-e143b3a947) · `packages.md`
-- [prd](#prd-6e41214146) · `prd.md`
-- [product launch plan](#product-launch-plan-bcc5aa03ad) · `product-launch-plan.md`
+- [ottimizzazioni correzioni](../../../../Activity/docs/wiki/reference/raccolta-funzionalita.md#ottimizzazioni-correzioni-7ef73e62af) · `ottimizzazioni-correzioni.md`
+- [packages](../../../../UI/docs/wiki/reference/raccolta-funzionalita.md#packages-e143b3a947) · `packages.md`
+- [prd](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#prd-6e41214146) · `prd.md`
+- [product launch plan](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#product-launch-plan-bcc5aa03ad) · `product-launch-plan.md`
 - [Product Requirements Document (PRD) - Job Module](#product-requirements-document-2996c30627) · `product-requirements-document.md`
-- [product requirements](#product-requirements-5109dfdff4) · `product-requirements.md`
-- [product strategy](#product-strategy-cf7b020e8f) · `product-strategy.md`
+- [product requirements](../../../../Activity/docs/wiki/reference/raccolta-funzionalita.md#product-requirements-5109dfdff4) · `product-requirements.md`
+- [product strategy](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#product-strategy-cf7b020e8f) · `product-strategy.md`
 - [progress](#progress-22c2a37551) · `progress.md`
-- [Lacune di completamento: Job](#project-completion-gaps-864d728f9e) · `project-completion-gaps.md`
-- [Project Structure: Module Job](#project-structure-a57cabbf6c) · `project-structure.md`
-- [index](#index-227028dd74) · `raw/index.md`
+- [Lacune di completamento: Job](../../../../UI/docs/wiki/reference/raccolta-funzionalita.md#project-completion-gaps-864d728f9e) · `project-completion-gaps.md`
+- [Project Structure: Module Job](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#project-structure-a57cabbf6c) · `project-structure.md`
+- [index](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#index-227028dd74) · `raw/index.md`
 - [Artisan dup: risorse esterne](#artisan-dup-7bf8601b1b) · `raw/notes/artisan-dup.md`
 - [Links dup: risorse esterne](#links-dup-83ba927644) · `raw/notes/links-dup.md`
 - [Optimization dup: risorse esterne](#optimization-dup-0ea3c5b95b) · `raw/notes/optimization-dup.md`
@@ -34,52 +35,33 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [Soketi dup: risorse esterne](#soketi-dup-c4f6287624) · `raw/notes/soketi-dup.md`
 - [Tips dup: risorse esterne](#tips-dup-fb7267c232) · `raw/notes/tips-dup.md`
 - [tips](#tips-688a3ec537) · `raw/root-import/tips.md`
-- [readme en](#readme-en-38825943c4) · `readme-en.md`
-- [redundancy analysis](#redundancy-analysis-47194aee1d) · `redundancy-analysis.md`
-- [redundancy report](#redundancy-report-89e175d77a) · `redundancy-report.md`
-- [redundancy analysis](#redundancy-analysis-598fe06d9b) · `redundancy_analysis.md`
-- [Release e README marketing: Job](#release-marketing-standard-742b16730d) · `release-marketing-standard.md`
+- [readme en](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#readme-en-38825943c4) · `readme-en.md`
+- [redundancy analysis](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#redundancy-analysis-47194aee1d) · `redundancy-analysis.md`
+- [redundancy report](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#redundancy-report-89e175d77a) · `redundancy-report.md`
+- [redundancy analysis](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#redundancy-analysis-598fe06d9b) · `redundancy_analysis.md`
+- [Release e README marketing: Job](../../../../Activity/docs/wiki/reference/raccolta-funzionalita-parte-a.md#release-marketing-standard-742b16730d) · `release-marketing-standard.md`
 - [repo](#repo-3efbeeee5b) · `repo.md`
-- [Root files hygiene](#root-files-hygiene-a1ad524e4a) · `root-files-hygiene.md`
+- [Root files hygiene](../../../../Activity/docs/wiki/reference/raccolta-funzionalita-parte-a.md#root-files-hygiene-a1ad524e4a) · `root-files-hygiene.md`
 - [artisan](#artisan-042733072b) · `root-md-files/artisan.md`
-- [rules index](#rules-index-f0aca9f681) · `rules-index.md`
+- [rules index](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#rules-index-f0aca9f681) · `rules-index.md`
 - [Schedule 1: risorse esterne](#schedule-1-external-resources-3775dc335f) · `schedule-1-external-resources.md`
 - [schedule](#schedule-4268e31676) · `schedule.md`
-- [Module Schema](#schema-f52e28bb16) · `schema.md`
-- [Job: scopo, confini e come servirlo meglio](#scopo-5d013d0bdc) · `scopo.md`
-- [second brain](#second-brain-b687e71ed3) · `second-brain.md`
+- [Module Schema](../../../../Activity/docs/wiki/reference/raccolta-funzionalita-parte-a.md#schema-f52e28bb16) · `schema.md`
+- [Job: scopo, confini e come servirlo meglio](../../../../Cms/docs/wiki/reference/raccolta-funzionalita-parte-a.md#scopo-5d013d0bdc) · `scopo.md`
+- [second brain](../../../../Activity/docs/wiki/reference/raccolta-funzionalita-parte-a.md#second-brain-b687e71ed3) · `second-brain.md`
 - [soketi](#soketi-760f1031bf) · `soketi.md`
 - [storage server](#storage-server-0f66069b7e) · `storage-server.md`
 - [Storage server](#storage-server-c6e6d539eb) · `storage_server.md`
-- [structure](#structure-762facfb81) · `structure.md`
-- [Sostenibilità e inbound marketing: Job](#sustainability-and-funding-df458da2ac) · `sustainability-and-funding.md`
+- [structure](../../../../UI/docs/wiki/reference/raccolta-funzionalita.md#structure-762facfb81) · `structure.md`
+- [Sostenibilità e inbound marketing: Job](../../../../UI/docs/wiki/reference/raccolta-funzionalita-parte-a.md#sustainability-and-funding-df458da2ac) · `sustainability-and-funding.md`
 - [tips](#tips-df06b5650b) · `tips.md`
-- [translations](#translations-103e91a802) · `translations.md`
+- [translations](../../../../Activity/docs/wiki/reference/raccolta-funzionalita-parte-a.md#translations-103e91a802) · `translations.md`
 
 <a id="optimization-analysis-and-improvements-c32467fefe"></a>
 
 ## optimization analysis and improvements
 
-Fonte `optimization-analysis-and-improvements.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "optimization analysis and improvements"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "optimization analysis and improvements"
-issues: []
-discussions: []
-module: theme
-topic: optimization-analysis-and-improvements
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `optimization-analysis-and-improvements.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -88,26 +70,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
 ## optimization analysis e improvements
 
-Fonte `optimization-analysis-e-improvements.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "optimization analysis e improvements"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "optimization analysis e improvements"
-issues: []
-discussions: []
-module: theme
-topic: optimization-analysis-e-improvements
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `optimization-analysis-e-improvements.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -118,22 +81,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
 Fonte `optimization.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "optimization"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "optimization"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 https://filamentphp.com/community/danharrin-fast-table-pagination
 
 
@@ -141,26 +88,7 @@ https://filamentphp.com/community/danharrin-fast-table-pagination
 
 ## optimizations
 
-Fonte `optimizations.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "optimizations"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "optimizations"
-issues: []
-discussions: []
-module: theme
-topic: optimizations
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `optimizations.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -169,26 +97,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
 ## ottimizzazioni correzioni
 
-Fonte `ottimizzazioni-correzioni.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "ottimizzazioni correzioni"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "ottimizzazioni correzioni"
-issues: []
-discussions: []
-module: theme
-topic: ottimizzazioni-correzioni
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `ottimizzazioni-correzioni.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -198,22 +107,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 ## packages
 
 Fonte `packages.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "packages"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "packages"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Pacchetti del Modulo Job
 
@@ -286,9 +179,9 @@ status: draft
 * [packages.md](../../../xot/docs/packages.md)
 * [packages.md](../../../../User/docs/wiki/reference/raccolta-funzionalita.md#packages-e143b3a947)
 * [packages.md](../../../ui/docs/packages.md)
-* [packages.md](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-c.md#packages-e143b3a947)
+* [packages.md](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-a.md#packages-e143b3a947)
 * [packages.md](../../../job/docs/packages.md)
-* [packages.md](../../../../Media/docs/wiki/reference/raccolta-funzionalita-parte-b.md#packages-e143b3a947)
+* [packages.md](../../../../Media/docs/wiki/reference/raccolta-funzionalita.md#packages-e143b3a947)
 * [packages.md](../../Tenant/docs/packages.md)
 
 ### Versione Incoming
@@ -304,22 +197,6 @@ status: draft
 ## prd
 
 Fonte `prd.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "prd"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "prd"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # PRD - Job Module (2025-2026 Lean Standard)
 
@@ -367,22 +244,6 @@ Background task management, scheduling, and import/export processes are currentl
 ## product launch plan
 
 Fonte `product-launch-plan.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "product launch plan"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "product launch plan"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Job - Product Launch Plan
 
@@ -448,23 +309,6 @@ Rilasciare **Job** in modo controllato, misurabile e coerente con il suo ruolo: 
 
 Fonte `product-requirements-document.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "PRD"
-issues: []
-discussions: []
-title: "Product Requirements Document (PRD) - Job Module"
-module: "Job"
-type: concept
-tags: [PRD, job]
-created: 2026-08-04
-updated: 2026-08-04
-status: draft
-~~~
-
-</details>
-
 # Product Requirements Document (PRD) - Job Module
 
 **Module**: Job
@@ -491,22 +335,6 @@ Job module for Laraxot platform providing core functionality.
 ## product requirements
 
 Fonte `product-requirements.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "product requirements"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "product requirements"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Product Requirements Document (PRD)
 
@@ -636,22 +464,6 @@ Laravel Queue (built-in)
 
 Fonte `product-strategy.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "product strategy"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "product strategy"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 # Job - Product Strategy
 
 > Strategia prodotto. Modulo.
@@ -713,22 +525,6 @@ Portare **Job** a uno stato in cui il progetto ottiene un vantaggio netto e misu
 
 Fonte `progress.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "progress"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "progress"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 https://philo.dev/laravel-batches-and-real-time-progress-with-livewire/
 
 
@@ -736,23 +532,7 @@ https://philo.dev/laravel-batches-and-real-time-progress-with-livewire/
 
 ## Lacune di completamento: Job
 
-Fonte `project-completion-gaps.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Lacune di completamento: Job"
-type: audit
-status: open
-created: 2026-10-28
-updated: 2026-10-28
-tags: [project-readiness, documentation, module]
-qmd: "Job module lacune completamento progetto backlog documentazione qualità gate test integrazione"
-related:
-  - "../../Xot/docs/project-completion-readiness.md"
-~~~
-
-</details>
+Fonte `project-completion-gaps.md` · stato open
 
 # Lacune di completamento: Job
 
@@ -813,7 +593,7 @@ Lettura read-only delle 32 story locali (`*.story.md`): 15 hanno uno stato diver
 - `ready-for-dev`: [`job-livewire-ritiro-con-widget-gemelli.story.md`](raccolta-storie-e-requisiti-parte-d.md#job-livewire-ritiro-con-widget-gemelli-story-3b775f7a93)
 - `ready-for-dev`: [`job-module-bmad-setup.story.md`](stories/job-module-bmad-setup.story.md)
 - `ready-for-dev`: [`job-widget-clock-queuelisten-e-processo-bloccante.story.md`](raccolta-storie-e-requisiti-parte-d.md#job-widget-clock-queuelisten-e-processo-bloccante-story-94eff2bcfc)
-- `review`: [`4.26.phpstan-regression-remediation.story.md`](../../stories/4.26.phpstan-regression-remediation.story.md)
+- `review`: [`4.26.phpstan-regression-remediation.story.md`](../../bmad/stories/4.26.phpstan-regression-remediation.story.md)
 - `draft`: [`docs-reorg-core.story.md`](raccolta-storie-e-requisiti.md#docs-reorg-core-story-1bd6e99e38)
 
 Prima di lavorare su questi elementi, verificare lo stato canonico nello sprint status, claim/lock e dipendenze. Una story senza `status` non va considerata automaticamente completata.
@@ -824,22 +604,6 @@ Prima di lavorare su questi elementi, verificare lo stato canonico nello sprint 
 ## Project Structure: Module Job
 
 Fonte `project-structure.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "project structure"
-issues: []
-discussions: []
-title: "Project Structure: Module Job"
-type: documentation
-created: 2026-05-11
-updated: 2026-05-11
-tags: [structure, architecture, module]
-status: draft
-~~~
-
-</details>
 
 # Project Structure: Module **Job**
 
@@ -963,21 +727,6 @@ git commit -m "docs: add wiki structure for Job"
 
 Fonte `raw/index.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "index"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "index"
-issues: []
-discussions: []
-~~~
-
-</details>
-
 # Raw Sources: Job
 
 Questo layer contiene le fonti grezze: documenti immutabili che l'LLM legge ma non modifica.
@@ -1029,25 +778,6 @@ discussions: []
 
 Fonte `raw/notes/artisan-dup.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "artisan dup"
-issues: []
-discussions: []
-title: 'Artisan dup: risorse esterne'
-module: Job
-type: reference
-slug: artisan-dup
-description: 'Elenco di 4 riferimenti esterni raccolti per artisan dup, deduplicati e convertiti da un dump di link.'
-tags: [migrato-da-txt, job]
-converted_from: artisan-dup.txt
-created: 2026-08-24
-updated: 2026-08-24
-~~~
-
-</details>
-
 # Artisan dup: risorse esterne
 
 > Fonti raccolte durante lo studio dell'argomento. Una fonte vale quando la si
@@ -1067,41 +797,12 @@ updated: 2026-08-24
 
 Fonte `raw/notes/links-dup.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [links](raccolta-funzionalita-parte-b.md#links-53870392a0), [Schedule 1: risorse esterne](#schedule-1-external-resources-3775dc335f). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-funzionalita-parte-c.md`.
 
-~~~yaml
-qmd: "links dup"
-issues: []
-discussions: []
-title: 'Links dup: risorse esterne'
-module: Job
-type: reference
-slug: links-dup
-description: 'Elenco di 5 riferimenti esterni raccolti per links dup, deduplicati e convertiti da un dump di link.'
-tags: [migrato-da-txt, job]
-converted_from: links-dup.txt
-created: 2026-08-24
-updated: 2026-08-24
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Links dup: risorse esterne
-
-> Fonti raccolte durante lo studio dell'argomento. Una fonte vale quando la si
-> collega a un punto del codice: leggila, poi trova dove è già applicata.
-
-## Note
-
-- php artisan queue:listen --queue=sendemail
-
-## Riferimenti
-
-- <https://betterprogramming.pub/laravel-fail-retry-or-delay-a-queued-job-from-itself-41e0bb14440c>
-- <https://www.section.io/engineering-education/managing-queues-beanstalkd/>
-- <https://www.honeybadger.io/blog/job-queues-and-workers-in-laravel-apps/>
-- <https://websolutionstuff.com/post/laravel-9-cron-job-task-scheduling-tutorial  !!>
-- <https://github.com/brendt/aggregate.stitcher.io/tree/v2/app/Jobs  !!!!>
+**Links dup: risorse esterne**
 
 
 <a id="optimization-dup-0ea3c5b95b"></a>
@@ -1109,25 +810,6 @@ updated: 2026-08-24
 ## Optimization dup: risorse esterne
 
 Fonte `raw/notes/optimization-dup.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "optimization dup"
-issues: []
-discussions: []
-title: 'Optimization dup: risorse esterne'
-module: Job
-type: reference
-slug: optimization-dup
-description: 'Elenco di 1 riferimenti esterni raccolti per optimization dup, deduplicati e convertiti da un dump di link.'
-tags: [migrato-da-txt, job]
-converted_from: optimization-dup.txt
-created: 2026-08-24
-updated: 2026-08-24
-~~~
-
-</details>
 
 # Optimization dup: risorse esterne
 
@@ -1145,25 +827,6 @@ updated: 2026-08-24
 
 Fonte `raw/notes/progress-dup.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "progress dup"
-issues: []
-discussions: []
-title: 'Progress dup: risorse esterne'
-module: Job
-type: reference
-slug: progress-dup
-description: 'Elenco di 1 riferimenti esterni raccolti per progress dup, deduplicati e convertiti da un dump di link.'
-tags: [migrato-da-txt, job]
-converted_from: progress-dup.txt
-created: 2026-08-24
-updated: 2026-08-24
-~~~
-
-</details>
-
 # Progress dup: risorse esterne
 
 > Fonti raccolte durante lo studio dell'argomento. Una fonte vale quando la si
@@ -1180,25 +843,6 @@ updated: 2026-08-24
 
 Fonte `raw/notes/repo-dup.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "repo dup"
-issues: []
-discussions: []
-title: 'Repo dup: risorse esterne'
-module: Job
-type: reference
-slug: repo-dup
-description: 'Elenco di 1 riferimenti esterni raccolti per repo dup, deduplicati e convertiti da un dump di link.'
-tags: [migrato-da-txt, job]
-converted_from: repo-dup.txt
-created: 2026-08-24
-updated: 2026-08-24
-~~~
-
-</details>
-
 # Repo dup: risorse esterne
 
 > Fonti raccolte durante lo studio dell'argomento. Una fonte vale quando la si
@@ -1214,25 +858,6 @@ updated: 2026-08-24
 ## Schedule 1 dup: risorse esterne
 
 Fonte `raw/notes/schedule-1-dup.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "schedule 1 dup"
-issues: []
-discussions: []
-title: 'Schedule 1 dup: risorse esterne'
-module: Job
-type: reference
-slug: schedule-1-dup
-description: 'Elenco di 5 riferimenti esterni raccolti per schedule 1 dup, deduplicati e convertiti da un dump di link.'
-tags: [migrato-da-txt, job]
-converted_from: schedule-1-dup.txt
-created: 2026-08-24
-updated: 2026-08-24
-~~~
-
-</details>
 
 # Schedule 1 dup: risorse esterne
 
@@ -1254,50 +879,12 @@ updated: 2026-08-24
 
 Fonte `raw/notes/soketi-dup.md`
 
-<details><summary>Metadati della fonte</summary>
+Testo uguale o quasi a [soketi](#soketi-760f1031bf), [Schedule 1: risorse esterne](#schedule-1-external-resources-3775dc335f). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-funzionalita-parte-c.md`.
 
-~~~yaml
-qmd: "soketi dup"
-issues: []
-discussions: []
-title: 'Soketi dup: risorse esterne'
-module: Job
-type: reference
-slug: soketi-dup
-description: 'Elenco di 12 riferimenti esterni raccolti per soketi dup, deduplicati e convertiti da un dump di link.'
-tags: [migrato-da-txt, job]
-converted_from: soketi-dup.txt
-created: 2026-08-24
-updated: 2026-08-24
-~~~
+Righe presenti solo qui:
 
-</details>
 
-# Soketi dup: risorse esterne
-
-> Fonti raccolte durante lo studio dell'argomento. Una fonte vale quando la si
-> collega a un punto del codice: leggila, poi trova dove è già applicata.
-
-## Note
-
-- laravel/Themes/SandBox/node_modules/pusher-js/README.md
-- //----------- TESTER
-- //--------- VIDEO -------------
-
-## Riferimenti
-
-- <https://github.com/Safemood/REAL-TIME-LARAVEL-9-SOKETI/>
-- <https://medium.com/@tthdvd/laravel-reactjs-soketi-triumvirates-step-by-step-guide-to-build-a-real-time-webapp-part-2-f1ed815ec539>
-- <https://3ws.nl/updates/starting-with-laravel-echo-and-pusherjs>
-- <https://stackoverflow.com/questions/72827752/issues-with-pusher-js-client-in-vue>
-- <https://kbouzidi.com/real-time-events-with-laravel-and-soketi>
-- <https://laravel.io/forum/10-09-2016-howto-broadcasting-laravel-echo-laravel-echo-server-and-jwt>
-- <https://github.com/laravel/echo/issues/189>
-- <https://medium.com/@marques.joaopereira/laravel-echo-laravel-echo-server-api-authentication-using-passport-1d6b847f91c6>
-- <https://aboutyou.tech/blog/setup-and-scale-a-websocket-server-with-laravel/>
-- <https://medium.com/@antoine.lame/using-soketi-with-laravel-902ee1e6b7b>
-- <https://www.piesocket.com/websocket-tester>
-- <https://www.youtube.com/watch?v=mDnsC-sfG7I>
+**Soketi dup: risorse esterne**
 
 
 <a id="tips-dup-fb7267c232"></a>
@@ -1305,25 +892,6 @@ updated: 2026-08-24
 ## Tips dup: risorse esterne
 
 Fonte `raw/notes/tips-dup.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "tips dup"
-issues: []
-discussions: []
-title: 'Tips dup: risorse esterne'
-module: Job
-type: reference
-slug: tips-dup
-description: 'Elenco di 1 riferimenti esterni raccolti per tips dup, deduplicati e convertiti da un dump di link.'
-tags: [migrato-da-txt, job]
-converted_from: tips-dup.txt
-created: 2026-08-24
-updated: 2026-08-24
-~~~
-
-</details>
 
 # Tips dup: risorse esterne
 
@@ -1365,22 +933,6 @@ Canonico: `laravel/Modules/Job/docs/tips.md`. Qui non ci sono istruzioni: seguir
 ## readme en
 
 Fonte `readme-en.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "readme en"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "readme en"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # ⚙️ Job: English presentation
 
@@ -1443,26 +995,7 @@ Frontoffice stack: **Tailwind · Alpine · Lit · DaisyUI · Flowbite · Filamen
 
 ## redundancy analysis
 
-Fonte `redundancy-analysis.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "redundancy analysis"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "redundancy analysis"
-issues: []
-discussions: []
-module: theme
-topic: REDUNDANCY_ANALYSIS
-canonical: ../../../Themes/docs/shared-components/REDUNDANCY_ANALYSIS.md
-status: stub
-~~~
-
-</details>
+Fonte `redundancy-analysis.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/REDUNDANCY_ANALYSIS.md
 
@@ -1472,22 +1005,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/REDUNDANCY_A
 ## redundancy report
 
 Fonte `redundancy-report.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "redundancy report"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "redundancy report"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 - Inventario [ridondanze cross-modulo](raccolta-funzionalita-parte-c.md#redundancy-report-89e175d77a)
 - Concetti [ridondanze cross-cutting](../Xot/docs/wiki/concepts/ridondanze-cross-cutting-codebase.md)
@@ -1579,24 +1096,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/REDUNDANCY_A
 
 ## Release e README marketing: Job
 
-Fonte `release-marketing-standard.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "release marketing standard"
-issues: []
-discussions: []
-title: "Release e README marketing: Job"
-type: reference
-status: approved
-tags: [release, semantic-versioning, changelog, readme, marketing]
-created: "2026-05-26"
-updated: "2026-05-26"
-issue: "https://github.com/provtv/base_ptv_fila5_mono/issues/153"
-~~~
-
-</details>
+Fonte `release-marketing-standard.md` · stato approved
 
 # Release e README marketing: Job
 
@@ -1621,22 +1121,6 @@ La configurazione usa semantic-release con Conventional Commits, changelog, GitH
 ## repo
 
 Fonte `repo.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "repo"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "repo"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 https://github.com/mooxphp/jobs/tree/main
 
@@ -1673,26 +1157,7 @@ https://fly.io/laravel-bytes/streaming-fly-machines/
 
 ## rules index
 
-Fonte `rules-index.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "rules index"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "rules index"
-issues: []
-discussions: []
-module: theme
-topic: rules-index
-canonical: ../../../Themes/docs/shared-components/rules-index.md
-status: stub
-~~~
-
-</details>
+Fonte `rules-index.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/rules-index.md
 
@@ -1702,26 +1167,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/rules-index.
 ## Schedule 1: risorse esterne
 
 Fonte `schedule-1-external-resources.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-qmd: "schedule 1"
-issues: []
-discussions: []
-title: 'Schedule 1: risorse esterne'
-module: Job
-type: reference
-slug: schedule-1
-description: 'Elenco di 5 riferimenti esterni raccolti per schedule 1, deduplicati e convertiti da un dump di link.'
-tags: [migrato-da-txt, job]
-converted_from: schedule_1.txt
-created: 2026-08-24
-updated: 2026-08-24
-status: draft
-~~~
-
-</details>
 
 # Schedule 1: risorse esterne
 
@@ -1742,22 +1187,6 @@ status: draft
 ## schedule
 
 Fonte `schedule.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "schedule"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "schedule"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 https://healthchecks.io/
 
@@ -1795,23 +1224,6 @@ https://github.com/hmazter/laravel-schedule-list
 ## Module Schema
 
 Fonte `schema.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-type: note
-tags: [documentation]
-updated: 2026-09-26
-qmd: "schema"
-issues: []
-discussions: []
-title: "Module Schema"
-module: "Job"
-created: "2026-04-15T08:28:44Z"
-status: draft
-~~~
-
-</details>
 
 # Job Module Schema
 
@@ -2142,26 +1554,7 @@ grep -rn 'extends \(Resource\|Page\|ListRecords\|CreateRecord\|EditRecord\|Widge
 
 ## second brain
 
-Fonte `second-brain.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "second brain"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "second brain"
-issues: []
-discussions: []
-module: theme
-topic: second-brain
-canonical: ../../../Themes/docs/shared-components/second-brain.md
-status: stub
-~~~
-
-</details>
+Fonte `second-brain.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/second-brain.md
 
@@ -2171,22 +1564,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/second-brain
 ## soketi
 
 Fonte `soketi.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "soketi"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "soketi"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 https://github.com/Safemood/REAL-TIME-LARAVEL-9-SOKETI/
 
@@ -2224,22 +1601,6 @@ https://www.youtube.com/watch?v=mDnsC-sfG7I
 ## storage server
 
 Fonte `storage-server.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "storage server"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "storage server"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 Wasabi Hot Cloud Storage
 
@@ -2287,7 +1648,7 @@ https://github.com/amincheloh/cookbook/blob/master/docs/how-to-use-minio-as-lara
 
 ## Storage server
 
-Fonte `storage_server.md`
+Fonte `storage_server.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -2310,46 +1671,7 @@ superseded_by: storage-server.md
 
 </details>
 
-Wasabi Hot Cloud Storage
-
-Rabata.io Cloud Storage
-
-Backblaze B2 Cloud Storage
------------------------------------------------------
-Google Cloud Storage
-github superbalist/laravel-google-cloud-storage
------------------------------------------------------
-Microsoft Azure Blob Storage
-
-DigitalOcean Spaces
-
-Backblaze B2
-
-Storj DCS
-
-Telnyx Storage
------------------------------------------
-Cloudflare R2
-https://medium.com/@antoine.lame/cloudflare-r2-storage-with-laravel-in-5-minutes-553a5403c6f8#:~:text=Cloudflare%20R2%20is%20an%20S3,disk%20that%20uses%20Cloudflare%20R2.
-----------------------------------------
-
-IBM Cloud Object Storage
-
-Oracle (OCI) Object Storage
-
-Impossible Cloud Object Storage
-
-----------------------------------------------
-Linode
-https://stackoverflow.com/questions/61407039/laravel-use-linodes-storage-object-as-an-alternative-to-aws-s3
-----------------------------------------------
-Dropbox
-composer require spatie/flysystem-dropbox
-----------------------------------------------
-Minio
-https://laravel-news.com/minio-s3-compliant-storage
-https://github.com/amincheloh/cookbook/blob/master/docs/how-to-use-minio-as-laravel-file-storage.md
-------------------------------------------------
+Testo uguale o quasi a [storage server](#storage-server-0f66069b7e). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-funzionalita-parte-c.md`.
 
 
 <a id="structure-762facfb81"></a>
@@ -2357,22 +1679,6 @@ https://github.com/amincheloh/cookbook/blob/master/docs/how-to-use-minio-as-lara
 ## structure
 
 Fonte `structure.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "structure"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "structure"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Struttura del Modulo Job
 
@@ -2521,18 +1827,18 @@ namespace Modules\Job\App\Filament\Resources;
 * [structure.md](../../../xot/docs/config/structure.md)
 * [structure.md](../../../../User/docs/wiki/reference/raccolta-funzionalita.md#structure-762facfb81)
 * [structure.md](../../../ui/docs/structure.md)
-* [structure.md](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-d.md#structure-762facfb81)
+* [structure.md](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-b.md#structure-762facfb81)
 * [structure.md](../../../job/docs/structure.md)
-* [structure.md](../../../../Media/docs/wiki/reference/raccolta-funzionalita-parte-b.md#structure-762facfb81)
+* [structure.md](../../../../Media/docs/wiki/reference/raccolta-funzionalita.md#structure-762facfb81)
 * [structure.md](../../Tenant/docs/structure.md)
-* [structure.md](../../../../Activity/docs/wiki/reference/raccolta-funzionalita-parte-b.md#structure-762facfb81)
+* [structure.md](../../../../Activity/docs/wiki/reference/raccolta-funzionalita-parte-a.md#structure-762facfb81)
 * [structure.md](../../../cms/docs/structure.md)
-* [structure.md](../../../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-c.md#structure-2200f7bb08)
-* [structure.md](../../../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-a.md#structure-ea3521961a)
+* [structure.md](../../../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-a.md#structure-2200f7bb08)
+* [structure.md](../../../../Cms/docs/wiki/reference/raccolta-interfaccia.md#structure-ea3521961a)
 
 ### Versione Incoming
 
-* [structure.md](../../../../Cms/docs/wiki/reference/raccolta-interfaccia-parte-a.md#structure-ea3521961a)
+* [structure.md](../../../../Cms/docs/wiki/reference/raccolta-interfaccia.md#structure-ea3521961a)
 
 
 <a id="sustainability-and-funding-df458da2ac"></a>
@@ -2580,21 +1886,6 @@ Quando cambiano modello economico, contenuti, policy partner, privacy o accessib
 
 Fonte `tips.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "tips"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "tips"
-issues: []
-discussions: []
-~~~
-
-</details>
-
 https://dudi.dev/optimize-laravel-database-queries/
 
 
@@ -2603,22 +1894,6 @@ https://dudi.dev/optimize-laravel-database-queries/
 ## translations
 
 Fonte `translations.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "translations"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "translations"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Traduzioni del Modulo Job
 
@@ -2686,12 +1961,12 @@ return [
 * [translations.md](../../../dental/docs/translations.md)
 * [translations.md](../../../../User/docs/wiki/reference/raccolta-funzionalita.md#translations-103e91a802)
 * [translations.md](../../../ui/docs/translations.md)
-* [translations.md](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-c.md#translations-3b00739483)
-* [translations.md](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-g.md#translations-103e91a802)
+* [translations.md](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-a.md#translations-3b00739483)
+* [translations.md](../../../../Lang/docs/wiki/reference/raccolta-funzionalita-parte-c.md#translations-103e91a802)
 * [translations.md](../../../job/docs/translations.md)
-* [translations.md](../../../../Media/docs/wiki/reference/raccolta-funzionalita-parte-b.md#translations-103e91a802)
+* [translations.md](../../../../Media/docs/wiki/reference/raccolta-funzionalita.md#translations-103e91a802)
 * [translations.md](../../Tenant/docs/translations.md)
-* [translations.md](../../../../Activity/docs/wiki/reference/raccolta-funzionalita-parte-b.md#translations-103e91a802)
+* [translations.md](../../../../Activity/docs/wiki/reference/raccolta-funzionalita-parte-a.md#translations-103e91a802)
 * [translations.md](../../../patient/docs/translations.md)
 * [translations.md](../../../cms/docs/translations.md)
 

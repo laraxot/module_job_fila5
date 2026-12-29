@@ -7,11 +7,11 @@ return [
         'name' => 'Scheduler',
         'plural' => 'Scheduler',
         'group' => [
-            'name' => 'System',
+            'name' => 'Scheduling',
             'description' => 'Scheduled commands, scheduler and queue',
         ],
-        'label' => 'Scheduler',
-        'sort' => 71,
+        'label' => 'Scheduler status',
+        'sort' => 80,
         'icon' => 'heroicon-o-clock',
     ],
     'title' => 'Scheduler and queue',
@@ -21,7 +21,7 @@ return [
         'dead' => 'Stopped',
         'last' => 'last heartbeat :at.',
         'never' => 'no heartbeat recorded.',
-        'fix' => 'Without the scheduler no scheduled command starts (syncs, signals, auto trading). The server needs this crontab line (crontab -e):',
+        'fix' => 'Without the scheduler no scheduled command starts. The server needs this crontab line (crontab -e):',
     ],
     'queue' => [
         'heading' => 'Job queue',

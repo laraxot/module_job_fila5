@@ -7,11 +7,11 @@ return [
         'name' => 'Job Batch',
         'plural' => 'Job Batches',
         'group' => [
-            'name' => 'Jobs',
+            'name' => 'Warteschlange',
             'description' => 'Gestione dei processi in background',
         ],
-        'label' => 'Job Batch',
-        'sort' => '10',
+        'label' => 'Job-Batches',
+        'sort' => 50,
         'icon' => 'job-batch-animated',
     ],
     'fields' => [
@@ -203,6 +203,6 @@ return [
     'model' => [
         'label' => 'job batch.model',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Job-Batch',
+    'plural_label' => 'Job-Batches',
 ];

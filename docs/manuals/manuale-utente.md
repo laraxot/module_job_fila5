@@ -1,173 +1,232 @@
 ---
-title: "Manuale utente — Job"
-type: user-manual
+title: "Manuale utente — Pannello Job"
+document_type: guide
 status: active
 module: Job
-screenshot: assets/job-admin-dashboard.webp
-updated: 2026-12-01
-qmd: "manuale utente job"
+updated: 2026-12-28
+qmd: "manuale utente job pannello admin"
 ---
 
-# Modulo Job — pannello `job/admin`
+# Manuale utente — Pannello Job
 
-Il pannello di amministrazione del modulo Job raccoglie code, job, job falliti, batch, pianificazioni e impostazioni del worker. Tutte le schermate sotto sono catturate dall'istanza di prova isolata (DB senza dati, utente sintetico super-admin) con `bashscripts/tools/docs/manual-screenshots.mjs`. Le liste sono vuote perché il DB di prova non contiene righe: dove sta scritto «Nessun risultato» è lo stato reale, non un'assenza di funzioni.
+Questo manuale descrive il pannello del modulo **Job**, su `/job/admin`. Ogni schermata è una cattura reale, con
+data e rotta nella didascalia e la sua impronta in `screenshots.json`. I dati che si vedono sono inventati per la prova.
 
 ## Scopo
 
-Monitorare e gestire le code di job in stile Horizon: stato dei worker, job in coda, job falliti, batch, attività pianificate e impostazioni di `queue:work`.
+Un «job» è un lavoro che l'applicazione svolge dietro le quinte: rigenerare un report, importare un file, inviare
+messaggi. I job aspettano in una coda e un programma sul server, il *worker*, li esegue uno alla volta. Questo pannello
+serve a capire se la coda avanza, a leggere perché un job è fallito e a riprovarlo.
 
 ## Accesso
 
-- Login: `/job/admin/login` (form Filament «Accedi», campi Email e Password, checkbox «Ricordami», link «Hai smarrito la password?»).
-- Il pannello è protetto dal middleware Filament `Authenticate` (vedi `php artisan route:list --path=job/admin`).
-- Le pagine di monitoraggio e le impostazioni sono riservate al super-admin: `SuperAdminOnlyTrait` in `app/Filament/Widgets/JobStatusWidget.php`.
+Pagina di accesso: `/job/admin/login`. Campi **Email** e **Password** (il pulsante «Mostra password» la rende
+leggibile), casella **Ricordami** e link **Hai smarrito la password?**.
 
-## Attori
+![Pagina di accesso con i campi Email e Password, la casella Ricordami e il pulsante Accedi](assets/job-admin-login.webp)
 
-| Attore | Cosa risulta verificato |
+*Figura: pagina di accesso al pannello — schermata reale del 28 dicembre 2026 (`/job/admin/login`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
+
+Chi può entrare, secondo il codice:
+
+- i ruoli `super-admin` e `job::admin` superano i controlli sugli elenchi (`JobBasePolicy::before()`);
+- le righe di **Job falliti** le vede solo il `super-admin` (`FailedJobResource::getEloquentQuery()`);
+- **Monitoraggio della coda**, **Comandi della coda**, **Stato dello scheduler** e **Impostazioni** sono del solo
+  `super-admin` (`SuperAdminOnlyTrait`).
+
+Le schermate sono state prese con un utente `super-admin`: il pannello visto da `job::admin` non è stato provato.
+
+## Il menu
+
+| Gruppo | Voci |
 |---|---|
-| Ospite | Accede alla pagina `job/admin/login` (screenshot `job-admin-login`). Le altre pagine non sono state provate senza login. |
-| Super-admin (utente di prova) | Vede tutte le pagine illustrate, incluse Job Monitor e Impostazioni. |
-| Altri utenti del pannello | Non verificato: `JobStatusWidget::canView()` (`app/Filament/Widgets/JobStatusWidget.php`) limita il widget ai super-admin, ma non sono state provate altre utenze. |
+| Coda | Job in coda, Job in attesa, Job falliti, Job eseguiti, Batch di job, Monitoraggio della coda, Comandi della coda |
+| Pianificazione | Stato dello scheduler, Attività pianificate |
+| Importazioni ed esportazioni | Importazioni, Righe scartate, Esportazioni |
+| Configurazione | Impostazioni |
 
-Matrici di permessi per ogni risorsa: non verificate; dipendono da policy e seeder del modulo.
+Il numero accanto a una voce è il conteggio delle righe; può restare indietro di qualche minuto. «Pannello principale»,
+in fondo, riporta al pannello generale.
 
-## Navigazione
+## Dashboard
 
-Il menu laterale (screenshot `job-admin-dashboard`) ha quattro gruppi:
+Rotta: `/job/admin`.
 
-- **Sistema**: Job Monitor, Job Status.
-- **Gruppo senza titolo**: Job Manager, Importazione Dati, Jobs Import Falliti, Jobs Falliti, Esportazione Dati. Ogni voce mostra un contatore.
-- **Jobs**: Job Batch, Jobs, Schedulatore.
-- **Job**: Jobs in attesa.
-- **Configurazione**: Impostazioni.
+![Dashboard con tre riquadri: job in attesa, job falliti e ultima importazione](assets/job-admin-dashboard.webp)
 
-Il link «Pannello principale» in fondo al menu riporta al pannello generale.
+*Figura: dashboard con i numeri della coda — schermata reale del 28 dicembre 2026 (`/job/admin`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
 
-## Pagine
+Tre riquadri: quanti job aspettano (e quanti sono in esecuzione), quanti sono falliti, quando è avvenuta l'ultima
+importazione e con quante righe riuscite. Se «Job falliti» non è zero, parti da lì.
 
-### Login — `job-admin-login`
+## Job in coda
 
-![Login del pannello Job](assets/job-admin-login.webp)
+Rotta: `/job/admin/jobs`.
 
-Form di accesso Filament con logo della pizza, titolo «Accedi», campi Email e Password, pulsante rosso «Accedi».
+![Elenco dei job in coda con stato, nome del job, coda, tentativi e orari](assets/job-admin-jobs.webp)
 
-### Dashboard — `job-admin-dashboard`
+*Figura: elenco dei job in coda — schermata reale del 28 dicembre 2026 (`/job/admin/jobs`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
 
-![Dashboard](assets/job-admin-dashboard.webp)
+L'elenco è nell'ordine in cui il worker prende i job e si aggiorna ogni 10 secondi. Gli stati sono **In attesa**,
+**Programmato** (partirà più tardi, vedi «Eseguibile da»), **In esecuzione** e **Da riprendere** (preso da un worker che non lo ha chiuso). «Filtra» restringe per stato e per coda;
+l'occhio apre il dettaglio, il cestino toglie il job dalla coda.
 
-La dashboard del pannello non mostra alcun widget: sotto il titolo «Dashboard» non c'è contenuto. In `app/Filament/Pages/Dashboard.php` la classe estende `XotBaseDashboard` e non dichiara widget; la vista `resources/views/filament/pages/dashboard.blade.php` è vuota. Il contenuto visibile è solo il menu con i contatori.
+**Se i job restano «In attesa» a lungo**, di solito il worker è fermo: avvisa chi gestisce il server.
 
-### Jobs — `job-admin-jobs`
+## Job falliti
 
-![Lista Jobs](assets/job-admin-jobs.webp)
+Rotta: `/job/admin/failed-jobs`.
 
-Lista dei job in coda (`app/Filament/Resources/JobResource/Tables/JobsTable.php`).
+![Elenco dei job falliti con il motivo, cosa fare e pulsanti Riprova tutti ed Elimina tutti](assets/job-admin-failed-jobs.webp)
 
-- Filtri: **Status** (Tutti) e **queue** (Tutti), pulsante «Applica filtri» e «Reimposta».
-- Ricerca «Cerca».
-- Colonne: `id`, `queue`, `attempts`, `available_at`, `created_at`.
-- Azioni di riga: `view` (dettaglio) e `delete`.
+*Figura: elenco dei job falliti — schermata reale del 28 dicembre 2026 (`/job/admin/failed-jobs`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
 
-### Jobs Falliti — `job-admin-failed-jobs`
+L'elenco è visibile solo al `super-admin`: chi ha il ruolo `job::admin` apre la pagina ma la trova vuota e senza
+pulsanti. Le colonne dicono quando, che cosa non è riuscito (con un nome in parole, per esempio «Importazione da file»)
+e il motivo con cosa fare; il messaggio tecnico è nel dettaglio, che si apre con l'occhio. «Filtra» restringe per **Tipo di job**, **Falliti dal** e **Falliti fino al**, per esempio ai soli inviti di ieri.
 
-![Jobs Falliti](assets/job-admin-failed-jobs.webp)
+Riprovare uno o più job:
 
-Lista dei job falliti. Colonne: Uuid, connection, queue, Payload, Exception, failed_at.
+1. leggi l'errore e risolvi la causa;
+2. premi **Riprova** sulla riga, oppure seleziona più righe e scegli **Riprova selezionati**;
+3. conferma: i job tornano in coda e vengono rieseguiti.
 
-Nell'intestazione ci sono due pulsanti: **Retry all** e **Delete all**. Sono azioni che rilanciano o cancellano in blocco i job falliti (`app/Filament/Resources/FailedJobResource/Tables/FailedJobsTable.php`, `retry_all` chiama `queue:retry all`). Non sono stati premuti per il manuale.
+Se la causa c'è ancora, il job fallisce di nuovo e ricompare qui. Per scartare un job usa il cestino sulla riga o
+**Elimina selezionati**: un job eliminato non si può più riprovare, quindi un messaggio non
+ancora partito non partirà più da qui.
 
-### Job Batch — `job-admin-job-batches`
+**Riprova tutti** ed **Elimina tutti**, in alto, **ignorano i filtri** e agiscono su tutti i job falliti. Ogni operazione
+chiede conferma e resta nel registro attività, con chi l'ha fatta e quanti job ha toccato. Per questo manuale nessun
+pulsante è stato premuto.
 
-![Job Batch](assets/job-admin-job-batches.webp)
+## Batch di job
 
-Lista dei batch con colonne `id`, `name`, `total_jobs`, `pending_jobs`, `failed_jobs`, `created_at`. Il pulsante **Prune batches** (`ListJobBatches.php`, azione `prune_batches`, che chiama `queue:prune-batches`) compare due volte: in testata e nella barra della tabella. Non è stato premuto.
+Rotta: `/job/admin/job-batches`.
 
-### Job Manager — `job-admin-job-managers`
+![Elenco dei batch con stato, avanzamento in percentuale, job falliti e durata](assets/job-admin-job-batches.webp)
 
-![Job Manager](assets/job-admin-job-managers.webp)
+*Figura: elenco dei batch di job — schermata reale del 28 dicembre 2026 (`/job/admin/job-batches`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
 
-Lista vuota con il messaggio «Crea un Job Manager per iniziare.» Colonne: `id`, `name`, `created_at`. Il pulsante «Nuovo» compare sia in testata sia nella barra della tabella: il doppio pulsante è comportamento condiviso di tutte le liste Xot (`HasXotTable::getTableHeaderActions` + `XotBaseListRecords::getHeaderActions`), non un difetto del modulo.
+Un batch è un gruppo di job avviati insieme. Si vedono stato, avanzamento, job falliti e durata. **Pulisci batch vecchi**
+cancella quelli più vecchi di 24 ore, dopo conferma.
 
-### Schedulatore — `job-admin-schedules`
+## Monitoraggio della coda
 
-![Schedulatore](assets/job-admin-schedules.webp)
+Rotta: `/job/admin/job-monitor` (solo `super-admin`).
 
-Lista delle attività pianificate, vuota («Crea un Schedule per iniziare.»). Colonne: `id`, `created_at`, `updated_at`. In testata il pulsante «Crea Schedule», nella barra della tabella «Nuovo»: due etichette diverse per la stessa azione.
+![Stato delle code default, queue01 ed emails e, sotto, l'elenco dei comandi con il pulsante Esegui](assets/job-admin-job-monitor.webp)
 
-### Nuova attività pianificata — `job-admin-schedules-create`
+*Figura: stato della coda e comandi — schermata reale del 28 dicembre 2026 (`/job/admin/job-monitor`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
 
-![Nuova attività pianificata](assets/job-admin-schedules-create.webp)
+In alto i conteggi e lo stato di ogni coda; sotto, i comandi. Aprire la pagina è di sola lettura: non avvia il worker.
 
-Form di creazione (`app/Filament/Resources/ScheduleResource/Schemas/ScheduleForm.php`). Campi visibili:
+- I pulsanti rossi cancellano dati e chiedono conferma.
+- **Connessione della coda** cambia il modo in cui l'applicazione accoda i lavori, scrivendolo nel file `.env` del
+  server. Il cambio parte appena scegli una voce, **senza conferma**: non toccarlo se non sai cosa comporta.
+- **Metti in coda 1000 job di prova** serve solo alle prove di carico.
 
-- **Comando** (obbligatorio, select ricercabile dei comandi Artisan).
-- **Argomenti** e **Opzioni con valore**: repeater che si popolano dopo la scelta del comando.
-- **Espressione cron** (obbligatoria, validata dalla regola `Corn`).
-- **Ambienti**, **File di log**, **Webhook prima dell'esecuzione**, **Webhook dopo l'esecuzione**, **Email con l'output**.
-- Interruttori: Email in caso di successo, Email in caso di errore, Log in caso di successo, Log in caso di errore, Esegui anche in manutenzione, Senza sovrapposizione, Su un solo server, Esegui in background.
+La pagina **Comandi della coda** (`/job/admin/job-status`) offre gli stessi comandi più l'elenco delle
+rotte. Nessun pulsante avvia il worker: si gestisce sul server. Nessun comando è stato eseguito per questo manuale.
 
-Le etichette italiane sono in `lang/it/schedule_form.php`: prima della correzione mostravano i nomi tecnici dei campi (`command`, `expression`, `webhook_before`…).
+## Attività pianificate
 
-### Job Monitor — `job-admin-job-monitor`
+Rotta: `/job/admin/schedules`.
 
-![Job Monitor](assets/job-admin-job-monitor.webp)
+![Elenco delle attività pianificate con stato, comando, orario cron, ambienti e opzioni](assets/job-admin-schedules.webp)
 
-Pagina super-admin con la tabella dello stato delle code (`default`, `queue01`, `emails`: pending, delayed, reserved, oldest pending) e il contenuto prodotto dal worker.
+*Figura: elenco delle attività pianificate — schermata reale del 28 dicembre 2026 (`/job/admin/schedules`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
 
-**Attenzione:** caricare la pagina avvia un worker (vedi «Difetti noti»).
+Una riga **attiva** viene eseguita all'orario indicato se il comando è fra quelli **ammessi** e se lo scheduler del server
+è acceso (si controlla in **Stato dello scheduler**, `/job/admin/scheduler`). I comandi ammessi all'inizio sono `inspire`,
+`auth:clear-resets`, `cache:prune-stale-tags`, `backup:monitor` e `health:check`; l'elenco lo cambia chi gestisce il server.
+Con un altro comando la riga mostra «non viene eseguita: comando non ammesso». La schermata qui sopra è precedente a questa
+modifica (#1365): il testo in cima alla pagina ora è diverso.
 
-### Impostazioni — `job-admin-setting`
+Per vedere le esecuzioni apri la riga con **Dettaglio**: compaiono se è accesa la registrazione dei successi o degli
+errori. Un errore comincia con `[exit …]`. Per fermare una riga la si elimina: non c'è un interruttore.
 
-![Impostazioni](assets/job-admin-setting.webp)
+### Creare un'attività pianificata
 
-Tre campi, tutti con testo di aiuto che spiega dove vengono usati (`app/Filament/Pages/SettingPage.php`):
+![Modulo Crea attività pianificata con comando, espressione cron, webhook, email e interruttori](assets/job-admin-schedules-create.webp)
 
-- **Tentativi per job** (valore di esempio 3): passato a `queue:work --tries` da `worker:check`.
-- **Durata massima di un job (secondi)** (60): passata a `queue:work --timeout`; deve restare sotto il `retry_after` della connessione.
-- **Attesa a coda vuota (secondi)** (5): passata a `queue:work --sleep`; vale solo per un worker avviato da `worker:check`.
+*Figura: modulo di creazione di una attività pianificata — schermata reale del 28 dicembre 2026 (`/job/admin/schedules/create`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
 
-Pulsante «Salva».
+1. Premi **Crea attività pianificata**.
+2. Scegli il **Comando** (obbligatorio) fra quelli ammessi: argomenti e opzioni compaiono dopo la scelta.
+3. Scrivi l'**Espressione cron** (obbligatoria), per esempio `0 3 * * *` per ogni notte alle 3. Se non è valida, il
+   modulo non si salva.
+4. Premi **Salva**: la riga nasce attiva e parte al primo orario utile.
 
-## Pagine non illustrate
+Webhook, invio dell'esito per email e file di log compaiono nel modulo ma **non sono ancora realizzati**: non hanno effetto.
 
-Non sono state catturate queste pagine, per mancanza di dati o per tempo: Job Status, Jobs in attesa, Importazione Dati, Jobs Import Falliti, Esportazione Dati, le pagine di modifica e di creazione delle risorse diverse da Schedulatore. Non sono quindi descritte qui.
+## Importazioni e righe scartate
 
-## Difetti noti
+Rotte: `/job/admin/imports` e `/job/admin/failed-import-rows`.
 
-Ogni difetto è riportato con evidenza (screenshot o file:riga).
+![Elenco delle importazioni con file, autore, esito, righe importate sul totale e righe scartate](assets/job-admin-imports.webp)
 
-1. **Il Job Monitor avvia un worker a ogni caricamento.** `app/Filament/Widgets/JobStatusWidget.php:50-52`: `mount()` chiama `Artisan::call('worker:check')`. Il comando (`app/Console/Commands/WorkerCheck.php`, `handle()`) avvia `queue:work` se non è in esecuzione e scrive il PID in `cache/queue.pid`. Lo screenshot `job-admin-job-monitor` mostra il messaggio «Queue listener is being started. pid[…]». Una GET quindi ha un effetto collaterale sul sistema: va deciso se il watchdog debba stare in una pagina di sola lettura. Non corretto (scelta di design).
-2. **Il Job Monitor espone il percorso assoluto del server e il PID.** Stesso screenshot: «saved on [/mnt/nas07/…/cache/queue.pid]» e «pid[…]». Informazione operativa mostrata a tutti i super-admin. Non corretto.
-3. **Dashboard senza contenuto.** `app/Filament/Pages/Dashboard.php` non dichiara widget; `resources/views/filament/pages/dashboard.blade.php` è vuota. Screenshot `job-admin-dashboard`. Non corretto: serve una decisione su quali widget mostrare, e `JobStatusWidget` non può essere usato qui perché il suo `mount()` avvia il worker (punto 1).
-4. **Etichette grezze nelle liste.** Colonne e filtri mostrano i nomi tecnici (`id`, `queue`, `attempts`, `available_at`, `total_jobs`, `pending_jobs`, `failed_jobs`, `retry_all`, Uuid, connection, Payload, Exception, failed_at). Le chiavi `lang/it/job.php`, `lang/it/job_batch*.php`, `lang/it/failed_job*.php` esistono ma le colonne non le usano tutte. Non corretto per prudenza: le liste sono in più file di lingua duplicati (`lang/it/job_form.php`, `job_fields.php`, `job.php`, `jobs.php`); va scelta la chiave canonica.
-5. **Etichette doppie nelle testate.** «Crea Schedule» e «Nuovo» nello stesso schermo; «Prune batches» due volte in Job Batch; «Nuovo» due volte in Job Manager. Il doppio «Nuovo» dipende da Xot (vedi sopra); «Crea Schedule» e «Prune batches» sono propri del modulo. Non corretto.
-6. **Azioni distruttive in blocco senza conferma visibile.** «Retry all» e «Delete all» in Jobs Falliti. Verificare nel codice se c'è un `requiresConfirmation()`; non è stato verificato in questo manuale.
-7. **Pulizia di file runtime.** Durante la cattura è stato scritto `cache/queue.pid` nella radice del repo (ignorato da git, `.gitignore:146`). Da controllare.
+*Figura: elenco delle importazioni — schermata reale del 28 dicembre 2026 (`/job/admin/imports`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
 
-## Fonti
+Ogni riga è un file importato. «Conclusa con righe scartate» significa che una parte dei dati non è entrata: la freccia
+verso il basso, sulla riga, scarica le righe scartate (il file viene dato solo a chi ha lanciato l'importazione).
 
-- Route: `cd laravel && php artisan route:list --path=job/admin`
-- Pannello: `app/Providers/Filament/AdminPanelProvider.php`
-- Pagine: `app/Filament/Pages/` (Dashboard, JobMonitor, JobStatus, SettingPage)
-- Risorse: `app/Filament/Resources/` (JobResource, FailedJobResource, JobBatchResource, JobManagerResource, ScheduleResource, JobsWaitingResource, ExportResource, ImportResource, FailedImportRowResource)
-- Form Schedulatore: `app/Filament/Resources/ScheduleResource/Schemas/ScheduleForm.php`, `lang/it/schedule_form.php`
-- Comando di controllo: `app/Console/Commands/WorkerCheck.php`
-- Cattura: `docs/manuals/screenshots.json` e `docs/manuals/assets/*.webp`
+![Elenco delle righe scartate con il motivo dello scarto e i dati della riga](assets/job-admin-failed-import-rows.webp)
 
-## Riferimenti semantici per gli agenti AI (@see)
+*Figura: righe scartate dalle importazioni — schermata reale del 28 dicembre 2026 (`/job/admin/failed-import-rows`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
 
-@see laravel/Modules/Job/app/Providers/Filament/AdminPanelProvider.php
-@see laravel/Modules/Job/app/Filament/Pages/Dashboard.php
-@see laravel/Modules/Job/app/Filament/Pages/JobMonitor.php
-@see laravel/Modules/Job/app/Filament/Pages/JobStatus.php
-@see laravel/Modules/Job/app/Filament/Pages/SettingPage.php
+**Righe scartate** mostra il motivo e i dati di ogni riga. Contengono dati personali: trattale come riservate. Per
+recuperarle correggi il file e importalo di nuovo dalla pagina da cui era partito.
+
+**Esportazioni** (`/job/admin/exports`) elenca nello stesso modo i file esportati; non è illustrata.
+
+## Impostazioni
+
+Rotta: `/job/admin/setting` (solo `super-admin`).
+
+![Impostazioni del worker: tentativi per job, durata massima e attesa a coda vuota](assets/job-admin-setting.webp)
+
+*Figura: impostazioni del worker — schermata reale del 28 dicembre 2026 (`/job/admin/setting`), istanza di prova con
+dati sintetici; manifesto `screenshots.json`.*
+
+| Campo | Limiti | A cosa serve |
+|---|---|---|
+| Tentativi per job | 1–20 | Dopo l'ultimo tentativo il job finisce tra i falliti |
+| Durata massima di un job (secondi) | 1–3600 | Deve restare sotto il `retry_after` della coda, altrimenti lo stesso job parte due volte |
+| Attesa a coda vuota (secondi) | 1–60 | Pausa del worker quando non c'è nulla da fare |
+
+Valgono per il worker avviato sul server con `worker:check`: uno già in esecuzione non cambia finché non viene riavviato.
+
+## Se qualcosa non va
+
+Esempio con dati finti: un file da scaricare non arriva.
+
+1. Guarda nella dashboard quanti job sono in attesa e quanti falliti.
+2. Se ci sono falliti, apri **Job falliti** e leggi l'errore prima di premere qualsiasi pulsante.
+3. Risolta la causa, riprova quel job. **Riprova tutti** rilancia anche quelli falliti per altri motivi.
+
+- **Coda vuota ma il lavoro non c'è**: è fallito, oppure l'applicazione non l'ha mai messo in coda.
+- **Tutto fermo e nessun fallito**: il worker può essere spento. Avvisa chi gestisce il server: rilanciare non serve.
+- **Lo stesso lavoro parte due volte**: cerca un rilancio già fatto.
+- **Hai eliminato un job fallito**: da qui non riparte più, va richiesto di nuovo dalla pagina che lo aveva creato.
+
+## Tastiera, zoom e telefono
+
+Il pannello deve potersi usare anche solo con **Tab** e **Invio** e con lo zoom del browser (Ctrl e +). Se un
+pulsante non si raggiunge o non si legge, segnala pagina e passo: è un difetto da correggere, non un tuo errore.
+
+## Riferimenti per gli agenti AI
+
+@see laravel/Modules/Job/app/Filament/Pages
+@see laravel/Modules/Job/app/Filament/Resources
 @see laravel/Modules/Job/app/Filament/Widgets/JobStatusWidget.php
-@see laravel/Modules/Job/app/Filament/Resources/JobResource
-@see laravel/Modules/Job/app/Filament/Resources/FailedJobResource
-@see laravel/Modules/Job/app/Filament/Resources/JobBatchResource
-@see laravel/Modules/Job/app/Filament/Resources/JobManagerResource
-@see laravel/Modules/Job/app/Filament/Resources/ScheduleResource
-@see laravel/Modules/Job/app/Console/Commands/WorkerCheck.php
-@see laravel/Modules/Job/lang/it/schedule_form.php
-@see laravel/Modules/Job/docs/manuals/screenshots.json
+@see laravel/Modules/Job/app/Actions/Console/GetJobStatusCommandsAction.php

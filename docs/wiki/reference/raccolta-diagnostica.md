@@ -22,22 +22,6 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 
 Fonte `boost-skill-fix-summary.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "boost skill fix summary"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "boost skill fix summary"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 # Boost Skill Fix Summary - Job Module
 
 **Date**: 2026-03-02
@@ -76,26 +60,7 @@ See `/docs/BOOST_SKILL_SOLUTION_PLAN.md` for complete solution details.
 
 ## codex error fix
 
-Fonte `codex-error-fix.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "codex error fix"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "codex error fix"
-issues: []
-discussions: []
-module: theme
-topic: codex-error-fix
-canonical: ../../../Themes/docs/shared-components/codex-error-fix.md
-status: stub
-~~~
-
-</details>
+Fonte `codex-error-fix.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/codex-error-fix.md
 
@@ -104,26 +69,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/codex-error-
 
 ## conflict resolution
 
-Fonte `conflict-resolution.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "conflict resolution"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "conflict resolution"
-issues: []
-discussions: []
-module: theme
-topic: conflict-resolution
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `conflict-resolution.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -923,22 +869,6 @@ When a critical job failure occurs:
 ## solutions
 
 Fonte `solutions.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "solutions"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "solutions"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Soluzioni Tecniche - Modulo Job
 

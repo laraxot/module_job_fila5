@@ -93,7 +93,7 @@ Spostare **Job** in avanti sui gap P0/P1 piu' vicini al valore, evitando lavoro 
 ## Input richiesti
 
 - [PRD](prd.md)
-- [Product Roadmap](product-roadmap.md)
+- [Product Roadmap](product.md#product-roadmap)
 - issue e discussion aperte
 - quality gates del componente
 

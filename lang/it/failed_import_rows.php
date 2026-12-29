@@ -36,4 +36,13 @@ return [
             'label' => 'Modifica',
         ],
     ],
+    'table' => [
+        'empty_heading' => 'Nessuna riga di import fallita',
+        'empty_description' => 'Non ci sono righe fallite da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'validation_error' => [
+            'label' => 'Con errore di validazione',
+        ],
+    ],
 ];

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 return [
     'table' => [
-        'description' => 'I job che nessun worker ha ancora preso, nell\'ordine in cui verranno presi: in alto il prossimo. «Programmato» vuol dire che il job è stato accodato con un ritardo e non parte prima di «Eseguibile da». Quelli in esecuzione sono in «Jobs».',
+        'description' => 'I job che nessun worker ha ancora preso, nell\'ordine in cui verranno presi: in alto il prossimo. «Programmato» vuol dire che il job è stato accodato con un ritardo e non parte prima di «Eseguibile da». Quelli in esecuzione sono in «Job in coda».',
         'empty_heading' => 'Nessun job in attesa',
         'empty_description' => 'Tutti i job accodati sono già stati presi da un worker, o la coda è vuota.',
     ],

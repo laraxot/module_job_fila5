@@ -9,11 +9,11 @@ return [
         'name' => 'Job',
         'plural' => 'Jobs',
         'group' => [
-            'name' => 'Jobs',
+            'name' => 'Warteschlange',
             'description' => 'Hintergrundprozessverwaltung',
         ],
-        'label' => 'jobs',
-        'sort' => 30,
+        'label' => 'Jobs in der Warteschlange',
+        'sort' => 10,
         'icon' => 'heroicon-o-cog',
     ],
     'fields' => [
@@ -245,8 +245,8 @@ return [
         'notification' => 'Benachrichtigung',
         'cleanup' => 'Bereinigung',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Job',
+    'plural_label' => 'Jobs in der Warteschlange',
     'stream_widget' => [
         'start_stop' => 'Start/Stopp',
         'time' => 'Zeit',

@@ -67,7 +67,7 @@ Status: done
 |---|---|
 | Issue (module_job_fila5) | https://github.com/laraxot/module_job_fila5/issues/58 |
 
-Pattern gemello di [`Modules/Activity/docs/stories/0004-lang-files-pipe-corruption.story.md`](../../Activity/docs/stories/0009-lang-files-pipe-corruption.story.md)
+Pattern gemello di [`Modules/Activity/docs/stories/0004-lang-files-pipe-corruption.story.md`](../../../Activity/docs/stories/0009-lang-files-pipe-corruption.story.md)
 (issue https://github.com/laraxot/module_job_fila5/issues/58 rimanda a
 `laraxot/module_activity_fila5` per il precedente). Story separata perche' `Modules/Job`
 e' un submodule con ownership/repo propri, non lo stesso repo di Activity.

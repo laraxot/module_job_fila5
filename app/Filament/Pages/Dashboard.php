@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Modules\Job\Filament\Pages;
 
+use Filament\Widgets\Widget;
+use Filament\Widgets\WidgetConfiguration;
 use Modules\Job\Filament\Widgets\QueueOverviewWidget;
 use Modules\Xot\Filament\Pages\XotBaseDashboard;
 
@@ -12,7 +14,7 @@ class Dashboard extends XotBaseDashboard
     /**
      * Cruscotto della coda: job in attesa, falliti, ultima importazione (story Job 0031).
      *
-     * @return array<string, class-string>
+     * @return array<array-key, class-string<Widget>|WidgetConfiguration>
      */
     public function getWidgets(): array
     {

@@ -24,36 +24,36 @@ Le sezioni conservano i testi delle fonti elencate. Le indicazioni storiche vann
 - [binary assets](#binary-assets-b297a01945) · `binary-assets.md`
 - [boost skill fix summary](#boost-skill-fix-summary-66640d4bba) · `boost_skill_fix_summary.md`
 - [bottlenecks detailed](#bottlenecks-detailed-16cc60eed6) · `bottlenecks-detailed.md`
-- [case conflicts](#case-conflicts-77a9201d7e) · `case-conflicts.md`
-- [changelog](#changelog-3bd14d0781) · `changelog.md`
+- [case conflicts](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#case-conflicts-77a9201d7e) · `case-conflicts.md`
+- [changelog](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#changelog-3bd14d0781) · `changelog.md`
 - [Job: cosa manca per completare](#completion-status-0650aa3402) · `completion-status.md`
 - [conflicts](#conflicts-28e786b733) · `conflicts.md`
 - [core functionality](#core-functionality-8818d7d702) · `core-functionality.md`
-- [Cosa migliorare: modulo Job](#cosa-migliorare-ba0501b14d) · `cosa-migliorare.md`
-- [cyclomatic complexity report](#cyclomatic-complexity-report-021c74e22e) · `cyclomatic-complexity-report.md`
-- [dependencies](#dependencies-1bdc56ae5b) · `dependencies.md`
-- [dependency intelligence](#dependency-intelligence-535a24e29f) · `dependency-intelligence.md`
-- [Alias/superseded rimossi](#aliases-removed-0e2821cd70) · `digests/aliases-removed.md`
+- [Cosa migliorare: modulo Job](../../../../Media/docs/wiki/reference/raccolta-funzionalita.md#cosa-migliorare-ba0501b14d) · `cosa-migliorare.md`
+- [cyclomatic complexity report](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#cyclomatic-complexity-report-021c74e22e) · `cyclomatic-complexity-report.md`
+- [dependencies](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#dependencies-1bdc56ae5b) · `dependencies.md`
+- [dependency intelligence](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#dependency-intelligence-535a24e29f) · `dependency-intelligence.md`
+- [Alias/superseded rimossi](../../../../Geo/docs/wiki/reference/raccolta-funzionalita.md#aliases-removed-0e2821cd70) · `digests/aliases-removed.md`
 - [Digest archived](#archive-archived-281745ba60) · `digests/archive-archived.md`
 - [Digest parcheggio](#archive-parcheggio-2c628b6062) · `digests/archive-parcheggio.md`
 - [Digest raw](#archive-raw-bb1010fc52) · `digests/archive-raw.md`
-- [Digest root-md-files](#archive-root-md-files-0f89cbf4ec) · `digests/archive-root-md-files.md`
+- [Digest root-md-files](../../../../Geo/docs/wiki/reference/raccolta-funzionalita.md#archive-root-md-files-0f89cbf4ec) · `digests/archive-root-md-files.md`
 - [Digest root-txt-files](#archive-root-txt-files-0d913cd58f) · `digests/archive-root-txt-files.md`
-- [directory structure rules](#directory-structure-rules-fbd6a6785b) · `directory-structure-rules.md`
-- [docs health](#docs-health-886fe905e7) · `docs-health.md`
+- [directory structure rules](../../../../Media/docs/wiki/reference/raccolta-funzionalita.md#directory-structure-rules-fbd6a6785b) · `directory-structure-rules.md`
+- [docs health](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#docs-health-886fe905e7) · `docs-health.md`
 - [dry kiss analysis conflict](#dry-kiss-analysis-conflict-3d3f1baab1) · `dry-kiss-analysis-conflict.md`
 - [dry kiss analysis](#dry-kiss-analysis-job-module-07c5030aa8) · `dry-kiss-analysis-job-module.md`
 - [DRY & KISS Analysis - Modulo Job (punteggi)](#dry-kiss-analysis-modulo-job-scores-68a8057e1b) · `dry-kiss-analysis-modulo-job-scores.md`
 - [dry kiss analysis 2025 10 15](#dry-kiss-analysis-modulo-job-7fed7eb016) · `dry-kiss-analysis-modulo-job.md`
-- [dry kiss analysis](#dry-kiss-analysis-91afb28b93) · `dry-kiss-analysis.md`
+- [dry kiss analysis](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#dry-kiss-analysis-91afb28b93) · `dry-kiss-analysis.md`
 - [dry kiss](#dry-kiss-ed9fed8ff9) · `dry-kiss.md`
-- [duplicate methods analysis](#duplicate-methods-analysis-2ce5b65c3c) · `duplicate-methods-analysis.md`
+- [duplicate methods analysis](../../../../Cms/docs/wiki/reference/raccolta-funzionalita.md#duplicate-methods-analysis-2ce5b65c3c) · `duplicate-methods-analysis.md`
 
 <a id="metodi-duplicati-analisi-fe6bcfcc00"></a>
 
 ## METODI DUPLICATI ANALISI
 
-Fonte `METODI_DUPLICATI_ANALISI.md`
+Fonte `METODI_DUPLICATI_ANALISI.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -75,502 +75,7 @@ superseded_by: metodi-duplicati-analisi-job.md
 
 </details>
 
-# Metodi Duplicati: Analisi Job
-
-Elenco dei metodi duplicati (cross-file e cross-modulo) che coinvolgono il modulo **Job**, estratti dal report globale generato da `/tmp/metodi_duplicati_domain_report.md`.
-
-## Metodo: `via` (14 occorrenze)
-
-**Moduli coinvolti:** Job, Notify, Progressioni, Ptv, User
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Notifications/TaskCompleted.php`
-
-[Riflessione: Presente in 5 moduli diversi: forte candidato per refactoring in trait/modulo Xot o helper condiviso]
-
----
-
-## Metodo: `before` (14 occorrenze)
-
-**Moduli coinvolti:** Activity, Gdpr, Job, Lang, Media, Performance, Progressioni, Setting, Sigma, Tenant, UI, User, Xot
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Models/Policies/JobBasePolicy.php`
-
-[Riflessione: Presente in 13 moduli diversi: forte candidato per refactoring in trait/modulo Xot o helper condiviso]
-
----
-
-## Metodo: `getWidgets` (13 occorrenze)
-
-**Moduli coinvolti:** IndennitaCondizioniLavoro, Job, Ptv, Sigma, User, Xot
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Filament/Resources/JobManagerResource.php`
-- `./laravel/Modules/Job/app/Filament/Resources/JobResource.php`
-- `./laravel/Modules/Job/app/Filament/Resources/JobsWaitingResource.php`
-
-[Riflessione: Metodo getter/setter: possibile trait o interfaccia condivisa]
-
----
-
-## Metodo: `getHeaderWidgets` (13 occorrenze)
-
-**Moduli coinvolti:** Job, Media, Notify, Ptv, UI, User, Xot
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Filament/Pages/JobStatus.php`
-- `./laravel/Modules/Job/app/Filament/Resources/JobsWaitingResource/Pages/ListJobsWaiting.php`
-- `./laravel/Modules/Job/app/Filament/Resources/JobsWaitingResource/Pages/ListJobsWaitings.php`
-
-[Riflessione: Metodo getter/setter: possibile trait o interfaccia condivisa]
-
----
-
-## Metodo: `user` (10 occorrenze)
-
-**Moduli coinvolti:** Activity, Job, Rating, User, Xot
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Models/TaskComment.php`
-
-[Riflessione: Presente in 5 moduli diversi: forte candidato per refactoring in trait/modulo Xot o helper condiviso]
-
----
-
-## Metodo: `toMail` (10 occorrenze)
-
-**Moduli coinvolti:** Job, Notify, Progressioni, Ptv, User
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Notifications/TaskCompleted.php`
-
-[Riflessione: Presente in 5 moduli diversi: forte candidato per refactoring in trait/modulo Xot o helper condiviso]
-
----
-
-## Metodo: `validate` (9 occorrenze)
-
-**Moduli coinvolti:** IndennitaResponsabilita, Job, Pdnd, Progressioni, UI, User
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Rules/Corn.php`
-
-[Riflessione: Presente in 6 moduli diversi: forte candidato per refactoring in trait/modulo Xot o helper condiviso]
-
----
-
-## Metodo: `getActions` (9 occorrenze)
-
-**Moduli coinvolti:** IndennitaResponsabilita, Job, Progressioni, Rating
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Filament/Columns/ActionGroup.php`
-- `./laravel/Modules/Job/app/Filament/Tables/Columns/ActionGroup.php`
-
-[Riflessione: Metodo getter/setter: possibile trait o interfaccia condivisa]
-
----
-
-## Metodo: `failed` (8 occorrenze)
-
-**Moduli coinvolti:** DbForge, Job, Notify, Xot
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Models/JobBatch.php`
-
-[Riflessione: Presente in 4 moduli diversi: forte candidato per refactoring in trait/modulo Xot o helper condiviso]
-
----
-
-## Metodo: `status` (7 occorrenze)
-
-**Moduli coinvolti:** Job, Xot
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Models/Job.php`
-- `./laravel/Modules/Job/app/Models/JobManager.php`
-
-[Riflessione: Presente in 2 moduli: valutare se la logica è identica (refactoring) o volutamente diversa (override)]
-
----
-
-## Metodo: `rules` (6 occorrenze)
-
-**Moduli coinvolti:** Job, Media, Performance, Progressioni, Sigma
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Http/Requests/ScheduleRequest.php`
-
-[Riflessione: Presente in 5 moduli diversi: forte candidato per refactoring in trait/modulo Xot o helper condiviso]
-
----
-
-## Metodo: `removeTeamMember` (6 occorrenze)
-
-**Moduli coinvolti:** Job, User
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Models/Policies/FailedJobPolicy.php`
-- `./laravel/Modules/Job/app/Models/Policies/JobBatchPolicy.php`
-- `./laravel/Modules/Job/app/Models/Policies/JobPolicy.php`
-
-[Riflessione: Presente in 2 moduli: valutare se la logica è identica (refactoring) o volutamente diversa (override)]
-
----
-
-## Metodo: `destroy` (6 occorrenze)
-
-**Moduli coinvolti:** Job, Performance, Progressioni, Sigma, User
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Contracts/TaskInterface.php`
-
-[Riflessione: Presente in 5 moduli diversi: forte candidato per refactoring in trait/modulo Xot o helper condiviso]
-
----
-
-## Metodo: `broadcastOn` (6 occorrenze)
-
-**Moduli coinvolti:** IndennitaResponsabilita, Job, User, Xot
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Events/BroadcastingEvent.php`
-- `./laravel/Modules/Job/app/Events/PrivateEvent.php`
-- `./laravel/Modules/Job/app/Events/PublicEvent.php`
-
-[Riflessione: Presente in 4 moduli diversi: forte candidato per refactoring in trait/modulo Xot o helper condiviso]
-
----
-
-## Metodo: `addTeamMember` (6 occorrenze)
-
-**Moduli coinvolti:** Job, User
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Models/Policies/FailedJobPolicy.php`
-- `./laravel/Modules/Job/app/Models/Policies/JobBatchPolicy.php`
-- `./laravel/Modules/Job/app/Models/Policies/JobPolicy.php`
-
-[Riflessione: Presente in 2 moduli: valutare se la logica è identica (refactoring) o volutamente diversa (override)]
-
----
-
-## Metodo: `updateTeamMember` (5 occorrenze)
-
-**Moduli coinvolti:** Job, User
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Models/Policies/FailedJobPolicy.php`
-- `./laravel/Modules/Job/app/Models/Policies/JobBatchPolicy.php`
-- `./laravel/Modules/Job/app/Models/Policies/JobPolicy.php`
-
-[Riflessione: Presente in 2 moduli: valutare se la logica è identica (refactoring) o volutamente diversa (override)]
-
----
-
-## Metodo: `messages` (5 occorrenze)
-
-**Moduli coinvolti:** IndennitaResponsabilita, Job, Media, Progressioni
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Http/Requests/ScheduleRequest.php`
-
-[Riflessione: Presente in 4 moduli diversi: forte candidato per refactoring in trait/modulo Xot o helper condiviso]
-
----
-
-## Metodo: `getCards` (5 occorrenze)
-
-**Moduli coinvolti:** Job, Ptv, UI
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Filament/Resources/JobManagerResource/Widgets/JobStatsOverview.php`
-- `./laravel/Modules/Job/app/Filament/Resources/JobResource/Widgets/JobStatsOverview.php`
-- `./laravel/Modules/Job/app/Filament/Resources/JobsWaitingResource/Widgets/JobsWaitingOverview.php`
-
-[Riflessione: Metodo getter/setter: possibile trait o interfaccia condivisa]
-
----
-
-## Metodo: `withValue` (4 occorrenze)
-
-**Moduli coinvolti:** Job
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Filament/Columns/ScheduleArguments.php`
-- `./laravel/Modules/Job/app/Filament/Columns/ScheduleOptions.php`
-- `./laravel/Modules/Job/app/Filament/Tables/Columns/ScheduleArguments.php`
-- `./laravel/Modules/Job/app/Filament/Tables/Columns/ScheduleOptions.php`
-
-[Riflessione: Metodo getter/setter: possibile trait o interfaccia condivisa]
-
----
-
-## Metodo: `updated` (4 occorrenze)
-
-**Moduli coinvolti:** Activity, Job, Performance, Ptv
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Observers/ScheduleObserver.php`
-
-[Riflessione: Presente in 4 moduli diversi: forte candidato per refactoring in trait/modulo Xot o helper condiviso]
-
----
-
-## Metodo: `task` (4 occorrenze)
-
-**Moduli coinvolti:** Job
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Models/Frequency.php`
-- `./laravel/Modules/Job/app/Models/Parameter.php`
-- `./laravel/Modules/Job/app/Models/Result.php`
-- `./laravel/Modules/Job/app/Models/TaskComment.php`
-
-[Riflessione: Duplicato interno al modulo Job: valutare estrazione in trait di modulo o classe base]
-
----
-
-## Metodo: `scopeActive` (4 occorrenze)
-
-**Moduli coinvolti:** Job, Notify, Sigma, Xot
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Models/Schedule.php`
-
-[Riflessione: Presente in 4 moduli diversi: forte candidato per refactoring in trait/modulo Xot o helper condiviso]
-
----
-
-## Metodo: `getTags` (4 occorrenze)
-
-**Moduli coinvolti:** Job
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Filament/Columns/ScheduleArguments.php`
-- `./laravel/Modules/Job/app/Filament/Columns/ScheduleOptions.php`
-- `./laravel/Modules/Job/app/Filament/Tables/Columns/ScheduleArguments.php`
-- `./laravel/Modules/Job/app/Filament/Tables/Columns/ScheduleOptions.php`
-
-[Riflessione: Metodo getter/setter: possibile trait o interfaccia condivisa]
-
----
-
-## Metodo: `getTable` (4 occorrenze)
-
-**Moduli coinvolti:** Job, User, Xot
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Models/Job.php`
-
-[Riflessione: Metodo getter/setter: possibile trait o interfaccia condivisa]
-
----
-
-## Metodo: `begin` (4 occorrenze)
-
-**Moduli coinvolti:** Job, Media, Xot
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Filament/Widgets/ClockWidget.php`
-- `./laravel/Modules/Job/app/Filament/Widgets/QueueListenWidget.php`
-
-[Riflessione: Presente in 3 moduli diversi: forte candidato per refactoring in trait/modulo Xot o helper condiviso]
-
----
-
-## Metodo: `created` (3 occorrenze)
-
-**Moduli coinvolti:** Activity, Job, User
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Observers/ScheduleObserver.php`
-
-[Riflessione: Presente in 3 moduli diversi: forte candidato per refactoring in trait/modulo Xot o helper condiviso]
-
----
-
-## Metodo: `clearCache` (3 occorrenze)
-
-**Moduli coinvolti:** Job, Xot
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Observers/ScheduleObserver.php`
-- `./laravel/Modules/Job/app/Services/ScheduleService.php`
-
-[Riflessione: Presente in 2 moduli: valutare se la logica è identica (refactoring) o volutamente diversa (override)]
-
----
-
-## Metodo: `artisan` (3 occorrenze)
-
-**Moduli coinvolti:** Job
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Filament/Pages/JobStatus.php`
-- `./laravel/Modules/Job/app/Http/Livewire/Job/Status.php`
-- `./laravel/Modules/Job/app/Http/Livewire/Schedule/Status.php`
-
-[Riflessione: Duplicato interno al modulo Job: valutare estrazione in trait di modulo o classe base]
-
----
-
-## Metodo: `try` (2 occorrenze)
-
-**Moduli coinvolti:** Job, Notify
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Http/Livewire/Broad.php`
-
-[Riflessione: Presente in 2 moduli: valutare se la logica è identica (refactoring) o volutamente diversa (override)]
-
----
-
-## Metodo: `scopeInactive` (2 occorrenze)
-
-**Moduli coinvolti:** Job, Xot
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Models/Schedule.php`
-
-[Riflessione: Presente in 2 moduli: valutare se la logica è identica (refactoring) o volutamente diversa (override)]
-
----
-
-## Metodo: `onValidationError` (2 occorrenze)
-
-**Moduli coinvolti:** Job
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Filament/Resources/ScheduleResource/Pages/CreateSchedule.php`
-- `./laravel/Modules/Job/app/Filament/Resources/ScheduleResource/Pages/EditSchedule.php`
-
-[Riflessione: Duplicato interno al modulo Job: valutare estrazione in trait di modulo o classe base]
-
----
-
-## Metodo: `formatArrayTags` (2 occorrenze)
-
-**Moduli coinvolti:** Job
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Filament/Columns/ScheduleArguments.php`
-- `./laravel/Modules/Job/app/Filament/Tables/Columns/ScheduleArguments.php`
-
-[Riflessione: Duplicato interno al modulo Job: valutare estrazione in trait di modulo o classe base]
-
----
-
-## Metodo: `filterEmptyTags` (2 occorrenze)
-
-**Moduli coinvolti:** Job
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Filament/Columns/ScheduleArguments.php`
-- `./laravel/Modules/Job/app/Filament/Tables/Columns/ScheduleArguments.php`
-
-[Riflessione: Duplicato interno al modulo Job: valutare estrazione in trait di modulo o classe base]
-
----
-
-## Metodo: `deleted` (2 occorrenze)
-
-**Moduli coinvolti:** Activity, Job
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Observers/ScheduleObserver.php`
-
-[Riflessione: Presente in 2 moduli: valutare se la logica è identica (refactoring) o volutamente diversa (override)]
-
----
-
-## Metodo: `beginStream` (2 occorrenze)
-
-**Moduli coinvolti:** Job
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Filament/Widgets/ClockWidget.php`
-- `./laravel/Modules/Job/app/Filament/Widgets/QueueListenWidget.php`
-
-[Riflessione: Duplicato interno al modulo Job: valutare estrazione in trait di modulo o classe base]
-
----
-
-## Metodo: `beginProcess` (2 occorrenze)
-
-**Moduli coinvolti:** Job
-
-**File in Job:**
-
-- `./laravel/Modules/Job/app/Filament/Widgets/ClockWidget.php`
-- `./laravel/Modules/Job/app/Filament/Widgets/QueueListenWidget.php`
-
-[Riflessione: Duplicato interno al modulo Job: valutare estrazione in trait di modulo o classe base]
-
----
-
-## Riflessioni per Job
-
-- **Totale metodi duplicati che coinvolgono Job:** 36
-- **Di cui cross-modulo:** 27
-- **Di cui interni al modulo:** 9
-
-### Pattern di riflessione
-
-- **refactoring in trait/classe base/helper:** 28 metodi
-- **altro:** 8 metodi
-
-### Moduli con maggiori duplicazioni incrociate
-
-- **User:** 27 metodi in comune
-- **Notify:** 21 metodi in comune
-- **Xot:** 20 metodi in comune
-- **Progressioni:** 8 metodi in comune
-- **Ptv:** 7 metodi in comune
-- **Performance:** 7 metodi in comune
-- **IndennitaResponsabilita:** 7 metodi in comune
-- **Media:** 6 metodi in comune
-- **Activity:** 5 metodi in comune
-- **Sigma:** 5 metodi in comune
-
----
-_Report generato automaticamente: fonte: `/tmp/metodi_duplicati_domain_report.md`_
+Testo uguale o quasi a [metodi duplicati analisi](raccolta-funzionalita-parte-b.md#metodi-duplicati-analisi-job-a7a8d25dc5). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-funzionalita.md`.
 
 
 <a id="product-launch-plan-6cdedae209"></a>
@@ -579,104 +84,7 @@ _Report generato automaticamente: fonte: `/tmp/metodi_duplicati_domain_report.md
 
 Fonte `PRODUCT_LAUNCH_PLAN.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "PRODUCT LAUNCH PLAN"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "PRODUCT LAUNCH PLAN"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-# Job Module - Product Launch Plan
-
-**Module:** Job
-**Version:** 1.0.0
-**Last Updated:** March 12, 2026
-**Owner:** Product Team
-
----
-## Launch Objectives
-
-1. **Product:** Deploy queue infrastructure
-2. **Reliability:** 99%+ job success rate
-3. **Capacity:** Handle 10K jobs/day
-4. **Observability:** Basic monitoring in place
-
----
-
-## Pre-Launch Checklist
-
-### T-8 Weeks
-- [ ] Queue backend selected
-- [ ] Architecture designed
-- [ ] Requirements documented
-
-### T-6 Weeks
-- [ ] Queue infrastructure deployed
-- [ ] Basic job processing working
-- [ ] Retry logic implemented
-
-### T-4 Weeks
-- [ ] Load testing complete
-- [ ] Monitoring configured
-- [ ] Documentation written
-
-### T-2 Weeks
-- [ ] Go/No-Go decision
-- [ ] Runbook prepared
-- [ ] Team trained
-
-### T-1 Week
-- [ ] Production deployment verified
-- [ ] Smoke tests passed
-
----
-
-## Launch Day Activities
-
-| Time | Activity |
-|------|----------|
-| 9:00 AM | Enable queue processing |
-| 10:00 AM | Verify job execution |
-| 2:00 PM | Monitor metrics |
-| 4:00 PM | Review and adjust |
-
----
-
-## Post-Launch Activities
-
-### T+1 Week
-- [ ] Review success rates
-- [ ] Analyze performance
-- [ ] Address issues
-
-### T+4 Weeks
-- [ ] Month 1 metrics review
-- [ ] Capacity planning
-- [ ] Feature prioritization
-
----
-
-## Success Criteria
-
-| Metric | Target |
-|--------|--------|
-| **Job Success Rate** | 95%+ |
-| **Daily Capacity** | 10K+ jobs |
-| **Queue Latency** | <5s |
-| **Critical Issues** | 0 |
-
----
-
-*Last Updated: March 12, 2026*
+Testo uguale o quasi a [Job Module - Product Launch Plan](raccolta-funzionalita-parte-b.md#job-module-product-launch-plan-4b34dda237). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-funzionalita.md`.
 
 
 <a id="product-strategy-a97632f58f"></a>
@@ -685,112 +93,7 @@ status: draft
 
 Fonte `PRODUCT_STRATEGY.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "PRODUCT STRATEGY"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "PRODUCT STRATEGY"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-# Job Module - Product Strategy
-
-**Module:** Job
-**Version:** 1.0.0
-**Last Updated:** March 12, 2026
-**Owner:** Product Team
-
----
-## Executive Summary
-
-The Job module provides essential background processing capabilities, enabling reliable asynchronous task execution for all platform operations.
-
----
-
-## Market Analysis
-
-### TAM / SAM / SOM
-
-| Segment | TAM | SAM | SOM (2028) |
-|---------|-----|-----|------------|
-| **Queue Systems** | $5B | $500M | $25M |
-| **Workflow Orchestration** | $10B | $1B | $50M |
-| **Total** | $15B | $1.5B | $75M |
-
----
-
-## Strategic Pillars
-
-### Pillar 1: Reliability
-Never lose a job.
-
-### Pillar 2: Scale
-Handle any volume.
-
-### Pillar 3: Visibility
-Complete observability.
-
-### Pillar 4: Simplicity
-Easy to use and operate.
-
----
-
-## Go-to-Market Strategy
-
-### Phase 1: Internal (Q1-Q2 2026)
-- Core queue system
-- Essential job types
-
-### Phase 2: Enhanced (Q3 2026)
-- Monitoring dashboard
-- Advanced features
-
-### Phase 3: Platform (Q4 2026)
-- API exposure
-- External integrations
-
----
-
-## Financial Projections
-
-| Year | Efficiency Gain | Infrastructure Savings | Total |
-|------|-----------------|----------------------|-------|
-| 2026 | $300K | $100K | $400K |
-| 2027 | $800K | $300K | $1.1M |
-| 2028 | $2M | $500K | $2.5M |
-
----
-
-## Risks and Mitigation
-
-| Risk | Mitigation |
-|------|------------|
-| **Job loss** | Persistence, redundancy |
-| **Backlog buildup** | Auto-scaling, monitoring |
-| **Complexity** | Simple abstractions |
-
----
-
-## Success Criteria
-
-| Metric | 12-Month Target |
-|--------|-----------------|
-| **Job Success Rate** | 99.9% |
-| **Daily Capacity** | 1M+ jobs |
-| **Mean Time to Recovery** | <5 minutes |
-| **Operator Satisfaction** | 4.5/5.0 |
-
----
-
-*Last Updated: March 12, 2026*
+Testo uguale o quasi a [Job Module - Product Strategy](raccolta-funzionalita-parte-b.md#job-module-product-strategy-10072f0455). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-funzionalita.md`.
 
 
 <a id="user-research-dd82419ae9"></a>
@@ -799,109 +102,7 @@ Easy to use and operate.
 
 Fonte `USER_RESEARCH.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "USER RESEARCH"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "USER RESEARCH"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-# Job Module - User Research
-
-**Module:** Job
-**Version:** 1.0.0
-**Last Updated:** March 12, 2026
-**Owner:** Product Team
-
----
-## Research Goals
-
-1. Understand job processing pain points
-2. Identify monitoring needs
-3. Validate reliability requirements
-4. Determine operational workflows
-
----
-
-## Research Questions
-
-| ID | Question | Priority |
-|----|----------|----------|
-| RQ1 | What are current queue pain points? | P0 |
-| RQ2 | What monitoring is needed? | P0 |
-| RQ3 | What reliability level is required? | P1 |
-| RQ4 | How should failures be handled? | P1 |
-
----
-
-## Methodology
-
-- **Interviews:** 10 developers/operators
-- **System Analysis:** Current job patterns
-- **Surveys:** 50+ engineering team members
-- **Observation:** Operations workflows
-
----
-
-## Participant Profiles
-
-### Developer
-- **Needs:** Simple job creation
-- **Concerns:** Debugging, testing
-- **Frequency:** Daily
-
-### Operator
-- **Needs:** Visibility, control
-- **Concerns:** Failures, backlogs
-- **Frequency:** Daily
-
-### Business User
-- **Needs:** Reliable processing
-- **Concerns:** Delays, data loss
-- **Frequency:** As needed
-
----
-
-## Key Findings
-
-### Finding 1: Visibility Critical
-Operators need real-time job status.
-
-### Finding 2: Retry Logic Important
-Automatic retry reduces manual work.
-
-### Finding 3: Debugging Challenging
-Developers need better job debugging tools.
-
-### Finding 4: Alerts Valued
-Proactive failure notification appreciated.
-
----
-
-## Recommendations
-
-### Immediate
-- Build monitoring dashboard
-- Implement smart retry logic
-- Add job logging
-
-### Long-Term
-- Create job debugging tools
-- Develop predictive alerting
-- Build workflow visualization
-
----
-
-*Last Updated: March 12, 2026*
+Testo uguale o quasi a [Job Module - User Research](raccolta-funzionalita-parte-b.md#job-module-user-research-b2a7b286d9). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-funzionalita.md`.
 
 
 <a id="schedule-b622a41dc2"></a>
@@ -910,54 +111,12 @@ Proactive failure notification appreciated.
 
 Fonte `_integration/archive/schedule.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-issues: []
-discussions: []
-title: "Schedule 1"
-module: "Job"
-type: concept
-tags: [schedule, 1]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "schedule 1"
-related:
-  - "./phpstan-fixes-archive-2.md"
-status: draft
-~~~
-
-</details>
-
-
-
 
 <a id="storage-server-2416f17fcf"></a>
 
 ## Storage Server
 
 Fonte `_integration/archive/storage-server.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-issues: []
-discussions: []
-title: "Storage Server"
-module: "Job"
-type: concept
-tags: [storage, server]
-created: 2026-07-14
-updated: 2026-07-14
-qmd: "storage server"
-related:
-  - "./phpstan-fixes-archive-2.md"
-status: draft
-~~~
-
-</details>
-
-
 
 
 <a id="storage-server-ddf761b4c3"></a>
@@ -989,26 +148,7 @@ Canonico: `laravel/Modules/Job/docs/_integration/archive/storage-server.md`. Qui
 
 ## ai methodologies
 
-Fonte `ai-methodologies.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "ai methodologies"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "ai methodologies"
-issues: []
-discussions: []
-module: theme
-topic: ai-methodologies
-canonical: ../../../Themes/docs/shared-components/ai-methodologies.md
-status: stub
-~~~
-
-</details>
+Fonte `ai-methodologies.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/ai-methodologies.md
 
@@ -1018,22 +158,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/ai-methodolo
 ## analysis
 
 Fonte `analysis.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "analysis"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "analysis"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Job Module Analysis
 
@@ -1126,26 +250,7 @@ Modules/Job/
 
 ## api integration
 
-Fonte `api-integration.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "api integration"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "api integration"
-issues: []
-discussions: []
-module: theme
-topic: api-integration
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `api-integration.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -1155,22 +260,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 ## artisan
 
 Fonte `artisan.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "artisan"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "artisan"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 https://fly.io/laravel-bytes/streaming-to-the-browser-with-livewire/
 
@@ -1187,22 +276,6 @@ https://fly.io/laravel-bytes/streaming-fly-machines/
 
 Fonte `binary-assets.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "binary assets"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "binary assets"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 # Asset binari
 
 Gli asset binari sono file normali del repository.
@@ -1218,26 +291,7 @@ Regole:
 
 ## boost skill fix summary
 
-Fonte `boost_skill_fix_summary.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "boost skill fix summary"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "boost skill fix summary"
-issues: []
-discussions: []
-module: theme
-topic: boost_skill_fix_summary
-canonical: ../../../Themes/docs/shared-components/boost-skill-fix-summary-Modules.md
-status: stub
-~~~
-
-</details>
+Fonte `boost_skill_fix_summary.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/boost-skill-fix-summary-Modules.md
 
@@ -1246,26 +300,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/boost-skill-
 
 ## bottlenecks detailed
 
-Fonte `bottlenecks-detailed.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "bottlenecks detailed"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "bottlenecks detailed"
-issues: []
-discussions: []
-module: theme
-topic: bottlenecks-detailed
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `bottlenecks-detailed.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -1275,22 +310,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 ## case conflicts
 
 Fonte `case-conflicts.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "case conflicts"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "case conflicts"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Case-Insensitive File Conflicts
 
@@ -1306,23 +325,7 @@ Uniformare i nomi (preferibilmente tutto maiuscolo come nello standard GitHub) e
 
 ## changelog
 
-Fonte `changelog.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-module: theme
-topic: CHANGELOG
-canonical: ../../../Themes/docs/shared-components/CHANGELOG.md
-title: "changelog"
-type: note
-status: stub
-updated: 2026-10-08
-tags: [docs, job]
-qmd: "changelog job"
-~~~
-
-</details>
+Fonte `changelog.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/CHANGELOG.md
 
@@ -1332,22 +335,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/CHANGELOG.md
 ## Job: cosa manca per completare
 
 Fonte `completion-status.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "Job: cosa manca per completare"
-type: status
-module: Job
-updated: 2026-10-28
-repository: "https://github.com/provtv/base_ptv_fila5_mono"
-github_issue: "https://github.com/provtv/base_ptv_fila5_mono/issues"
-github_discussion: "https://github.com/provtv/base_ptv_fila5_mono/discussions"
-related:
-  - ../../Xot/docs/project-completion-status.md
-~~~
-
-</details>
 
 # Job: cosa manca per completare
 
@@ -1376,21 +363,21 @@ Problemi trasversali (valgono per tutto il progetto): vedi `project-completion-s
 
 | Stato | Story |
 |---|---|
-| review | [Story 4.26: PHPStan regression remediation: Job](docs/stories/4.26.phpstan-regression-remediation.story.md) |
-| ready-for-dev | [JOB-4.27: PHPStan: dichiarare i param type mancanti (gate typeCoverage 99 % full-tree)](docs/stories/4.27.phpstan-paramtype-coverage.story.md) |
-| ready-for-dev | [PHPStan L10: residui 4 errori (mixed, instanceof ridondante, RelationX not generic)](docs/stories/4.28.phpstan-mixed-cleanup.story.md) |
-| ready-for-dev | [Job: config cache assente, azioni distruttive senza guardia, SQL su date](docs/stories/job-config-cache-assente-e-azioni-distruttive.story.md) |
-| ready-for-dev | [Job: ritiro dei 4 componenti Livewire con i widget gemelli](docs/stories/job-livewire-ritiro-con-widget-gemelli.story.md) |
-| ready-for-dev | [Job Module BMAD Setup](docs/stories/job-module-bmad-setup.story.md) |
-| ready-for-dev | [Job: widget ClockWidget e QueueListenWidget, doppione con processo bloccante](docs/stories/job-widget-clock-queuelisten-e-processo-bloccante.story.md) |
-| draft | [Riorganizzazione docs core Job](docs/bmad/stories/docs-reorg-core.story.md) |
-| draft | [STORY-504: PHPInsights crash su charset iso-8859-1 in lang it](docs/stories/STORY-504-phpinsights-charset-fix.story.md) |
-| pointer | [12.4 git hygiene residua (puntatore)](docs/stories/12.4.git-hygiene-queue-pid-graphify-out-aaa.story.md) |
-| investigated | [Regressione: Modules/Job/Config (maiuscolo) ricomparso nella root del modulo](docs/stories/uppercase-root-dir-config-regression.story.md) |
-| senza-status | [1.1.profile cast fix.story](docs/stories/1.1.profile-cast-fix.story.md) |
-| senza-status | [1.2.job complete.story](docs/stories/1.2.job-complete.story.md) |
-| senza-status | [Job Module: Table Audit and $model Property](docs/stories/continuation.story.md) |
-| senza-status | [lang files pipe corruption job.story](docs/stories/lang-files-pipe-corruption-job.story.md) |
+| review | [Story 4.26: PHPStan regression remediation: Job](../../../../../../docs/progetto/stories/4.26.phpstan-regression-remediation.story.md) |
+| ready-for-dev | [JOB-4.27: PHPStan: dichiarare i param type mancanti (gate typeCoverage 99 % full-tree)](../../../../../../docs/progetto/stories/4.27.phpstan-paramtype-coverage.story.md) |
+| ready-for-dev | [PHPStan L10: residui 4 errori (mixed, instanceof ridondante, RelationX not generic)](../../../../../../docs/progetto/stories/4.28.phpstan-mixed-cleanup.story.md) |
+| ready-for-dev | [Job: config cache assente, azioni distruttive senza guardia, SQL su date](../../../../../../docs/progetto/stories/job-config-cache-assente-e-azioni-distruttive.story.md) |
+| ready-for-dev | [Job: ritiro dei 4 componenti Livewire con i widget gemelli](../../../../../../docs/progetto/stories/job-livewire-ritiro-con-widget-gemelli.story.md) |
+| ready-for-dev | [Job Module BMAD Setup](../../../../../../docs/progetto/stories/job-module-bmad-setup.story.md) |
+| ready-for-dev | [Job: widget ClockWidget e QueueListenWidget, doppione con processo bloccante](../../../../../../docs/progetto/stories/job-widget-clock-queuelisten-e-processo-bloccante.story.md) |
+| draft | [Riorganizzazione docs core Job](../../../../../../docs/progetto/bmad/stories/docs-reorg-core.story.md) |
+| draft | [STORY-504: PHPInsights crash su charset iso-8859-1 in lang it](../../../../../../docs/progetto/stories/STORY-504-phpinsights-charset-fix.story.md) |
+| pointer | [12.4 git hygiene residua (puntatore)](../../../../../../docs/progetto/stories/12.4.git-hygiene-queue-pid-graphify-out-aaa.story.md) |
+| investigated | [Regressione: Modules/Job/Config (maiuscolo) ricomparso nella root del modulo](../../../../../../docs/progetto/stories/uppercase-root-dir-config-regression.story.md) |
+| senza-status | [1.1.profile cast fix.story](../../../../../../docs/progetto/stories/1.1.profile-cast-fix.story.md) |
+| senza-status | [1.2.job complete.story](../../../../../../docs/progetto/stories/1.2.job-complete.story.md) |
+| senza-status | [Job Module: Table Audit and $model Property](../../../../../../docs/progetto/stories/continuation.story.md) |
+| senza-status | [lang files pipe corruption job.story](../../../../../../docs/progetto/stories/lang-files-pipe-corruption-job.story.md) |
 
 4 story non hanno `status:` nel frontmatter: vanno classificate (done / backlog / superseded).
 
@@ -1400,22 +387,6 @@ Problemi trasversali (valgono per tutto il progetto): vedi `project-completion-s
 ## conflicts
 
 Fonte `conflicts.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "conflicts"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "conflicts"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Risoluzione Conflitti - Job
 
@@ -1428,26 +399,7 @@ status: draft
 
 ## core functionality
 
-Fonte `core-functionality.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "core functionality"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "core functionality"
-issues: []
-discussions: []
-module: theme
-topic: core-functionality
-canonical: ../../../Themes/docs/shared-components/.gitkeep
-status: stub
-~~~
-
-</details>
+Fonte `core-functionality.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 
@@ -1457,23 +409,6 @@ See canonical documentation: ../../../Themes/docs/shared-components/.gitkeep
 ## Cosa migliorare: modulo Job
 
 Fonte `cosa-migliorare.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-tags: [documentation]
-created: 2026-09-26
-issues: []
-discussions: []
-title: "Cosa migliorare: modulo Job"
-type: report
-module: Job
-updated: 2026-09-01
-qmd: "cosa migliorare job phpstan phpmd phpinsights coverage debito priorita"
-status: draft
-~~~
-
-</details>
 
 # Cosa migliorare: modulo Job
 
@@ -1529,22 +464,6 @@ Quadro comparativo di tutte le unità: [`docs/quality-audit.md`](raccolta-verifi
 ## cyclomatic complexity report
 
 Fonte `cyclomatic-complexity-report.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "cyclomatic complexity report"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "cyclomatic complexity report"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Cyclomatic Complexity Report - Module: Job
 
@@ -1636,22 +555,6 @@ Continue following best practices:
 
 Fonte `dependencies.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "dependencies"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "dependencies"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 # Dependencies (Module Job)
 
 Canonical dependency map:
@@ -1672,22 +575,6 @@ Installed packages index:
 ## dependency intelligence
 
 Fonte `dependency-intelligence.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "dependency intelligence"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "dependency intelligence"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Dependency Intelligence - Module Job
 
@@ -1950,22 +837,6 @@ Sorgenti fuse da `root-txt-files/` (21 file):
 
 Fonte `directory-structure-rules.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "directory structure rules"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "directory structure rules"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
 # Directory Structure Rules
 
 Per il modulo Job valgono queste regole:
@@ -1985,22 +856,6 @@ Regola canonica: [no-lang-lang-and-no-underscore-docs-rule](../../../../docs/wik
 ## docs health
 
 Fonte `docs-health.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "docs health"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "docs health"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Docs Health - Job
 
@@ -2039,7 +894,7 @@ Generated during docs confidence hardening batch (2026-03-07).
 
 ## dry kiss analysis conflict
 
-Fonte `dry-kiss-analysis-conflict.md`
+Fonte `dry-kiss-analysis-conflict.md` · stato superseded
 
 <details><summary>Metadati della fonte</summary>
 
@@ -2058,50 +913,15 @@ superseded_by: dry-kiss.md
 
 </details>
 
-# DRY & KISS Analysis - Modulo Job
+Testo uguale o quasi a [dry kiss analysis](#dry-kiss-analysis-job-module-07c5030aa8), [log](raccolta-conoscenza.md#log-83653df804). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-funzionalita.md`.
 
-**Data:** 15 Ottobre 2025
-**DRY Score:** ✅ 93%
-**KISS Score:** ✅ 88%
+Righe presenti solo qui:
 
-## ✅ Stato Attuale
 
-### BaseModel con Feature Specifico
-```php
-abstract class BaseModel extends XotBaseModel
-{
-    protected $connection = 'job';
-    protected $prefix;  // Dynamic table prefix
+**🎯 Raccomandazioni**
 
-    public function __construct(array $attributes = [])
-    {
-        if (isset($this->prefix)) {
-            $this->table = $this->prefix.$this->table;
-        }
-        parent::__construct($attributes);
-    }
-}
-```
-
-**Righe:** 17
-**DRY Level:** ✅ 92%
-**Caratteristica:** Dynamic table prefix
-
-## 🎯 Raccomandazioni
-- ✅ Prefix feature: Giustificato, mantenere
-- ✅ BaseModel: Buono
-- 🔄 ServiceProvider: Auto-detect nome
-
----
 title: "dry kiss analysis conflict"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
 qmd: "dry kiss analysis conflict"
-issues: []
-discussions: []
-[DRY/KISS Global](../../../docs/dry_kiss_analysis_[date].md)
 
 
 <a id="dry-kiss-analysis-job-module-07c5030aa8"></a>
@@ -2109,22 +929,6 @@ discussions: []
 ## dry kiss analysis
 
 Fonte `dry-kiss-analysis-job-module.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "dry kiss analysis "
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "dry kiss analysis "
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # DRY & KISS Analysis - Modulo Job
 
@@ -2170,55 +974,7 @@ abstract class BaseModel extends XotBaseModel
 
 Fonte `dry-kiss-analysis-modulo-job-scores.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "DRY & KISS Analysis - Modulo Job (punteggi)"
-type: note
-tags: [dry, kiss, job]
-created: 2025-10-15
-updated: 2026-10-28
-status: draft
-~~~
-
-</details>
-
-# DRY & KISS Analysis - Modulo Job
-
-**Data:** 15 Ottobre 2025
-**DRY Score:** ✅ 93%
-**KISS Score:** ✅ 88%
-
-## ✅ Stato Attuale
-
-### BaseModel con Feature Specifico
-```php
-abstract class BaseModel extends XotBaseModel
-{
-    protected $connection = 'job';
-    protected $prefix;  // Dynamic table prefix
-
-    public function __construct(array $attributes = [])
-    {
-        if (isset($this->prefix)) {
-            $this->table = $this->prefix.$this->table;
-        }
-        parent::__construct($attributes);
-    }
-}
-```
-
-**Righe:** 17
-**DRY Level:** ✅ 92%
-**Caratteristica:** Dynamic table prefix
-
-## 🎯 Raccomandazioni
-- ✅ Prefix feature: Giustificato, mantenere
-- ✅ BaseModel: Buono
-- 🔄 ServiceProvider: Auto-detect nome
-
----
-[DRY/KISS Global](../../docs/DRY_KISS_ANALYSIS_2025-10-15.md)
+Testo uguale o quasi a [dry kiss analysis](#dry-kiss-analysis-job-module-07c5030aa8). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-funzionalita.md`.
 
 
 <a id="dry-kiss-analysis-modulo-job-7fed7eb016"></a>
@@ -2227,84 +983,14 @@ abstract class BaseModel extends XotBaseModel
 
 Fonte `dry-kiss-analysis-modulo-job.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "dry kiss analysis 2025 10 15"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "dry kiss analysis 2025 10 15"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-# DRY & KISS Analysis - Modulo Job
-
-**Data:** 15 Ottobre 2025
-**DRY Score:** ✅ 93%
-**KISS Score:** ✅ 88%
-
-## ✅ Stato Attuale
-
-### BaseModel con Feature Specifico
-```php
-abstract class BaseModel extends XotBaseModel
-{
-    protected $connection = 'job';
-    protected $prefix;  // Dynamic table prefix
-
-    public function __construct(array $attributes = [])
-    {
-        if (isset($this->prefix)) {
-            $this->table = $this->prefix.$this->table;
-        }
-        parent::__construct($attributes);
-    }
-}
-```
-
-**Righe:** 17
-**DRY Level:** ✅ 92%
-**Caratteristica:** Dynamic table prefix
-
-## 🎯 Raccomandazioni
-- ✅ Prefix feature: Giustificato, mantenere
-- ✅ BaseModel: Buono
-- 🔄 ServiceProvider: Auto-detect nome
-
----
-[DRY/KISS Global](../../docs/DRY_KISS_ANALYSIS_2025-10-15.md)
+Testo uguale o quasi a [dry kiss analysis](#dry-kiss-analysis-job-module-07c5030aa8). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-funzionalita.md`.
 
 
 <a id="dry-kiss-analysis-91afb28b93"></a>
 
 ## dry kiss analysis
 
-Fonte `dry-kiss-analysis.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "dry kiss analysis"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "dry kiss analysis"
-issues: []
-discussions: []
-module: theme
-topic: dry-kiss-analysis
-canonical: ../../../Themes/docs/shared-components/dry-kiss-analysis-.md
-status: stub
-~~~
-
-</details>
+Fonte `dry-kiss-analysis.md` · stato stub
 
 See canonical documentation: ../../../Themes/docs/shared-components/dry-kiss-analysis-.md
 
@@ -2315,58 +1001,7 @@ See canonical documentation: ../../../Themes/docs/shared-components/dry-kiss-ana
 
 Fonte `dry-kiss.md`
 
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "dry kiss"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "dry kiss"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
-
-# DRY & KISS Analysis - Modulo Job
-
-**Data:** 15 Ottobre 2025
-**DRY Score:** ✅ 93%
-**KISS Score:** ✅ 88%
-
-## ✅ Stato Attuale
-
-### BaseModel con Feature Specifico
-```php
-abstract class BaseModel extends XotBaseModel
-{
-    protected $connection = 'job';
-    protected $prefix;  // Dynamic table prefix
-
-    public function __construct(array $attributes = [])
-    {
-        if (isset($this->prefix)) {
-            $this->table = $this->prefix.$this->table;
-        }
-        parent::__construct($attributes);
-    }
-}
-```
-
-**Righe:** 17
-**DRY Level:** ✅ 92%
-**Caratteristica:** Dynamic table prefix
-
-## 🎯 Raccomandazioni
-- ✅ Prefix feature: Giustificato, mantenere
-- ✅ BaseModel: Buono
-- 🔄 ServiceProvider: Auto-detect nome
-
----
-[DRY/KISS Global](../../../docs/dry_kiss_analysis_[date].md)
+Testo uguale o quasi a [dry kiss analysis](#dry-kiss-analysis-job-module-07c5030aa8). Originale: `git show f6c6bfbc93:laravel/Modules/Job/docs/wiki/reference/raccolta-funzionalita.md`.
 
 
 <a id="duplicate-methods-analysis-2ce5b65c3c"></a>
@@ -2374,22 +1009,6 @@ abstract class BaseModel extends XotBaseModel
 ## duplicate methods analysis
 
 Fonte `duplicate-methods-analysis.md`
-
-<details><summary>Metadati della fonte</summary>
-
-~~~yaml
-title: "duplicate methods analysis"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "duplicate methods analysis"
-issues: []
-discussions: []
-status: draft
-~~~
-
-</details>
 
 # Analisi Metodi Duplicati - Modulo Job
 

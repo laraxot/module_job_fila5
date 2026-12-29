@@ -35,4 +35,13 @@ return [
         'edit' => ['label' => 'Modifica'],
         'delete' => ['label' => 'Elimina'],
     ],
+    'table' => [
+        'empty_heading' => 'Nessun batch di job',
+        'empty_description' => 'Non ci sono batch da mostrare: rimuovi i filtri attivi.',
+    ],
+    'filters' => [
+        'with_failures' => [
+            'label' => 'Con fallimenti',
+        ],
+    ],
 ];

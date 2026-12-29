@@ -20,11 +20,13 @@ describe('Status', function () {
     });
 
     it('has correct cases', function () {
-        Assert::assertCount(4, Status::cases());
+        Assert::assertCount(5, Status::cases());
         Assert::assertSame('active', Status::Active->value);
         Assert::assertSame('inactive', Status::Inactive->value);
         Assert::assertSame('trashed', Status::Trashed->value);
         Assert::assertSame('1', Status::One->value);
+        Assert::assertSame('0', Status::Zero->value);
+        Assert::assertFalse(Status::Zero->isActive());
     });
 
     it('implements Filament interfaces', function () {
@@ -108,6 +110,7 @@ describe('Status', function () {
             Status::Inactive->name => 'inactive',
             Status::Trashed->name => 'trashed',
             Status::One->name => 'one',
+            Status::Zero->name => 'zero',
         ];
 
         foreach (Status::cases() as $status) {
@@ -116,6 +119,7 @@ describe('Status', function () {
                 Status::Inactive => 'inactive',
                 Status::Trashed => 'trashed',
                 Status::One => 'one',
+                Status::Zero => 'zero',
             };
 
             Assert::assertSame($expected[$status->name], $result);

@@ -58,7 +58,7 @@ Censimento iniziale (`find Modules/Job/app/Services -name "*.php"`): **un solo f
 ## Collisione trovata prima di iniziare (importante per chi legge dopo)
 
 `git status --short` mostrava gia' ~177 file modificati non committati da altre sessioni
-(vedi `docs/chat/module-job-sync.md`, `docs/stories/4.29.mixed-type-reduction.story.md`).
+(vedi `docs/rendicontazione/chat/module-job-sync.md`, `docs/stories/4.29.mixed-type-reduction.story.md`).
 **Durante l'esecuzione di questo stesso task**, un'altra sessione concorrente stava
 lavorando esattamente sullo stesso file (`ScheduleService.php`) in tempo reale:
 

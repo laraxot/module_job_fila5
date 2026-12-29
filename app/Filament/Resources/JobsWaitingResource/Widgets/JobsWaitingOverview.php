@@ -64,9 +64,9 @@ class JobsWaitingOverview extends BaseWidget
         }
 
         return [
-            Stat::make('waiting_jobs', $waitingJobsCount),
-            Stat::make('execution_time', $totalTime),
-            Stat::make('average_time', $averageTime),
+            Stat::make(__('job::jobs_waiting_overview.stats.waiting_jobs'), $waitingJobsCount),
+            Stat::make(__('job::jobs_waiting_overview.stats.execution_time'), $totalTime),
+            Stat::make(__('job::jobs_waiting_overview.stats.average_time'), $averageTime),
         ];
     }
 }

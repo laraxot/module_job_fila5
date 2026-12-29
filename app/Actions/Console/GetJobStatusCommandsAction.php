@@ -26,7 +26,6 @@ final class GetJobStatusCommandsAction
             'queue:prune-failed',
             'queue:restart',
             'queue:retry',
-            'worker:check',
             'route:list',
         ];
     }

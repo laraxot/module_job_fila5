@@ -7,11 +7,11 @@ return [
         'name' => 'Waiting Jobs',
         'plural' => 'Waiting Jobs',
         'group' => [
-            'name' => 'System',
+            'name' => 'Queue',
             'description' => 'Queue job monitoring',
         ],
-        'label' => 'Waiting Jobs',
-        'sort' => '15',
+        'label' => 'Waiting jobs',
+        'sort' => 20,
         'icon' => 'heroicon-o-cog',
     ],
     'fields' => [
@@ -247,6 +247,6 @@ return [
         'recurring' => 'Ricorrente',
         'batch' => 'Batch',
     ],
-    'label' => 'Missing Label',
-    'plural_label' => 'Missing Plural label',
+    'label' => 'Waiting job',
+    'plural_label' => 'Waiting jobs',
 ];

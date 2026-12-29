@@ -1,4 +1,5 @@
 ---
+created: 2026-11-30
 title: "Indice operativo dei contratti — Job"
 type: index
 module: Job
@@ -29,6 +30,4 @@ Registro generato dai contratti presenti in questa cartella (ADR 0012 di Xot). C
 
 Totale: 26 invarianti, 8 dimostrate da un test con group.
 
-## Altre voci
-
-- e il template [_template.md](_template.md). Il comportamento legacy e' documentato cosi'
+Usa lo standard di authoring [Xot](../../../Xot/docs/contracts/contract-authoring-standard.md) e il template [_template.md](_template.md). Il comportamento legacy e' documentato cosi' com'e' e non e' un modello per codice nuovo.

@@ -1,4 +1,5 @@
 ---
+created: 2026-12-23
 title: "Job · Sicurezza"
 type: reference
 qmd: "Job Sicurezza indice delle fonti consolidate"
@@ -28,6 +29,6 @@ Archived root files live in:
 
 - docs/root-txt-files/ (0 files)
 - docs/root-md-files/ (0 files)
-- docs/root-code-workspace-files/ (1 files)
+- docs/raw/root-code-workspace-files/ (1 files)
 
 Current root counts after normalization: 3 markdown files, 0 workspace files.
