@@ -24,8 +24,10 @@ use Throwable;
  * Passa allo scheduler di Laravel le pianificazioni attive salvate a database (#1365).
  *
  * Girano solo i comandi dell'elenco chiuso `job.config.database_schedules.allowed_commands`: il pannello si apre anche a
- * `job::admin`, che non deve poter lanciare un comando qualsiasi. Una riga rotta si segnala e si salta, e un database
- * irraggiungibile non ferma i comandi pianificati nel codice.
+ * `job::admin`, che non deve poter lanciare un comando qualsiasi. Anche le opzioni sono chiuse: valgono solo quelle
+ * proprie del comando (`getNativeDefinition()`), non quelle globali di Artisan come `--env`, che sposterebbe
+ * l'esecuzione su un altro ambiente. Una riga rotta si segnala e si salta, e un database irraggiungibile non ferma i
+ * comandi pianificati nel codice.
  */
 class RegisterDatabaseSchedulesAction
 {
@@ -48,10 +50,10 @@ class RegisterDatabaseSchedulesAction
         }
 
         foreach ($rows as $row) {
-            if (! self::isAllowed($row->command)) {
-                continue;
-            }
             try {
+                if (! self::isAllowed($row->command)) {
+                    continue;
+                }
                 $this->register($scheduler, $row);
             } catch (Throwable $e) {
                 report($e);
@@ -127,7 +129,8 @@ class RegisterDatabaseSchedulesAction
                 continue;
             }
             // Il modulo elenca anche le opzioni senza valore: li' il campo vale come interruttore.
-            if ($command->getDefinition()->hasOption($name) && ! $command->getDefinition()->getOption($name)->acceptValue()) {
+            // Definizione nativa: le opzioni globali (`--env`, `--help`, ...) non sono del comando e non passano.
+            if ($command->getNativeDefinition()->hasOption($name) && ! $command->getNativeDefinition()->getOption($name)->acceptValue()) {
                 if (filter_var($value, FILTER_VALIDATE_BOOL)) {
                     $tokens[] = '--'.$name;
                 }
@@ -137,7 +140,7 @@ class RegisterDatabaseSchedulesAction
             $tokens[] = '--'.$name.'='.$value;
         }
         foreach ($tokens as $token) {
-            if (! $command->getDefinition()->hasOption(Str::before(Str::after($token, '--'), '='))) {
+            if (! $command->getNativeDefinition()->hasOption(Str::before(Str::after($token, '--'), '='))) {
                 throw new InvalidArgumentException("Pianificazione {$row->id}: opzione {$token} sconosciuta per {$row->command}.");
             }
         }

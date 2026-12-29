@@ -1,6 +1,6 @@
 ---
 created: 2026-12-28
-updated: 2026-12-28
+updated: 2026-12-29
 title: "Job: le attività pianificate salvate a database vengono eseguite"
 type: story
 status: review
@@ -42,6 +42,10 @@ Chosen option: "elenco chiuso", because fa funzionare la pagina senza aprire una
 - Su MySQL `status` e' un tinyint: `status IN ('active', '1')` prende anche le righe a 0. Lo stato si decide in PHP.
   `Schedule::scopeActive()` ha ancora il difetto e non e' usato qui.
 - `Schedule::command($nome, $parametri)` non mette fra apici i valori che cominciano per `--`: ogni valore passa da `escapeArgument`.
+- Terza trappola (revisione 2026-12-29, lotto A): `Command::getDefinition()` include le opzioni globali di Artisan, quindi
+  il form offriva `--env` e una riga poteva spostare un comando ammesso su un altro ambiente. Form e registrazione
+  usano ora `getNativeDefinition()` (solo opzioni proprie del comando); una riga con opzione globale si salta come le
+  altre righe rotte. Test scritti, gate locali pendenti in questa corsia (niente WSL): da eseguire prima di chiudere.
 
 ### Consequences
 

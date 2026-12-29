@@ -15,6 +15,10 @@ use Symfony\Component\Console\Input\InputOption;
 
 /**
  * Costruisce l'elenco dei comandi Artisan come `CommandData`, per il form di schedulazione.
+ *
+ * Argomenti e opzioni sono quelli propri del comando (`getNativeDefinition()`): le opzioni globali di Artisan
+ * (`--env`, `--help`, `--verbose`, ...) non si offrono nel form, perche' una pianificazione non deve poter
+ * spostare l'esecuzione su un altro ambiente (#1365).
  */
 class GetCommandsAction
 {
@@ -40,7 +44,7 @@ class GetCommandsAction
                 $signature = $name;
 
                 /** @var Collection<int, array{name: string, description: string, required: bool}> $arguments */
-                $arguments = collect($command->getDefinition()->getArguments())
+                $arguments = collect($command->getNativeDefinition()->getArguments())
                     ->map(
                         static fn (InputArgument $argument): array => [
                             'name' => (string) $argument->getName(),
@@ -51,7 +55,7 @@ class GetCommandsAction
                     ->values();
 
                 /** @var Collection<int, array{name: string, description: string, required: bool}> $options */
-                $options = collect($command->getDefinition()->getOptions())
+                $options = collect($command->getNativeDefinition()->getOptions())
                     ->map(
                         static fn (InputOption $option): array => [
                             'name' => (string) $option->getName(),

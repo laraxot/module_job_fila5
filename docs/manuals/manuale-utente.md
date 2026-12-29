@@ -146,7 +146,9 @@ dati sintetici; manifesto `screenshots.json`.*
 Una riga **attiva** viene eseguita all'orario indicato se il comando è fra quelli **ammessi** e se lo scheduler del server
 è acceso (si controlla in **Stato dello scheduler**, `/job/admin/scheduler`). I comandi ammessi all'inizio sono `inspire`,
 `auth:clear-resets`, `cache:prune-stale-tags`, `backup:monitor` e `health:check`; l'elenco lo cambia chi gestisce il server.
-Con un altro comando la riga mostra «non viene eseguita: comando non ammesso». La schermata qui sopra è precedente a questa
+Con un altro comando la riga mostra «non viene eseguita: comando non ammesso». Anche le opzioni sono chiuse: si possono
+usare solo quelle proprie del comando scelto; le opzioni globali di Artisan (per esempio `--env`, che sposterebbe
+l'esecuzione su un altro ambiente) non compaiono nel modulo e una riga che le contiene viene saltata. La schermata qui sopra è precedente a questa
 modifica (#1365): il testo in cima alla pagina ora è diverso.
 
 Per vedere le esecuzioni apri la riga con **Dettaglio**: compaiono se è accesa la registrazione dei successi o degli

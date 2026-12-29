@@ -7,6 +7,7 @@ namespace Modules\Job\Tests\Feature\Scheduler;
 use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Console\Scheduling\Event;
 use Illuminate\Console\Scheduling\Schedule as LaravelSchedule;
+use Modules\Job\Actions\Command\GetCommandsAction;
 use Modules\Job\Actions\Schedule\GetActiveSchedulesAction;
 use Modules\Job\Actions\Schedule\RegisterDatabaseSchedulesAction;
 use Modules\Job\Filament\Resources\ScheduleResource\Tables\SchedulesTable;
@@ -118,6 +119,10 @@ it('skips only the broken row', function (array $broken): void {
 })->with([
     'cron' => [['expression' => 'every day']],
     'unknown option' => [['options_with_value' => [['name' => 'nope', 'value' => '1']]]],
+    // Opzione globale di Artisan: sposterebbe l'esecuzione su un altro ambiente, non e' del comando.
+    'global env option' => [['command' => 'health:check', 'options_with_value' => [['name' => 'env', 'value' => 'production']]]],
+    'global env option, legacy field' => [['command' => 'health:check', 'options' => ['env' => 'production']]],
+    'global help option' => [['options_with_value' => [['name' => 'help', 'value' => '1']]]],
 ]);
 
 it('really runs the command and records it in the history', function (): void {
@@ -140,6 +145,15 @@ it('records a failure only when asked to', function (): void {
 
     expect(ScheduleHistory::query()->where('schedule_id', $logged->id)->value('output'))->toContain('[exit 3]')->toContain('boom')
         ->and(ScheduleHistory::query()->where('schedule_id', $silent->id)->exists())->toBeFalse();
+});
+
+it('does not offer the global Artisan options in the schedule form data', function (): void {
+    $inspire = app(GetCommandsAction::class)->execute()->toCollection()->firstWhere('name', 'inspire');
+    $optionNames = array_column($inspire?->options['withValue'] ?? [], 'name');
+
+    expect($optionNames)->not->toContain('env')
+        ->and($optionNames)->not->toContain('help')
+        ->and($optionNames)->not->toContain('verbose');
 });
 
 it('says in the list that a command is not allowed instead of promising a next run', function (): void {
