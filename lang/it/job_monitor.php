@@ -100,6 +100,10 @@ return [
             'icon' => 'stop',
             'color' => 'danger',
         ],
+        'retry' => 'Riprova',
+        'retry_all' => 'Riprova tutti',
+        'view_all' => 'Vedi tutti',
+        'view_all_runs' => 'Vedi tutte',
     ],
     'messages' => [
         'no_jobs' => 'Nessun job monitorato al momento',
@@ -111,4 +115,41 @@ return [
     'title' => 'Monitoraggio della coda',
     'label' => 'Job Monitor',
     'plural_label' => 'Job Monitor (Plurale)',
+    'stats' => [
+        'waiting' => [
+            'label' => 'In coda',
+            'description' => ':running in esecuzione',
+        ],
+        'failed' => [
+            'label' => 'Job falliti',
+            'some' => 'Da controllare e riprovare',
+            'none' => 'Nessun errore',
+        ],
+        'runs' => [
+            'label' => 'Esecuzioni (24 ore)',
+            'description' => ':succeeded riuscite · :failed fallite',
+        ],
+        'batches' => [
+            'label' => 'Lotti in corso',
+            'description' => 'Con job falliti: :failing',
+        ],
+    ],
+    'failed' => [
+        'heading' => 'Ultimi job falliti',
+        'empty' => 'Nessun job fallito',
+    ],
+    'runs' => [
+        'heading' => 'Ultime esecuzioni',
+        'empty' => 'Nessuna esecuzione registrata',
+        'empty_description' => 'Le esecuzioni compaiono qui quando un worker elabora i job della coda.',
+    ],
+    'columns' => [
+        'job' => 'Job',
+        'queue' => 'Coda',
+        'error' => 'Errore',
+        'failed_at' => 'Fallito',
+        'status' => 'Esito',
+        'started_at' => 'Partito',
+        'duration' => 'Durata',
+    ],
 ];
