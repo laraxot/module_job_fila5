@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Modules\Job\Filament\Pages;
 
 use Modules\Job\Filament\Widgets\FailedJobsWidget;
-use Modules\Job\Filament\Widgets\LatestJobRunsWidget;
 use Modules\Job\Filament\Widgets\JobMonitorOverviewWidget;
+use Modules\Job\Filament\Widgets\LatestJobRunsWidget;
 use Modules\Xot\Filament\Pages\XotBasePage;
 use Modules\Xot\Filament\Traits\NavigationLabelTrait;
 use Modules\Xot\Filament\Traits\SuperAdminOnlyTrait;
@@ -29,8 +29,6 @@ class JobMonitor extends XotBasePage
     // Ospita JobStatusWidget (comandi queue:*, solo super-admin): la pagina
     // stessa va chiusa come JobStatus/Scheduler, non solo il widget (#1315).
     use SuperAdminOnlyTrait;
-
-    protected string $view = 'job::filament.pages.job-monitor';
 
     /**
      * @return array<class-string>
