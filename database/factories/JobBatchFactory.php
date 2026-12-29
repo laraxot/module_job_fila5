@@ -14,7 +14,7 @@ use function Safe\json_encode;
  *
  * @extends Factory<JobBatch>
  *
- * @see Modules/Job/docs/factories.md
+ * @see Modules/Job/docs/admin-panel-pages.md
  */
 class JobBatchFactory extends Factory
 {
@@ -30,7 +30,7 @@ class JobBatchFactory extends Factory
      *
      * @return array<string, mixed>
      *
-     * @see Modules/Job/docs/factories.md
+     * @see Modules/Job/docs/admin-panel-pages.md
      */
     public function definition(): array
     {
@@ -52,7 +52,7 @@ class JobBatchFactory extends Factory
     }
 
     /**
-     * @see Modules/Job/docs/factories.md
+     * @see Modules/Job/docs/admin-panel-pages.md
      */
     public function failing(int $failed = 3): static
     {
@@ -63,7 +63,7 @@ class JobBatchFactory extends Factory
     }
 
     /**
-     * @see Modules/Job/docs/factories.md
+     * @see Modules/Job/docs/admin-panel-pages.md
      */
     public function pending(): static
     {

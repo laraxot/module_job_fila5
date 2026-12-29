@@ -12,7 +12,7 @@ use Modules\Job\Models\Export;
  *
  * @extends Factory<Export>
  *
- * @see Modules/Job/docs/factories.md
+ * @see Modules/Job/docs/admin-panel-pages.md
  */
 class ExportFactory extends Factory
 {
@@ -26,7 +26,7 @@ class ExportFactory extends Factory
     /**
      * @return array<string, mixed>
      *
-     * @see Modules/Job/docs/factories.md
+     * @see Modules/Job/docs/admin-panel-pages.md
      */
     public function definition(): array
     {

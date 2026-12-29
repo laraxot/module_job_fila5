@@ -53,7 +53,7 @@ use Webmozart\Assert\Assert;
  *
  * @mixin \Eloquent
  *
- * @see Modules/Job/docs/factories.md
+ * @see Modules/Job/docs/admin-panel-pages.md
  */
 class Job extends BaseModel
 {

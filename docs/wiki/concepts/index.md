@@ -14,7 +14,7 @@ Indice concetti Job per LLM Wiki e agenti.
 | Concetto | File |
 |----------|------|
 | Policy modello Laravel | [model-policy-laravel-contract.md](./model-policy-laravel-contract.md) |
-| Ponytail audit (delta) | [ponytail-audit.md](./ponytail-audit.md) |
+| Ponytail audit (delta) | [rilievi Job](../reference/raccolta-verifiche.md#ponytail-audit-over-engineering-3b0962b141), [hub](../../../../../../docs/qualita/audit/ponytail-audit.md), [rimedi](../../../../../../docs/progetto/stories/15-2-ponytail-audit-remediation.md) |
 | PHPStan modulo | [phpstan-compliance.md](../topics/phpstan.md#phpstan-compliance) |
 | XotBase table columns | [xotbase-table-columns-enforcement.md](./xotbase-table-columns-enforcement.md) |
 
@@ -23,10 +23,6 @@ Indice concetti Job per LLM Wiki e agenti.
 | Argomento | File |
 |-----------|------|
 | Ripristino policy ponytail | [policy-restoration-incident.md](model-policy-laravel-contract.md#policy-restoration-incident) |
-
-## Hub progetto
-
-- [docs/wiki/concepts/model-policy-laravel-contract.md](../../../../../../docs/wiki/concepts/model-policy-laravel-contract.md)
 
 ## On-Demand Loading
 

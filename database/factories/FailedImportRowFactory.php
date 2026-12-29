@@ -13,7 +13,7 @@ use Modules\Job\Models\Import;
  *
  * @extends Factory<FailedImportRow>
  *
- * @see Modules/Job/docs/factories.md
+ * @see Modules/Job/docs/admin-panel-pages.md
  */
 class FailedImportRowFactory extends Factory
 {
@@ -29,7 +29,7 @@ class FailedImportRowFactory extends Factory
      *
      * @return array<string, mixed>
      *
-     * @see Modules/Job/docs/factories.md
+     * @see Modules/Job/docs/admin-panel-pages.md
      */
     public function definition(): array
     {

@@ -12,7 +12,7 @@ use Modules\Xot\Database\Migrations\XotBaseMigration;
  * (2024_01_01_000000) non li aveva e ogni insert falliva con "Unknown column 'updated_at'".
  * Additiva e idempotente.
  *
- * @see Modules/Job/docs/factories.md
+ * @see Modules/Job/docs/admin-panel-pages.md
  */
 return new class extends XotBaseMigration
 {
@@ -25,5 +25,7 @@ return new class extends XotBaseMigration
         });
     }
 
-    public function down(): void {}
+    public function down(): void
+    {
+    }
 };

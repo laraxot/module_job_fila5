@@ -12,7 +12,7 @@ use Modules\Job\Models\FailedJob;
  *
  * @extends Factory<FailedJob>
  *
- * @see Modules/Job/docs/factories.md
+ * @see Modules/Job/docs/admin-panel-pages.md
  */
 class FailedJobFactory extends Factory
 {
@@ -28,7 +28,7 @@ class FailedJobFactory extends Factory
      *
      * @return array<string, mixed>
      *
-     * @see Modules/Job/docs/factories.md
+     * @see Modules/Job/docs/admin-panel-pages.md
      */
     public function definition(): array
     {

@@ -5,7 +5,7 @@ status: active
 module: Job
 audience: utente, amministratore, super-admin, agente AI
 created: 2026-12-27
-updated: 2026-12-28
+updated: 2026-12-29
 issues: [1337, 1290]
 qmd: "manuale job indice ingresso pannello ruoli menu problemi"
 ---
@@ -34,6 +34,7 @@ Job tiene sotto controllo i **lavori in background**: coda, job falliti, importa
 
 | Chi sei | Cosa puoi fare |
 |---|---|
+| Visitatore senza accesso | Niente: code e pianificazioni sono interne. Se un'operazione pubblica sembra ferma, segnala ora e azione a un amministratore |
 | Utente dell'applicazione | Niente qui: vede solo gli effetti, per esempio un export pronto |
 | `job::admin` | Entra nel pannello. **Job in coda, Job in attesa, Job falliti, Job eseguiti e Attività pianificate sono vuoti**: le righe le vede solo il super-admin |
 | `super-admin` | Tutto, compresi Monitoraggio della coda, Comandi della coda, Stato dello scheduler e Impostazioni |
@@ -108,12 +109,14 @@ Percorsi dalla radice del repository, utili anche agli agenti AI.
 
 ## PDF derivato
 
-`manuale-utente.pdf` in questa cartella e' rigenerato il 2026-12-28 da `manuale-utente.md` con `bin/build-manuals-pdf.py` (base dev 32f2d16f92, sha256 fonte: c937642c5a2b441a4d09a4a6ba1bf8f0d71c086e31c86de6fb1b89f8bedaf39b); la fonte canonica resta il Markdown.
+`manuale-utente.pdf` in questa cartella e' rigenerato il 2026-12-29 da `manuale-utente.md` con `bin/build-manuals-pdf.py` (base dev cd6e358894bc, sha256 fonte: 4f1b718b17c006caa9164e6af4fa628ae34e23dc645e508a527ebb24a9448079); la fonte canonica resta il Markdown.
 
 ## Pagine confluite qui
 
 Il 2026-12-28 (#1337) i contenuti ancora validi di `README.md` sono stati riuniti in questa pagina. I testi originali si leggono con
 `git show 383b461ce3:<percorso del file>`.
+
+Il 2026-12-29 (#1314) sono state tolte le pagine modello tornate con la sincronizzazione dei moduli (nessuna schermata, ruoli di altri progetti): elenco e testi in `docs/qualita/audits/documenti-consolidati-nelle-raccolte.csv`.
 
 ---
 

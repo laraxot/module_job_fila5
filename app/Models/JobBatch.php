@@ -52,7 +52,7 @@ use Override;
  *
  * @mixin \Eloquent
  *
- * @see Modules/Job/docs/factories.md
+ * @see Modules/Job/docs/admin-panel-pages.md
  */
 class JobBatch extends BaseModel
 {

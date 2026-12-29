@@ -57,7 +57,7 @@ use Modules\Xot\Models\Traits\HasXotFactory;
  *
  * @mixin Eloquent
  *
- * @see Modules/Job/docs/factories.md
+ * @see Modules/Job/docs/admin-panel-pages.md
  */
 class Export extends BaseExport
 {

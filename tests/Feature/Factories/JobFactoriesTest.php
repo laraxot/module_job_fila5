@@ -14,7 +14,7 @@ use Modules\Job\Tests\TestCase;
 
 /*
  * Ogni factory del monitor job crea un record che si rilegge: le colonne sono quelle delle migrazioni.
- * Doc: Modules/Job/docs/factories.md
+ * Doc: Modules/Job/docs/admin-panel-pages.md
  */
 uses(TestCase::class);
 

@@ -12,7 +12,7 @@ use Modules\Job\Models\JobManager;
  *
  * @extends Factory<JobManager>
  *
- * @see Modules/Job/docs/factories.md
+ * @see Modules/Job/docs/admin-panel-pages.md
  */
 class JobManagerFactory extends Factory
 {
@@ -35,7 +35,7 @@ class JobManagerFactory extends Factory
      *
      * @return array<string, mixed>
      *
-     * @see Modules/Job/docs/factories.md
+     * @see Modules/Job/docs/admin-panel-pages.md
      */
     public function definition(): array
     {
@@ -55,7 +55,7 @@ class JobManagerFactory extends Factory
     }
 
     /**
-     * @see Modules/Job/docs/factories.md
+     * @see Modules/Job/docs/admin-panel-pages.md
      */
     public function failed(): static
     {
@@ -67,7 +67,7 @@ class JobManagerFactory extends Factory
     }
 
     /**
-     * @see Modules/Job/docs/factories.md
+     * @see Modules/Job/docs/admin-panel-pages.md
      */
     public function running(): static
     {
